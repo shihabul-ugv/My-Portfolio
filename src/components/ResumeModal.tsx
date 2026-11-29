@@ -15,21 +15,13 @@ interface ResumeModalProps {
 }
 
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
-  const [shouldWarmUp, setShouldWarmUp] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [version, setVersion] = useState<number>(() => Date.now());
 
-  // Background pre-warm: after 1.2 seconds of idle time, silently load the PDF
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShouldWarmUp(true);
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // If user opens before idle timer, ensure warmup is immediately active
   useEffect(() => {
     if (isOpen) {
-      setShouldWarmUp(true);
+      setVersion(Date.now());
+      setIsLoaded(false);
     }
   }, [isOpen]);
 
@@ -51,6 +43,9 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       document.body.style.overflow = "";
     };
   }, [isOpen, onClose]);
+
+  const viewUrl = `/api/resume/view?t=${version}`;
+  const downloadUrl = `/api/resume/download?t=${version}`;
 
   return (
     <div
@@ -102,7 +97,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           <div className="flex items-center gap-2 sm:gap-3 ml-auto">
             {/* Open Fullscreen / New Tab */}
             <a
-              href="/api/resume/view"
+              href={viewUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-zinc-900 hover:text-blue-600 text-xs font-black uppercase tracking-wider border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
@@ -114,7 +109,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
             {/* Download PDF Button */}
             <a
-              href="/api/resume/download"
+              href={downloadUrl}
               download="Md_Shihabul_Islam_Resume.pdf"
               className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 bg-blue-600 text-white text-xs font-black uppercase tracking-wider border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] hover:bg-zinc-900 hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
               title="Save PDF file to your device"
@@ -138,7 +133,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
         {/* Embedded PDF Viewer Stage */}
         <div className="relative flex-1 w-full bg-zinc-900 overflow-hidden flex items-center justify-center">
-          {/* Loading Indicator (only if not loaded yet) */}
+          {/* Loading Indicator */}
           {!isLoaded && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-zinc-950 text-white gap-3 select-none pointer-events-none transition-opacity duration-300">
               <Loader2 size={36} className="text-blue-500 animate-spin" />
@@ -148,10 +143,11 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             </div>
           )}
 
-          {/* PDF iFrame (persists across open/close to keep PDF rendered) */}
-          {shouldWarmUp && (
+          {/* PDF iFrame with dynamic cache-busting timestamp */}
+          {isOpen && (
             <iframe
-              src="/api/resume/view#toolbar=1&navpanes=0&scrollbar=1&view=FitH"
+              key={version}
+              src={`${viewUrl}#toolbar=1&navpanes=0&scrollbar=1&view=FitH`}
               title="Md Shihabul Islam Resume"
               className="w-full h-full border-0 bg-white"
               onLoad={() => setIsLoaded(true)}
@@ -168,7 +164,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           <div className="flex items-center gap-4">
             <span className="hidden sm:inline-block">Press ESC or click outside to close</span>
             <a
-              href="/api/resume/view"
+              href={viewUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-600 hover:text-zinc-900 sm:hidden underline"

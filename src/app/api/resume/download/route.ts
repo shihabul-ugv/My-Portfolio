@@ -5,6 +5,15 @@ import { join } from 'path';
 import { existsSync } from 'fs';
 
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
+const noCacheHeaders = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+  'CDN-Cache-Control': 'no-store',
+  'Vercel-CDN-Cache-Control': 'no-store',
+  'Pragma': 'no-cache',
+  'Expires': '0',
+};
 
 export async function GET() {
   try {
@@ -12,7 +21,6 @@ export async function GET() {
     const resumeUrl = profile?.resumeUrl;
 
     if (!resumeUrl || resumeUrl.startsWith('file:')) {
-      // Fallback check if default resume exists
       const fallbackPath = join(process.cwd(), 'public', 'uploads', 'Md_Shihabul_Islam_Resume.pdf');
       if (existsSync(fallbackPath)) {
         const fileBuffer = await readFile(fallbackPath);
@@ -20,10 +28,11 @@ export async function GET() {
           headers: {
             'Content-Type': 'application/pdf',
             'Content-Disposition': 'attachment; filename="Md_Shihabul_Islam_Resume.pdf"',
+            ...noCacheHeaders,
           },
         });
       }
-      return NextResponse.json({ error: 'Resume not found' }, { status: 404 });
+      return NextResponse.json({ error: 'Resume not found' }, { status: 404, headers: noCacheHeaders });
     }
 
     // If it's a Base64 Data URL (e.g. data:application/pdf;base64,...)
@@ -39,6 +48,7 @@ export async function GET() {
         headers: {
           'Content-Type': mimeType,
           'Content-Disposition': 'attachment; filename="Md_Shihabul_Islam_Resume.pdf"',
+          ...noCacheHeaders,
         },
       });
     }
@@ -52,6 +62,7 @@ export async function GET() {
           headers: {
             'Content-Type': 'application/pdf',
             'Content-Disposition': 'attachment; filename="Md_Shihabul_Islam_Resume.pdf"',
+            ...noCacheHeaders,
           },
         });
       }
@@ -70,13 +81,14 @@ export async function GET() {
         headers: {
           'Content-Type': 'application/pdf',
           'Content-Disposition': 'attachment; filename="Md_Shihabul_Islam_Resume.pdf"',
+          ...noCacheHeaders,
         },
       });
     }
 
-    return NextResponse.json({ error: 'Resume file not found' }, { status: 404 });
+    return NextResponse.json({ error: 'Resume file not found' }, { status: 404, headers: noCacheHeaders });
   } catch (error) {
     console.error('Error downloading resume:', error);
-    return NextResponse.json({ error: 'Download failed' }, { status: 500 });
+    return NextResponse.json({ error: 'Download failed' }, { status: 500, headers: noCacheHeaders });
   }
 }

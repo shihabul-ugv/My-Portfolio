@@ -19,30 +19,10 @@ const ResumeModalContext = createContext<ResumeModalContextType>({
 
 export function ResumeModalProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [hasPrefetched, setHasPrefetched] = useState(false);
 
   const prefetchResume = useCallback(() => {
-    if (typeof window === "undefined" || hasPrefetched) return;
-    setHasPrefetched(true);
-
-    try {
-      const link = document.createElement("link");
-      link.rel = "prefetch";
-      link.href = "/api/resume/view";
-      link.as = "fetch";
-      document.head.appendChild(link);
-    } catch {
-      // ignore
-    }
-  }, [hasPrefetched]);
-
-  // Idle background prefetch shortly after page loads
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      prefetchResume();
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, [prefetchResume]);
+    // Dynamic cache-busting handled on open
+  }, []);
 
   const openResumeModal = () => {
     prefetchResume();
