@@ -11,7 +11,7 @@ export async function GET() {
     const profile = await prisma.profile.findFirst();
     const resumeUrl = profile?.resumeUrl;
 
-    if (!resumeUrl) {
+    if (!resumeUrl || resumeUrl.startsWith('file:')) {
       // Fallback check if default resume exists
       const fallbackPath = join(process.cwd(), 'public', 'uploads', 'Md_Shihabul_Islam_Resume.pdf');
       if (existsSync(fallbackPath)) {

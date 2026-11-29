@@ -7,6 +7,7 @@ import { existsSync } from 'fs';
 export const dynamic = 'force-dynamic';
 
 interface CachedResume {
+  key: string;
   buffer: Buffer;
   mimeType: string;
   etag: string;
@@ -14,20 +15,33 @@ interface CachedResume {
 }
 
 let memoryCache: CachedResume | null = null;
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes in-memory cache
+const CACHE_TTL_MS = 60 * 1000; // 1 minute in-memory cache
 
 export async function GET(req: NextRequest) {
   try {
     const ifNoneMatch = req.headers.get('if-none-match');
 
-    // 1. Serve from in-memory cache if valid
-    if (memoryCache && Date.now() - memoryCache.timestamp < CACHE_TTL_MS) {
+    // 1. Lookup profile from DB or fallback
+    let resumeUrl: string | null = null;
+    try {
+      const profile = await prisma.profile.findFirst();
+      resumeUrl = profile?.resumeUrl || null;
+    } catch (e) {
+      console.warn('Prisma lookup failed, falling back to static resume:', e);
+    }
+
+    if (!resumeUrl || resumeUrl.startsWith('file:')) {
+      resumeUrl = '/uploads/Md_Shihabul_Islam_Resume.pdf';
+    }
+
+    // 2. Serve from in-memory cache if valid for this exact resume URL
+    if (memoryCache && memoryCache.key === resumeUrl && Date.now() - memoryCache.timestamp < CACHE_TTL_MS) {
       if (ifNoneMatch && ifNoneMatch === memoryCache.etag) {
         return new NextResponse(null, {
           status: 304,
           headers: {
             'ETag': memoryCache.etag,
-            'Cache-Control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
+            'Cache-Control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120',
           },
         });
       }
@@ -36,19 +50,10 @@ export async function GET(req: NextRequest) {
         headers: {
           'Content-Type': memoryCache.mimeType,
           'Content-Disposition': 'inline; filename="Md_Shihabul_Islam_Resume.pdf"',
-          'Cache-Control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
+          'Cache-Control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120',
           'ETag': memoryCache.etag,
         },
       });
-    }
-
-    // 2. Lookup profile from DB or fallback
-    let resumeUrl: string | null = null;
-    try {
-      const profile = await prisma.profile.findFirst();
-      resumeUrl = profile?.resumeUrl || null;
-    } catch (e) {
-      console.warn('Prisma lookup failed, falling back to static resume:', e);
     }
 
     const fallbackPath = join(process.cwd(), 'public', 'uploads', 'Md_Shihabul_Islam_Resume.pdf');
@@ -63,7 +68,7 @@ export async function GET(req: NextRequest) {
       const fileBuffer = Buffer.from(base64Data, 'base64');
       const etag = `"${fileBuffer.length}-${Date.now()}"`;
 
-      memoryCache = { buffer: fileBuffer, mimeType, etag, timestamp: Date.now() };
+      memoryCache = { key: resumeUrl, buffer: fileBuffer, mimeType, etag, timestamp: Date.now() };
 
       return new NextResponse(fileBuffer as unknown as BodyInit, {
         headers: {
@@ -82,7 +87,7 @@ export async function GET(req: NextRequest) {
         const [fileBuffer, fileStat] = await Promise.all([readFile(filePath), stat(filePath)]);
         const etag = `"${fileStat.size}-${Math.floor(fileStat.mtimeMs)}"`;
 
-        memoryCache = { buffer: fileBuffer, mimeType: 'application/pdf', etag, timestamp: Date.now() };
+        memoryCache = { key: resumeUrl, buffer: fileBuffer, mimeType: 'application/pdf', etag, timestamp: Date.now() };
 
         if (ifNoneMatch && ifNoneMatch === etag) {
           return new NextResponse(null, {
@@ -115,7 +120,7 @@ export async function GET(req: NextRequest) {
       const [fileBuffer, fileStat] = await Promise.all([readFile(fallbackPath), stat(fallbackPath)]);
       const etag = `"${fileStat.size}-${Math.floor(fileStat.mtimeMs)}"`;
 
-      memoryCache = { buffer: fileBuffer, mimeType: 'application/pdf', etag, timestamp: Date.now() };
+      memoryCache = { key: resumeUrl, buffer: fileBuffer, mimeType: 'application/pdf', etag, timestamp: Date.now() };
 
       if (ifNoneMatch && ifNoneMatch === etag) {
         return new NextResponse(null, {

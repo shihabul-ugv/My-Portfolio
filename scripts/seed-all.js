@@ -38,6 +38,7 @@ async function main() {
       where: { id: "1" },
       update: {
         logoUrl: p.logoUrl || "/images/logo.png",
+        resumeUrl: p.resumeUrl || "/uploads/Md_Shihabul_Islam_Resume.pdf",
       },
       create: {
         id: "1",

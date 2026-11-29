@@ -14,7 +14,7 @@ const defaultProfile = {
   shortBio: "Crafting intuitive & engaging interfaces for modern digital products.",
   email: "hello@example.com",
   aboutText: "A passionate UX/UI Designer with 2 years of experience developing live projects and robust case studies at a fast-paced agency.",
-  resumeUrl: "",
+  resumeUrl: "/uploads/Md_Shihabul_Islam_Resume.pdf",
 };
 
 const noCacheHeaders = {

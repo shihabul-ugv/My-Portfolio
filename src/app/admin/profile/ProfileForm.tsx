@@ -56,7 +56,7 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
     }
   };
 
-  const handlePdfUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -65,8 +65,8 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
       return;
     }
 
-    if (file.size > 10 * 1024 * 1024) {
-      setPdfError("File size is too large. Please upload a PDF under 10MB.");
+    if (file.size > 20 * 1024 * 1024) {
+      setPdfError("File size is too large. Please upload a PDF under 20MB.");
       return;
     }
 
@@ -75,29 +75,59 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
     setUploadingPdf(true);
     setResumeFileName(file.name);
 
+    const formPayload = new FormData();
+    formPayload.append("file", file);
+
     try {
-      // Convert to Base64 Data URL directly in browser: 100% reliable on Vercel serverless
-      const reader = new FileReader();
-      reader.onload = () => {
-        const base64Url = reader.result as string;
-        setFormData((prev) => ({ ...prev, resumeUrl: base64Url }));
-        setUploadingPdf(false);
-        setSuccessMsg("PDF loaded! Click 'Save Profile' below to apply changes.");
-      };
-      reader.onerror = () => {
-        setPdfError("Could not read the PDF file.");
-        setUploadingPdf(false);
-      };
-      reader.readAsDataURL(file);
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formPayload,
+      });
+      const data = await res.json();
+      if (data.success && data.url) {
+        setFormData((prev) => ({ ...prev, resumeUrl: data.url }));
+        setSuccessMsg("PDF uploaded successfully! Click 'Save Profile' below to apply changes.");
+      } else {
+        // Fallback to FileReader if /api/upload fails
+        console.warn("Upload API failed, falling back to FileReader Data URL:", data.error);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64Url = reader.result as string;
+          setFormData((prev) => ({ ...prev, resumeUrl: base64Url }));
+          setSuccessMsg("PDF loaded! Click 'Save Profile' below to apply changes.");
+        };
+        reader.onerror = () => {
+          setPdfError("Could not read the PDF file.");
+        };
+        reader.readAsDataURL(file);
+      }
     } catch (err: any) {
-      console.error(err);
-      setPdfError("An error occurred during PDF processing.");
+      console.warn("Upload error, attempting FileReader fallback:", err);
+      try {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64Url = reader.result as string;
+          setFormData((prev) => ({ ...prev, resumeUrl: base64Url }));
+          setSuccessMsg("PDF loaded! Click 'Save Profile' below to apply changes.");
+        };
+        reader.onerror = () => {
+          setPdfError("Could not read the PDF file.");
+        };
+        reader.readAsDataURL(file);
+      } catch (fallbackErr: any) {
+        setPdfError("An error occurred during PDF upload: " + (err?.message || err));
+      }
+    } finally {
       setUploadingPdf(false);
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formData.resumeUrl && formData.resumeUrl.trim().startsWith("file:")) {
+      alert("Invalid Resume URL: Local file paths (file://) cannot be viewed on the web. Please click 'Upload New PDF Resume' above to upload your PDF file.");
+      return;
+    }
     setLoading(true);
     setSuccessMsg("");
 
@@ -335,7 +365,7 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
 
             <div className="flex items-center gap-2 shrink-0">
               <a
-                href={formData.resumeUrl.startsWith('data:') ? formData.resumeUrl : "/api/resume/view"}
+                href={formData.resumeUrl.startsWith('data:') ? formData.resumeUrl : (formData.resumeUrl || "/api/resume/view")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-zinc-900 text-xs font-black uppercase tracking-wider hover:bg-zinc-100 transition shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] border border-zinc-900"
@@ -344,7 +374,7 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
                 <span>Preview</span>
               </a>
               <a
-                href={formData.resumeUrl.startsWith('data:') ? formData.resumeUrl : "/api/resume/download"}
+                href={formData.resumeUrl.startsWith('data:') ? formData.resumeUrl : (formData.resumeUrl || "/api/resume/download")}
                 download="Md_Shihabul_Islam_Resume.pdf"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-zinc-900 text-white text-xs font-black uppercase tracking-wider hover:bg-blue-600 transition shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] border border-zinc-900"
               >
@@ -382,6 +412,11 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
             placeholder="/uploads/... or https://..."
             className="w-full px-4 py-3 bg-white border-2 border-zinc-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
+          {formData.resumeUrl && formData.resumeUrl.trim().startsWith("file:") && (
+            <p className="text-xs text-red-600 font-bold mt-1.5 p-2 bg-red-50 border border-red-200">
+              Warning: Local &quot;file://&quot; paths cannot be accessed by website visitors online. Please click &quot;Upload New PDF Resume&quot; above to upload your PDF file.
+            </p>
+          )}
         </div>
       </div>
 
