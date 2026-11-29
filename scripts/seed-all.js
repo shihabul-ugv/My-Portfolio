@@ -56,8 +56,11 @@ async function main() {
 
   // 3. Seed Projects (Upsert all initial projects so new ones like SOLEA are always added)
   if (Array.isArray(projects)) {
+    await prisma.project.deleteMany({
+      where: { slug: { in: ['smartpark-ai-parking-management', 'lovekonnection-dating-app'] } }
+    });
     for (const pr of projects) {
-      if (pr.slug === 'smartpark-ai-parking-management') continue;
+      if (pr.slug === 'smartpark-ai-parking-management' || pr.slug === 'lovekonnection-dating-app') continue;
       await prisma.project.upsert({
         where: { id: pr.id },
         update: {

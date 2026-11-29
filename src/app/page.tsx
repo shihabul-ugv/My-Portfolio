@@ -43,11 +43,11 @@ export default function Home() {
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) {
-          const initial = getInitialProjects().filter(p => p.published && p.slug !== "smartpark-ai-parking-management");
+          const initial = getInitialProjects().filter(p => p.published && p.slug !== "smartpark-ai-parking-management" && p.slug !== "lovekonnection-dating-app");
           const dbSlugs = new Set(data.map((p: any) => p.slug));
           const missingInitial = initial.filter(p => !dbSlugs.has(p.slug));
           const merged = [...missingInitial, ...data]
-            .filter(p => p.slug !== "smartpark-ai-parking-management")
+            .filter(p => p.slug !== "smartpark-ai-parking-management" && p.slug !== "lovekonnection-dating-app")
             .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
           setProjects(merged.slice(0, 3));
         }

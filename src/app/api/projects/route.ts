@@ -19,16 +19,17 @@ export async function GET(req: NextRequest) {
     const url = new URL(req.url);
     publishedOnly = url.searchParams.get("published") === "true";
 
+    const excludedSlugs = ["smartpark-ai-parking-management", "lovekonnection-dating-app"];
     const whereClause = publishedOnly 
-      ? { published: true, slug: { not: "smartpark-ai-parking-management" } } 
-      : { slug: { not: "smartpark-ai-parking-management" } };
+      ? { published: true, slug: { notIn: excludedSlugs } } 
+      : { slug: { notIn: excludedSlugs } };
 
     let projects: any[] = await prisma.project.findMany({
       where: whereClause,
       orderBy: [{ order: "asc" }, { createdAt: "desc" }]
     });
 
-    const initialProjects = getInitialProjects().filter(p => p.slug !== "smartpark-ai-parking-management");
+    const initialProjects = getInitialProjects().filter(p => !excludedSlugs.includes(p.slug));
     const existingSlugs = new Set(projects.map((p: any) => p.slug));
     const missing = initialProjects.filter(p => !existingSlugs.has(p.slug));
 
@@ -88,7 +89,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(projects, { headers: noCacheHeaders });
   } catch (error) {
     console.error("Projects GET error:", error);
-    const initialProjects = getInitialProjects().filter(p => p.slug !== "smartpark-ai-parking-management");
+    const initialProjects = getInitialProjects().filter(p => !["smartpark-ai-parking-management", "lovekonnection-dating-app"].includes(p.slug));
     const fallback = publishedOnly ? initialProjects.filter(p => p.published) : initialProjects;
     return NextResponse.json(fallback.sort((a, b) => (a.order ?? 0) - (b.order ?? 0)), { headers: noCacheHeaders });
   }

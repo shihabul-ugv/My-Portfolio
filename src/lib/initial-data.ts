@@ -20,7 +20,7 @@ export interface ProjectData {
 
 export function getInitialProjects(): ProjectData[] {
   const list = ((initialDataJson.projects || []) as ProjectData[])
-    .filter(p => p.slug !== "smartpark-ai-parking-management");
+    .filter(p => p.slug !== "smartpark-ai-parking-management" && p.slug !== "lovekonnection-dating-app");
   return list.sort((a, b) => {
     if (a.order !== undefined && b.order !== undefined && a.order !== b.order) {
       return a.order - b.order;

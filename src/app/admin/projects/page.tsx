@@ -8,7 +8,7 @@ export const revalidate = 0;
 
 export default async function AdminProjectsPage() {
   const projects = await prisma.project.findMany({
-    where: { slug: { not: "smartpark-ai-parking-management" } },
+    where: { slug: { notIn: ["smartpark-ai-parking-management", "lovekonnection-dating-app"] } },
     orderBy: [{ order: "asc" }, { createdAt: "desc" }],
   });
 
