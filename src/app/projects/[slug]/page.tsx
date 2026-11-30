@@ -227,6 +227,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             fill 
             className="object-cover" 
             priority
+            unoptimized={project.thumbnail.startsWith('data:')}
           />
         </div>
       )}

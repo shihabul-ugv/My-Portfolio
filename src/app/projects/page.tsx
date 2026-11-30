@@ -117,6 +117,7 @@ export default function ProjectsPage() {
                         src={project.thumbnail} 
                         alt={project.title} 
                         fill 
+                        unoptimized={project.thumbnail.startsWith('data:')}
                         className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out" 
                       />
                     ) : (

@@ -235,6 +235,7 @@ export default function Home() {
                         src={project.thumbnail} 
                         alt={project.title} 
                         fill 
+                        unoptimized={project.thumbnail.startsWith('data:')}
                         className="object-cover group-hover:scale-105 transition-transform duration-[1.2s] ease-out" 
                       />
                     ) : (

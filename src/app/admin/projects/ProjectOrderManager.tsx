@@ -9,6 +9,7 @@ interface ProjectItem {
   id: string;
   title: string;
   slug: string;
+  thumbnail?: string | null;
   published: boolean;
   order: number;
   createdAt: string | Date;
@@ -158,13 +159,24 @@ export default function ProjectOrderManager({ initialProjects }: { initialProjec
                       </div>
                     </td>
 
-                    {/* Project Title */}
+                    {/* Project Title and Cover */}
                     <td className="px-6 py-5">
-                      <div className="font-black text-lg uppercase text-zinc-900 group-hover:text-blue-600 transition">
-                        {project.title}
-                      </div>
-                      <div className="text-xs font-mono text-zinc-400 mt-0.5">
-                        /{project.slug}
+                      <div className="flex items-center gap-4">
+                        <div className="w-14 h-10 bg-zinc-200 border-2 border-zinc-900 shrink-0 overflow-hidden flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(24,24,27,1)]">
+                          {project.thumbnail ? (
+                            <img src={project.thumbnail} alt={project.title} className="w-full h-full object-cover" />
+                          ) : (
+                            <span className="text-[10px] font-mono font-bold text-zinc-400 uppercase">No Cover</span>
+                          )}
+                        </div>
+                        <div>
+                          <div className="font-black text-base uppercase text-zinc-900 group-hover:text-blue-600 transition">
+                            {project.title}
+                          </div>
+                          <div className="text-xs font-mono text-zinc-400 mt-0.5">
+                            /{project.slug}
+                          </div>
+                        </div>
                       </div>
                     </td>
 
