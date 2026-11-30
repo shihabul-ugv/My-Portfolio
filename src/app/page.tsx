@@ -24,7 +24,7 @@ import { CERTIFICATES } from "@/lib/certificates";
 
 export default function Home() {
   const [projects, setProjects] = useState<any[]>(() => {
-    return getInitialProjects().filter(p => p.published).slice(0, 3);
+    return getInitialProjects().filter(p => p.published).slice(0, 4);
   });
   const [profile, setProfile] = useState<any>(() => getInitialProfile() || {});
   const [skills, setSkills] = useState<any[]>(() => getInitialSkills());
@@ -49,7 +49,7 @@ export default function Home() {
           const merged = [...missingInitial, ...data]
             .filter(p => p.slug !== "smartpark-ai-parking-management" && p.slug !== "lovekonnection-dating-app")
             .sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0));
-          setProjects(merged.slice(0, 3));
+          setProjects(merged.slice(0, 4));
         }
       })
       .catch(console.error);
