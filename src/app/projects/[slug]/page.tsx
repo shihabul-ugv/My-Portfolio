@@ -227,7 +227,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       </h2>
                     </div>
                   </div>
-                  <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-medium">
+                  <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-normal">
                     {project.problem}
                   </p>
                 </div>
@@ -251,7 +251,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       </h2>
                     </div>
                   </div>
-                  <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-medium">
+                  <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-normal">
                     {project.solution}
                   </p>
                 </div>

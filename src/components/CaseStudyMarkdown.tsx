@@ -38,7 +38,7 @@ function renderInlineText(text: string): React.ReactNode {
       }
     } else if (raw.startsWith("**") && raw.endsWith("**")) {
       tokens.push(
-        <strong key={key} className="font-black text-zinc-900">
+        <strong key={key} className="font-semibold text-zinc-900">
           {raw.slice(2, -2)}
         </strong>
       );
@@ -149,7 +149,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
           const subTitle = trimmed.replace("#### ", "");
           return (
             <div key={idx} className="pt-4 pb-1">
-              <h4 className="text-xl sm:text-2xl font-black uppercase tracking-wide text-zinc-900 flex items-center gap-2">
+              <h4 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-zinc-900 flex items-center gap-2">
                 <span className="text-blue-600 font-mono text-sm">→</span>
                 <span>{renderInlineText(subTitle)}</span>
               </h4>
