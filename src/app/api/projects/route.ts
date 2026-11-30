@@ -36,39 +36,36 @@ export async function GET(req: NextRequest) {
     if (missing.length > 0) {
       try {
         for (const pr of missing) {
-          await prisma.project.upsert({
-            where: { id: pr.id },
-            update: {
-              title: pr.title,
-              slug: pr.slug,
-              description: pr.description,
-              thumbnail: pr.thumbnail,
-              role: pr.role,
-              timeline: pr.timeline,
-              problem: pr.problem,
-              solution: pr.solution,
-              externalLink: pr.externalLink,
-              caseStudy: pr.caseStudy,
-              published: Boolean(pr.published),
-              order: pr.order !== undefined ? Number(pr.order) : 0,
-            },
-            create: {
-              id: pr.id,
-              title: pr.title,
-              slug: pr.slug,
-              description: pr.description,
-              thumbnail: pr.thumbnail,
-              role: pr.role,
-              timeline: pr.timeline,
-              problem: pr.problem,
-              solution: pr.solution,
-              externalLink: pr.externalLink,
-              caseStudy: pr.caseStudy,
-              published: Boolean(pr.published),
-              order: pr.order !== undefined ? Number(pr.order) : 0,
-              createdAt: pr.createdAt ? new Date(pr.createdAt) : undefined,
-            }
-          });
+          const existingById = await prisma.project.findUnique({ where: { id: pr.id } });
+          if (existingById) {
+            // Already exists by ID: preserve user's thumbnail and custom data!
+            await prisma.project.update({
+              where: { id: pr.id },
+              data: {
+                thumbnail: existingById.thumbnail || pr.thumbnail,
+                order: existingById.order !== undefined && existingById.order !== null ? existingById.order : (pr.order !== undefined ? Number(pr.order) : 0),
+              }
+            });
+          } else {
+            await prisma.project.create({
+              data: {
+                id: pr.id,
+                title: pr.title,
+                slug: pr.slug,
+                description: pr.description,
+                thumbnail: pr.thumbnail,
+                role: pr.role,
+                timeline: pr.timeline,
+                problem: pr.problem,
+                solution: pr.solution,
+                externalLink: pr.externalLink,
+                caseStudy: pr.caseStudy,
+                published: Boolean(pr.published),
+                order: pr.order !== undefined ? Number(pr.order) : 0,
+                createdAt: pr.createdAt ? new Date(pr.createdAt) : undefined,
+              }
+            });
+          }
         }
         projects = await prisma.project.findMany({
           where: whereClause,

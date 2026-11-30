@@ -34,69 +34,79 @@ async function main() {
   // 2. Seed Profile
   if (Array.isArray(profiles) && profiles.length > 0) {
     const p = profiles[0];
-    await prisma.profile.upsert({
-      where: { id: "1" },
-      update: {
-        logoUrl: p.logoUrl || "/images/logo.png",
-        resumeUrl: p.resumeUrl || "/uploads/Md_Shihabul_Islam_Resume.pdf",
-      },
-      create: {
-        id: "1",
-        name: p.name || "SHIHAB.",
-        logoUrl: p.logoUrl || "/images/logo.png",
-        headlineLine1: p.headlineLine1 || "Digital",
-        headlineLine2: p.headlineLine2 || "experiences",
-        shortBio: p.shortBio || "",
-        email: p.email || "hello@example.com",
-        aboutText: p.aboutText || "",
-        resumeUrl: p.resumeUrl || null,
-      },
-    });
-    console.log('Seeded profile.');
+    const existingProfile = await prisma.profile.findUnique({ where: { id: "1" } });
+    if (!existingProfile) {
+      await prisma.profile.create({
+        data: {
+          id: "1",
+          name: p.name || "SHIHAB.",
+          logoUrl: p.logoUrl || "/images/logo.png",
+          headlineLine1: p.headlineLine1 || "Digital",
+          headlineLine2: p.headlineLine2 || "experiences",
+          shortBio: p.shortBio || "",
+          email: p.email || "hello@example.com",
+          aboutText: p.aboutText || "",
+          resumeUrl: p.resumeUrl || null,
+        },
+      });
+      console.log('Created initial profile.');
+    } else {
+      // Preserve existing profile customization, only backfill missing
+      await prisma.profile.update({
+        where: { id: "1" },
+        data: {
+          logoUrl: existingProfile.logoUrl || p.logoUrl || "/images/logo.png",
+          resumeUrl: existingProfile.resumeUrl || p.resumeUrl || "/uploads/Md_Shihabul_Islam_Resume.pdf",
+        },
+      });
+      console.log('Preserved and updated profile.');
+    }
   }
 
-  // 3. Seed Projects (Upsert all initial projects so new ones like SOLEA are always added)
+  // 3. Seed Projects (Preserve any custom user-uploaded thumbnails and case study modifications)
   if (Array.isArray(projects)) {
     await prisma.project.deleteMany({
       where: { slug: { in: ['smartpark-ai-parking-management', 'lovekonnection-dating-app'] } }
     });
     for (const pr of projects) {
       if (pr.slug === 'smartpark-ai-parking-management' || pr.slug === 'lovekonnection-dating-app') continue;
-      await prisma.project.upsert({
-        where: { id: pr.id },
-        update: {
-          title: pr.title,
-          slug: pr.slug,
-          description: pr.description,
-          thumbnail: pr.thumbnail,
-          role: pr.role,
-          timeline: pr.timeline,
-          problem: pr.problem,
-          solution: pr.solution,
-          externalLink: pr.externalLink,
-          caseStudy: pr.caseStudy,
-          published: Boolean(pr.published),
-          order: pr.order !== undefined ? Number(pr.order) : 0,
-        },
-        create: {
-          id: pr.id,
-          title: pr.title,
-          slug: pr.slug,
-          description: pr.description,
-          thumbnail: pr.thumbnail,
-          role: pr.role,
-          timeline: pr.timeline,
-          problem: pr.problem,
-          solution: pr.solution,
-          externalLink: pr.externalLink,
-          caseStudy: pr.caseStudy,
-          published: Boolean(pr.published),
-          order: pr.order !== undefined ? Number(pr.order) : 0,
-          createdAt: pr.createdAt ? new Date(pr.createdAt) : undefined,
-        },
+
+      const existing = await prisma.project.findUnique({
+        where: { id: pr.id }
       });
+
+      if (!existing) {
+        await prisma.project.create({
+          data: {
+            id: pr.id,
+            title: pr.title,
+            slug: pr.slug,
+            description: pr.description,
+            thumbnail: pr.thumbnail,
+            role: pr.role,
+            timeline: pr.timeline,
+            problem: pr.problem,
+            solution: pr.solution,
+            externalLink: pr.externalLink,
+            caseStudy: pr.caseStudy,
+            published: Boolean(pr.published),
+            order: pr.order !== undefined ? Number(pr.order) : 0,
+            createdAt: pr.createdAt ? new Date(pr.createdAt) : undefined,
+          },
+        });
+      } else {
+        // Project exists! NEVER overwrite user's uploaded thumbnail!
+        await prisma.project.update({
+          where: { id: pr.id },
+          data: {
+            // Keep user's custom thumbnail (whether data URL or custom upload) if it exists
+            thumbnail: existing.thumbnail || pr.thumbnail,
+            order: existing.order !== undefined && existing.order !== null ? existing.order : (pr.order !== undefined ? Number(pr.order) : 0),
+          },
+        });
+      }
     }
-    console.log(`Synced ${projects.length} initial projects.`);
+    console.log(`Synced ${projects.length} initial projects (protected user custom thumbnails).`);
   }
 
   // 4. Seed Experience
