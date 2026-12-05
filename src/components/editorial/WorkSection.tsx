@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 interface WorkSectionProps {
@@ -17,9 +17,17 @@ function StaggeredWorkCard({
   project: any;
   index: number;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
   const isRight = index % 2 !== 0;
+
+  // Scroll-scrub internal image parallax (.work-shift)
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+  const shiftY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -31,10 +39,11 @@ function StaggeredWorkCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0.92, y: 16 }}
+      ref={cardRef}
+      initial={{ opacity: 0.92, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`w-full md:w-[68%] lg:w-[56%] ${
         isRight ? "md:ml-auto" : "md:mr-auto"
       }`}
@@ -48,14 +57,19 @@ function StaggeredWorkCard({
         className="group relative block aspect-[726/440] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10"
       >
         {project.thumbnail ? (
-          <Image
-            src={project.thumbnail}
-            alt={project.title}
-            fill
-            unoptimized={project.thumbnail.startsWith("data:")}
-            sizes="(max-width: 768px) 100vw, 58vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
+          <motion.div
+            style={{ y: shiftY }}
+            className="relative w-full h-[116%] -top-[8%] will-change-transform"
+          >
+            <Image
+              src={project.thumbnail}
+              alt={project.title}
+              fill
+              unoptimized={project.thumbnail.startsWith("data:")}
+              sizes="(max-width: 768px) 100vw, 58vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+          </motion.div>
         ) : (
           <div className="w-full h-full flex items-center justify-center text-white/25 text-5xl font-semibold">
             {project.title?.charAt(0)}

@@ -14,6 +14,9 @@ export function Nav() {
   const [profileName, setProfileName] = useState(
     () => getInitialProfile()?.name || "SHIHAB"
   );
+  const [logoUrl, setLogoUrl] = useState<string>(
+    () => getInitialProfile()?.logoUrl || "/images/logo.png"
+  );
   const [resumeUrl, setResumeUrl] = useState<string | null>(
     () => getInitialProfile()?.resumeUrl || "/uploads/Md_Shihabul_Islam_Resume.pdf"
   );
@@ -27,6 +30,7 @@ export function Nav() {
       .then((res) => res.json())
       .then((data) => {
         if (data && data.name) setProfileName(data.name);
+        if (data && data.logoUrl) setLogoUrl(data.logoUrl);
         if (data && data.resumeUrl) setResumeUrl(data.resumeUrl);
       })
       .catch(() => {});
@@ -66,10 +70,19 @@ export function Nav() {
     };
 
     checkSurface();
+    const observer = new MutationObserver(() => {
+      checkSurface();
+    });
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-header-theme"],
+      subtree: true,
+    });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", checkSurface, { passive: true });
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", checkSurface);
     };
@@ -141,31 +154,26 @@ export function Nav() {
 
   return (
     <header className="fixed top-5 left-5 right-5 md:top-10 md:left-12 md:right-12 z-50 pointer-events-none flex items-start justify-between">
-      {/* Left: Calligraphic S Mark + SHIHAB Wordmark */}
+      {/* Left: User's Real Logo (/images/logo.png) with Adaptive Contrast */}
       <Link
         href="/"
         onClick={handleLogoClick}
-        className="pointer-events-auto group flex flex-col items-center gap-1 select-none transition-transform duration-300 hover:scale-105"
-        aria-label="Shihab Home"
+        className="pointer-events-auto group flex flex-col items-center gap-1.5 select-none transition-transform duration-300 hover:scale-105"
+        aria-label={`${brandWord} Home`}
       >
-        <svg
-          width="40"
-          height="50"
-          viewBox="0 0 48 60"
-          fill="none"
-          className="w-9 h-11 md:w-[44px] md:h-[54px] transition-colors duration-300"
-        >
-          <path
-            d="M35.5 13.5C33.5 7 25 4.5 18 7.5C11.5 10.3 9.5 17.5 14 23C18.5 28.5 31 29.5 35.5 36.5C40 43.5 36.5 52.5 27.5 55C19 57.3 10.5 53 8.5 46.5"
-            stroke={isLightSurface ? "#050505" : "#ffffff"}
-            strokeWidth="2.1"
-            strokeLinecap="round"
+        <div className="relative flex items-center justify-center">
+          <img
+            src={logoUrl || "/images/logo.png"}
+            alt={brandWord}
+            className={`h-9 sm:h-10 md:h-12 w-auto object-contain transition-all duration-300 ${
+              isLightSurface ? "brightness-0" : "brightness-0 invert"
+            }`}
           />
-          <circle cx="38.5" cy="18.5" r="2.6" fill="#d82a21" />
-        </svg>
+          <span className="absolute -top-0.5 -right-2 w-2 h-2 rounded-full bg-[#d82a21] shadow-[0_0_8px_#d82a21]" />
+        </div>
         <span
-          className={`text-[10px] md:text-[11px] font-bold tracking-[0.32em] transition-colors duration-300 ${
-            isLightSurface ? "text-[#050505]" : "text-white"
+          className={`text-[9px] md:text-[10px] font-bold tracking-[0.34em] transition-colors duration-300 ${
+            isLightSurface ? "text-[#050505]" : "text-white/90"
           }`}
         >
           {brandWord}
@@ -213,7 +221,7 @@ export function Nav() {
               exit={{ opacity: 0, scale: 0.9, y: -10 }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: "top right" }}
-              className="w-[290px] sm:w-[320px] rounded-[28px] bg-[#0a0a0a]/80 backdrop-blur-2xl border border-white/15 p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] text-white"
+              className="w-[290px] sm:w-[320px] rounded-[28px] bg-[#0a0a0a]/82 backdrop-blur-2xl border border-white/15 p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] text-white"
             >
               <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/10">
                 <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/45">

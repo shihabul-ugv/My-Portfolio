@@ -9,7 +9,7 @@ const LAYER_ITEMS = [
   "01_Hero_Canvas",
   "02_Selected_Work",
   "03_Design_Process",
-  "04_Craft_Showcase",
+  "04_Studio_Showcase",
 ];
 
 export function CanvasPreloader() {
@@ -34,15 +34,15 @@ export function CanvasPreloader() {
     const t1 = setTimeout(() => setActiveLayerIndex(1), 350);
     const t2 = setTimeout(() => setActiveLayerIndex(2), 700);
     const t3 = setTimeout(() => setActiveLayerIndex(3), 1050);
-    const t4 = setTimeout(() => setActiveLayerIndex(4), 1400);
-    const t5 = setTimeout(() => setClickingPresent(true), 1750);
-    const t6 = setTimeout(() => setExpanding(true), 2050);
+    const t4 = setTimeout(() => setActiveLayerIndex(4), 1450);
+    const t5 = setTimeout(() => setClickingPresent(true), 1850);
+    const t6 = setTimeout(() => setExpanding(true), 2200);
     const t7 = setTimeout(() => {
       try {
         sessionStorage.setItem("shihab-loader-seen", "1");
       } catch {}
       setVisible(false);
-    }, 2500);
+    }, 2650);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
@@ -145,13 +145,13 @@ export function CanvasPreloader() {
             transition={{ duration: 0.35 }}
             className="hidden sm:flex items-center gap-1.5 px-3 py-2 bg-[#141414]/95 border border-white/10 rounded-xl fixed top-6 left-1/2 -translate-x-1/2 shadow-2xl"
           >
-            <span className="p-1.5 rounded-lg bg-[#d82a21] text-white">
+            <span className="p-1.5 rounded-lg text-white/55">
               <MousePointer2 size={14} />
             </span>
             <span className="p-1.5 rounded-lg text-white/55">
               <Frame size={14} />
             </span>
-            <span className="p-1.5 rounded-lg text-white/55">
+            <span className="p-1.5 rounded-lg bg-[#d82a21] text-white">
               <PenTool size={14} />
             </span>
             <span className="p-1.5 rounded-lg text-white/55">
@@ -167,7 +167,7 @@ export function CanvasPreloader() {
               dismiss();
             }}
             animate={{
-              scale: clickingPresent ? [1, 0.92, 1.04, 1] : 1,
+              scale: clickingPresent ? [1, 0.92, 1.06, 1] : 1,
               opacity: expanding ? 0 : 1,
             }}
             transition={{ duration: 0.3 }}
@@ -177,9 +177,9 @@ export function CanvasPreloader() {
             <span>Present</span>
           </motion.button>
 
-          {/* Animated Multiplayer Cursor moving to Present */}
+          {/* Animated Multiplayer Cursor tracing then clicking Present */}
           <motion.div
-            initial={{ x: -30, y: 20, opacity: 0 }}
+            initial={{ x: -90, y: 10, opacity: 0 }}
             animate={
               clickingPresent
                 ? {
@@ -188,13 +188,13 @@ export function CanvasPreloader() {
                     opacity: expanding ? 0 : 1,
                   }
                 : {
-                    x: [-60, 40, 100],
-                    y: [20, -10, 15],
+                    x: [-80, 10, 85, 115],
+                    y: [22, -16, 18, -6],
                     opacity: 1,
                   }
             }
             transition={{
-              duration: clickingPresent ? 0.5 : 1.5,
+              duration: clickingPresent ? 0.48 : 1.75,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="pointer-events-none fixed z-30 flex items-start"
@@ -217,11 +217,11 @@ export function CanvasPreloader() {
           <motion.div
             initial={{ scale: 0.94, opacity: 0 }}
             animate={{
-              scale: expanding ? 1.45 : 1,
+              scale: expanding ? 1.48 : 1,
               opacity: expanding ? 0 : 1,
             }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-[760px] aspect-[16/10] border border-[#d82a21] bg-[#080808]/95 flex flex-col items-center justify-center shadow-[0_0_80px_rgba(216,42,33,0.12)]"
+            className="relative w-full max-w-[760px] aspect-[16/10] border border-[#d82a21] bg-[#080808]/95 flex flex-col items-center justify-center shadow-[0_0_80px_rgba(216,42,33,0.14)]"
           >
             {/* Dimension Pill */}
             <div className="absolute -top-7 left-0 flex items-center gap-2 text-[11px] font-mono text-[#f57468]">
@@ -236,36 +236,85 @@ export function CanvasPreloader() {
             <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-[#d82a21]" />
             <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-[#d82a21]" />
 
-            {/* Subtle Bezier Signature Reveal */}
+            {/* User's Real Logo + Pen Stroke Flourish + Signature */}
             <div className="relative flex flex-col items-center">
-              <motion.div
-                initial={{ clipPath: "inset(0 100% 0 0)" }}
-                animate={{ clipPath: "inset(0 0% 0 0)" }}
-                transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
-                className="relative px-6 py-2"
-              >
-                <span className="font-signature text-7xl sm:text-8xl md:text-9xl text-white tracking-wide block leading-none">
-                  shihab
-                </span>
-              </motion.div>
+              <motion.img
+                src="/images/logo.png"
+                alt="Shihab Logo"
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5 }}
+                className="h-12 sm:h-14 w-auto object-contain brightness-0 invert mb-3"
+              />
 
-              {/* Bezier Anchor Guide Nodes */}
-              <motion.div
-                initial={{ opacity: 0, scaleX: 0.4 }}
-                animate={{ opacity: [0, 1, 1, 0.2], scaleX: 1 }}
-                transition={{ duration: 1.5 }}
-                className="w-48 sm:w-64 h-px bg-[#d82a21]/60 relative mt-1 flex items-center justify-between"
-              >
-                <span className="w-2 h-2 bg-white border border-[#d82a21] -ml-1" />
-                <span className="w-2 h-2 rounded-full bg-[#d82a21]" />
-                <span className="w-2 h-2 bg-white border border-[#d82a21] -mr-1" />
-              </motion.div>
+              {/* Animated SVG Pen Flourish + Signature */}
+              <div className="relative flex flex-col items-center">
+                <motion.div
+                  initial={{ clipPath: "inset(0 100% 0 0)" }}
+                  animate={{ clipPath: "inset(0 0% 0 0)" }}
+                  transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="px-6"
+                >
+                  <span className="font-signature text-6xl sm:text-7xl md:text-8xl text-white tracking-wide block leading-none">
+                    shihab
+                  </span>
+                </motion.div>
+
+                {/* Live Pen-Drawn Vector Underline */}
+                <svg
+                  viewBox="0 0 260 28"
+                  className="w-48 sm:w-64 h-6 mt-1 overflow-visible"
+                  fill="none"
+                >
+                  <motion.path
+                    d="M8 18 C 65 4, 175 26, 252 10"
+                    stroke="#d82a21"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                  {/* Anchor Handles */}
+                  <motion.rect
+                    x="4"
+                    y="14"
+                    width="7"
+                    height="7"
+                    fill="#ffffff"
+                    stroke="#d82a21"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 1, 1, 0.25] }}
+                    transition={{ duration: 1.5 }}
+                  />
+                  <motion.circle
+                    cx="130"
+                    cy="14"
+                    r="3.5"
+                    fill="#d82a21"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 1, 1, 0.25] }}
+                    transition={{ duration: 1.5 }}
+                  />
+                  <motion.rect
+                    x="248"
+                    y="6"
+                    width="7"
+                    height="7"
+                    fill="#ffffff"
+                    stroke="#d82a21"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 1, 1, 0.25] }}
+                    transition={{ duration: 1.5 }}
+                  />
+                </svg>
+              </div>
 
               <motion.p
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7, duration: 0.4 }}
-                className="mt-5 text-[11px] font-mono uppercase tracking-[0.28em] text-white/55"
+                transition={{ delay: 0.55, duration: 0.4 }}
+                className="mt-4 text-[11px] font-mono uppercase tracking-[0.28em] text-white/55"
               >
                 UX/UI Designer &bull; Portfolio
               </motion.p>

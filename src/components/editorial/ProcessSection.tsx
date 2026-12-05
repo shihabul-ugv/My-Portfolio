@@ -7,31 +7,34 @@ const PROCESS_STEPS = [
     num: "01",
     title: "Discover",
     description:
-      "Every project starts with curiosity. I get to know your business, your users, and the real challenges they face. Through research, audits, and conversations, I uncover where thoughtful design creates measurable impact.",
-    tags: ["User Research", "Business Goals", "UX Audit"],
+      "Every project starts with curiosity. I get to know your business, your users, and the challenges they face. Through conversations, research, and a closer look at the existing experience, I uncover what matters and where design can make a measurable difference.",
+    tags: ["User Research", "Business Goals", "Experience Review"],
   },
   {
     num: "02",
     title: "Define",
     description:
-      "I turn research findings into clear direction. By structuring information architecture, mapping user flows, and setting sharp priorities, the product gains a logical skeleton before moving into pixels.",
-    tags: ["Information Architecture", "User Flows", "Product Strategy"],
+      "I turn what I've learned into a clear direction. By organizing information architecture, mapping user journeys, and setting sharp priorities, I give the experience a logical structure that makes sense before moving into visual details.",
+    tags: ["Information Architecture", "User Flows", "Design Direction"],
   },
   {
     num: "03",
     title: "Design",
     description:
-      "Thinking becomes tangible. I transition from wireframes into high-fidelity UI systems, typography hierarchies, and interactive Figma prototypes designed around human intuition and brand character.",
+      "This is where thinking becomes something tangible you can see and explore. I move from wireframes to detailed interfaces and interactive prototypes, shaping layouts, typography, and motion around the way real people use the product.",
     tags: ["Wireframes", "Visual Design", "Interactive Prototypes"],
   },
   {
     num: "04",
     title: "Refine",
     description:
-      "Great interfaces are built in the details. Through usability checks, developer specs, responsive QA, and token alignment, I polish every edge case so the shipped product matches the vision.",
+      "Great interfaces live in the craft of every edge case. Through usability testing, developer specs, responsive QA, and tokenized design system polish, I ensure the shipped product delivers lasting clarity.",
     tags: ["Usability Testing", "Design Systems", "Dev Handoff"],
   },
 ];
+
+// Each step sits at 26deg spacing on the circular dial so rotation aligns it cleanly with 3 o'clock (0deg)
+const STEP_ANGLES = [-39, -13, 13, 39];
 
 export function ProcessSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -39,7 +42,7 @@ export function ProcessSection() {
 
   useEffect(() => {
     const onScroll = () => {
-      const centerY = window.innerHeight * 0.48;
+      const centerY = window.innerHeight * 0.46;
       let bestIdx = 0;
       let bestDist = Infinity;
       stepRefs.current.forEach((el, idx) => {
@@ -60,7 +63,15 @@ export function ProcessSection() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const ringRotation = -activeIndex * 28;
+  const scrollToStep = (idx: number) => {
+    const target = stepRefs.current[idx];
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  // Rotate dial so STEP_ANGLES[activeIndex] arrives at 0deg (3 o'clock red indicator dot)
+  const dialRotation = -STEP_ANGLES[activeIndex];
 
   return (
     <section
@@ -70,11 +81,11 @@ export function ProcessSection() {
       {/* Breathing Crimson/Coral Right-Edge Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-40 w-[520px] h-[520px] rounded-full animate-breathe-glow"
+        className="pointer-events-none absolute top-1/2 -right-40 w-[560px] h-[560px] rounded-full animate-breathe-glow"
         style={{
           background:
             "radial-gradient(circle, rgba(216,42,33,0.48) 0%, rgba(245,116,104,0.22) 40%, rgba(5,5,5,0) 72%)",
-          filter: "blur(36px)",
+          filter: "blur(38px)",
         }}
       />
 
@@ -87,31 +98,71 @@ export function ProcessSection() {
           </h2>
         </div>
 
-        {/* Sticky Left Dial + Right Steps */}
+        {/* Sticky Left Rotating Orbital Dial + Right Scroll-Paced Steps */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Desktop Left Rotating Dial Stage */}
-          <div className="hidden lg:block lg:col-span-4 sticky top-36 h-[420px]">
+          {/* Desktop Left Orbital Numbered Dial (matching atiasilvia.com's 800px edge dial) */}
+          <div className="hidden lg:block lg:col-span-4 sticky top-32 h-[480px]">
             <div className="relative w-full h-full flex items-center">
-              {/* Outer 800px Circular Ring anchored off left edge */}
+              {/* Large Orbital Ring anchored off left edge */}
               <div
-                className="absolute -left-[460px] w-[620px] h-[620px] rounded-full border border-white/15 transition-transform duration-700 ease-out flex items-center justify-end"
-                style={{ transform: `rotate(${ringRotation}deg)` }}
+                className="absolute -left-[520px] w-[720px] h-[720px] rounded-full border border-white/15 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ transform: `rotate(${dialRotation}deg)` }}
               >
-                <span className="w-3 h-3 rounded-full bg-white/30 -mr-1.5" />
+                {/* Decorative Tick Marks along circumference */}
+                {[-52, -26, 0, 26, 52].map((deg) => (
+                  <div
+                    key={deg}
+                    className="absolute inset-0 flex items-center justify-end pointer-events-none"
+                    style={{ transform: `rotate(${deg}deg)` }}
+                  >
+                    <span className="w-2.5 h-px bg-white/20 -mr-1.5" />
+                  </div>
+                ))}
+
+                {/* Interactive Orbital Numbers 01 - 04 */}
+                {PROCESS_STEPS.map((step, idx) => {
+                  const angle = STEP_ANGLES[idx];
+                  const isActive = idx === activeIndex;
+                  return (
+                    <div
+                      key={step.num}
+                      className="absolute inset-0 flex items-center justify-end pointer-events-none"
+                      style={{ transform: `rotate(${angle}deg)` }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => scrollToStep(idx)}
+                        className="pointer-events-auto translate-x-10 flex items-center gap-2.5 cursor-pointer group"
+                        style={{
+                          transform: `translateX(44px) rotate(${-(
+                            dialRotation + angle
+                          )}deg)`,
+                        }}
+                      >
+                        <span
+                          className={`font-mono text-2xl font-semibold transition-all duration-300 ${
+                            isActive
+                              ? "text-white scale-110"
+                              : "text-white/25 group-hover:text-white/60"
+                          }`}
+                        >
+                          {step.num}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
 
-              {/* Stationary 3 o'clock Crimson Indicator Dot */}
-              <div className="relative z-10 ml-[154px] flex items-center gap-4">
-                <span className="w-3.5 h-3.5 rounded-full bg-[#d82a21] shadow-[0_0_20px_rgba(216,42,33,0.9)]" />
-                <span className="font-mono text-sm tracking-widest text-[#f57468]">
-                  STEP {PROCESS_STEPS[activeIndex]?.num}
-                </span>
+              {/* Stationary 3 o'clock Glowing Crimson Indicator Dot */}
+              <div className="relative z-20 ml-[193px] flex items-center gap-3 pointer-events-none">
+                <span className="w-3.5 h-3.5 rounded-full bg-[#d82a21] shadow-[0_0_24px_rgba(216,42,33,1)] ring-4 ring-[#d82a21]/20" />
               </div>
             </div>
           </div>
 
-          {/* Steps List */}
-          <div className="lg:col-span-8 space-y-14 sm:space-y-24 pl-5 lg:pl-0 border-l lg:border-l-0 border-white/10">
+          {/* Right Scrollable Steps (generous vertical pacing per step) */}
+          <div className="lg:col-span-8 space-y-16 sm:space-y-28 lg:space-y-36 pl-5 lg:pl-0 border-l lg:border-l-0 border-white/10">
             {PROCESS_STEPS.map((step, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -120,8 +171,11 @@ export function ProcessSection() {
                   ref={(el) => {
                     stepRefs.current[idx] = el;
                   }}
-                  className={`relative transition-opacity duration-500 ${
-                    isActive ? "opacity-100" : "opacity-35 hover:opacity-75"
+                  onClick={() => scrollToStep(idx)}
+                  className={`relative cursor-pointer transition-all duration-500 ${
+                    isActive
+                      ? "opacity-100 translate-x-0"
+                      : "opacity-30 hover:opacity-75 lg:translate-x-1"
                   }`}
                 >
                   {/* Mobile Timeline Dot */}
@@ -133,12 +187,12 @@ export function ProcessSection() {
                     }`}
                   />
 
-                  <h3 className="text-[28px] sm:text-[38px] lg:text-[44px] font-semibold tracking-tight mb-4">
+                  <h3 className="text-[28px] sm:text-[40px] lg:text-[48px] font-semibold tracking-tight mb-4">
                     <span className="text-white/35 mr-3">{step.num} /</span>
                     <span className="text-white">{step.title}</span>
                   </h3>
 
-                  <p className="text-[16px] sm:text-[18px] leading-[1.65] text-white/70 max-w-2xl mb-6">
+                  <p className="text-[16px] sm:text-[18px] leading-[1.68] text-white/75 max-w-2xl mb-6">
                     {step.description}
                   </p>
 
@@ -146,7 +200,11 @@ export function ProcessSection() {
                     {step.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-4 py-1.5 rounded-full bg-[#141414] border border-white/12 text-xs sm:text-[13px] font-medium text-white/80"
+                        className={`px-4 py-1.5 rounded-full border text-xs sm:text-[13px] font-medium transition-colors ${
+                          isActive
+                            ? "bg-[#1a1a1a] border-[#d82a21]/45 text-white"
+                            : "bg-[#141414] border-white/12 text-white/70"
+                        }`}
                       >
                         {tag}
                       </span>

@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { CERTIFICATES } from "@/lib/certificates";
 
@@ -9,6 +11,15 @@ interface Props {
   experiences: any[];
   skills: any[];
 }
+
+const ARC_SHOTS = [
+  { src: "/uploads/atelier-hero.png", label: "ATELIER Cover", yOffset: 38, rot: -10 },
+  { src: "/uploads/dealr-module-6.png", label: "DEALR Offers", yOffset: 14, rot: -6 },
+  { src: "/uploads/solea-hero.png", label: "SOLÉA® Resort", yOffset: 2, rot: -2 },
+  { src: "/uploads/heykind-module-4.png", label: "HeyKind Studio", yOffset: 0, rot: 2 },
+  { src: "/uploads/atelier-desktop.png", label: "ATELIER Desktop", yOffset: 8, rot: 6 },
+  { src: "/uploads/dealr-module-9.png", label: "DEALR Voucher", yOffset: 24, rot: 10 },
+];
 
 const RING_SHOTS = [
   { src: "/uploads/atelier-hero.png", label: "ATELIER Hero" },
@@ -26,6 +37,22 @@ const RING_SHOTS = [
 ];
 
 export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
+  const arcRef = useRef<HTMLElement>(null);
+  const expRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress: arcProgress } = useScroll({
+    target: arcRef,
+    offset: ["start end", "end start"],
+  });
+  const arcX = useTransform(arcProgress, [0, 1], ["-6%", "6%"]);
+
+  const { scrollYProgress: expProgress } = useScroll({
+    target: expRef,
+    offset: ["start end", "end start"],
+  });
+  const previewOneY = useTransform(expProgress, [0, 1], [35, -35]);
+  const previewTwoY = useTransform(expProgress, [0, 1], [-20, 40]);
+
   const safeExperiences =
     Array.isArray(experiences) && experiences.length > 0
       ? experiences
@@ -54,6 +81,43 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
 
   return (
     <>
+      {/* 0. Sweeping Curved UI Craft Arc (matching atiasilvia.com Art Arc) */}
+      <section
+        ref={arcRef}
+        className="relative bg-[#050505] text-white py-20 sm:py-28 overflow-hidden"
+      >
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mb-12 sm:mb-16">
+          <h2 className="text-[36px] sm:text-[56px] lg:text-[68px] font-semibold leading-[1.12] tracking-[-0.02em]">
+            <span className="block text-white">Beyond screens,</span>
+            <span className="block text-white/45">I craft systems.</span>
+          </h2>
+        </div>
+
+        {/* Sweeping Scroll-Driven Curved Row */}
+        <motion.div
+          style={{ x: arcX }}
+          className="flex items-center justify-center gap-4 sm:gap-7 px-4 will-change-transform"
+        >
+          {ARC_SHOTS.map((shot, i) => (
+            <div
+              key={shot.src + i}
+              className="w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 shrink-0 rounded-2xl overflow-hidden border border-white/15 bg-[#121212] shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-transform duration-500 hover:scale-105"
+              style={{
+                transform: `translateY(${shot.yOffset}px) rotate(${shot.rot}deg)`,
+              }}
+            >
+              <Image
+                src={shot.src}
+                alt={shot.label}
+                width={260}
+                height={260}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          ))}
+        </motion.div>
+      </section>
+
       {/* 1. Orbiting UI Shots Showcase Ring */}
       <section className="relative bg-[#050505] text-white py-20 sm:py-36 overflow-hidden">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12">
@@ -101,32 +165,39 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
         </div>
       </section>
 
-      {/* 2. Experience & Career Timeline */}
+      {/* 2. Experience & Career Timeline (Scroll-Driven Stacked Mockups) */}
       <section
+        ref={expRef}
         id="experience"
         className="relative bg-[#050505] text-white py-24 sm:py-32 overflow-hidden scroll-mt-10"
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-            {/* Left Stacked Angled UI Previews */}
-            <div className="lg:col-span-5 relative h-[320px] sm:h-[440px] flex items-center justify-center">
-              <div className="relative w-52 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-[#121212] shadow-2xl -rotate-6 -translate-x-6 sm:-translate-x-10 -translate-y-8 sm:-translate-y-10 transition-transform duration-500 hover:rotate-0">
+            {/* Left Stacked Scroll-Parallax UI Previews */}
+            <div className="lg:col-span-5 relative h-[340px] sm:h-[460px] flex items-center justify-center">
+              <motion.div
+                style={{ y: previewOneY }}
+                className="relative w-52 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-[#121212] shadow-2xl -rotate-6 -translate-x-6 sm:-translate-x-10 -translate-y-8 sm:-translate-y-10 transition-transform duration-500 hover:rotate-0 will-change-transform"
+              >
                 <Image
                   src="/uploads/atelier-desktop.png"
                   alt="ATELIER UI Preview"
                   fill
                   className="object-cover"
                 />
-              </div>
+              </motion.div>
 
-              <div className="relative w-52 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden border border-white/20 bg-[#121212] shadow-2xl rotate-6 translate-x-4 sm:translate-x-6 translate-y-10 sm:translate-y-12 transition-transform duration-500 hover:rotate-0">
+              <motion.div
+                style={{ y: previewTwoY }}
+                className="relative w-52 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden border border-white/20 bg-[#121212] shadow-2xl rotate-6 translate-x-4 sm:translate-x-6 translate-y-10 sm:translate-y-12 transition-transform duration-500 hover:rotate-0 will-change-transform"
+              >
                 <Image
                   src="/uploads/dealr-hero.png"
                   alt="DEALR UI Preview"
                   fill
                   className="object-cover"
                 />
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Experience & Academic Typography */}
@@ -142,17 +213,14 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
 
               <div className="space-y-10 border-t border-white/10 pt-8">
                 {safeExperiences.map((exp, idx) => (
-                  <div
-                    key={exp.id || idx}
-                    className="group"
-                  >
+                  <div key={exp.id || idx} className="group">
                     <p className="text-xs font-mono uppercase tracking-widest text-white/45 mb-2">
                       {exp.period}
                     </p>
                     <h3 className="text-[28px] sm:text-[38px] lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-white group-hover:text-[#f57468] transition-colors">
                       {exp.company} — {exp.role}
                     </h3>
-                    <p className="mt-3 text-[15px] sm:text-[17px] leading-[1.6] text-white/60 max-w-xl">
+                    <p className="mt-3 text-[15px] sm:text-[17px] leading-[1.6] text-white/65 max-w-xl">
                       {exp.description}
                     </p>
                   </div>
@@ -176,7 +244,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
         </div>
       </section>
 
-      {/* 3. Credentials (Microsoft & IBM) + Core Skills Grid (Brands Grid Inspired) */}
+      {/* 3. Credentials (Microsoft & IBM) + Core Skills Grid */}
       <section
         id="certifications"
         className="relative bg-[#050505] text-white py-24 sm:py-32 scroll-mt-10"

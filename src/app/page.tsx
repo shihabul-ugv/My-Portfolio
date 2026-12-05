@@ -14,6 +14,7 @@ import { ServicesSection } from "@/components/editorial/ServicesSection";
 import { ProcessSection } from "@/components/editorial/ProcessSection";
 import { PurposeSection } from "@/components/editorial/PurposeSection";
 import { UiShowcaseAndExperienceSection } from "@/components/editorial/UiShowcaseAndExperienceSection";
+import { StudioMonitorShowcase } from "@/components/editorial/StudioMonitorShowcase";
 import { FooterCta } from "@/components/editorial/FooterCta";
 
 export default function Home() {
@@ -101,6 +102,7 @@ export default function Home() {
         experiences={experiences}
         skills={skills}
       />
+      <StudioMonitorShowcase />
       <FooterCta profile={profile} />
     </main>
   );

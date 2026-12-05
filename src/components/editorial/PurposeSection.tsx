@@ -1,29 +1,41 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 const RAYS = ["01", "02", "03", "04", "05", "06", "07", "08"];
 
 export function PurposeSection() {
   const containerRef = useRef<HTMLElement>(null);
   const [isDark, setIsDark] = useState(false);
-  const [rotation, setRotation] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  const rotation = useTransform(scrollYProgress, [0, 1], [0, 52]);
 
   useEffect(() => {
-    const onScroll = () => {
+    const syncTheme = () => {
       const el = containerRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const total = Math.max(rect.height - window.innerHeight, 1);
       const progress = Math.min(Math.max(-rect.top / total, 0), 1);
       setIsDark(progress >= 0.45);
-      setRotation(progress * 45);
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    syncTheme();
+    const unsubscribe = scrollYProgress.on("change", (latest) => {
+      setIsDark(latest >= 0.45);
+    });
+    window.addEventListener("scroll", syncTheme, { passive: true });
+    return () => {
+      unsubscribe();
+      window.removeEventListener("scroll", syncTheme);
+    };
+  }, [scrollYProgress]);
 
   return (
     <section
@@ -35,11 +47,11 @@ export function PurposeSection() {
       }`}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center px-6">
-        {/* Radial Rotating Lines 01 - 08 */}
-        <div
+        {/* Smooth Scroll-Driven Radial Lines 01 - 08 */}
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center transition-transform duration-150"
-          style={{ transform: `rotate(${rotation}deg)` }}
+          className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-transform"
+          style={{ rotate: rotation }}
         >
           <div className="relative w-[min(86vw,780px)] h-[min(86vw,780px)]">
             {RAYS.map((num, idx) => {
@@ -68,15 +80,15 @@ export function PurposeSection() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Masked Swapping Statement */}
         <div className="relative z-10 text-center max-w-3xl">
-          <div className="overflow-hidden">
+          <div className="overflow-hidden relative py-2">
             <h2
               className={`text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.025em] transition-all duration-500 ${
                 isDark
-                  ? "opacity-0 -translate-y-6 absolute inset-x-0 pointer-events-none"
+                  ? "opacity-0 -translate-y-8 absolute inset-x-0 pointer-events-none"
                   : "opacity-100 translate-y-0"
               }`}
             >
@@ -87,7 +99,7 @@ export function PurposeSection() {
               className={`text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.025em] transition-all duration-500 ${
                 isDark
                   ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-6 absolute inset-x-0 pointer-events-none"
+                  : "opacity-0 translate-y-8 absolute inset-x-0 pointer-events-none"
               }`}
             >
               And craft interfaces{" "}

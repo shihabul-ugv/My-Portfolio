@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,9 +51,22 @@ const SHOWCASE_SLIDES = [
 
 export function EditorialHero({ profile }: EditorialHeroProps) {
   const { openResumeModal, prefetchResume } = useResumeModal();
+  const heroRef = useRef<HTMLElement>(null);
 
-  // Interactive Rich-Text Editor State (like atiasilvia.com)
-  const [headingLevel, setHeadingLevel] = useState<"Heading 1" | "Heading 2" | "Heading 3">("Heading 1");
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Scroll parallax matching atiasilvia.com (.hero-inner & .hero-shot)
+  const heroInnerY = useTransform(scrollYProgress, [0, 1], [0, 95]);
+  const heroShotY = useTransform(scrollYProgress, [0, 1], [0, 130]);
+  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+
+  // Interactive Rich-Text Editor State
+  const [headingLevel, setHeadingLevel] = useState<
+    "Heading 1" | "Heading 2" | "Heading 3"
+  >("Heading 1");
   const [headingMenuOpen, setHeadingMenuOpen] = useState(false);
   const [colorMenuOpen, setColorMenuOpen] = useState(false);
   const [isBold, setIsBold] = useState(false);
@@ -67,10 +85,11 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
   }, []);
 
   const currentSlide = SHOWCASE_SLIDES[slideIdx];
-  const watermarkName = (profile?.name || "shihab")
-    .toLowerCase()
-    .replace(/[^a-z]/g, "")
-    .slice(0, 10) || "shihab";
+  const watermarkName =
+    (profile?.name || "shihab")
+      .toLowerCase()
+      .replace(/[^a-z]/g, "")
+      .slice(0, 10) || "shihab";
 
   const headingScaleClass =
     headingLevel === "Heading 1"
@@ -81,6 +100,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       className="relative min-h-[100svh] bg-[#050505] text-white flex flex-col justify-between overflow-hidden pt-24 sm:pt-28 lg:pt-32"
     >
@@ -88,7 +108,10 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
       <div className="relative z-20 w-full max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 lg:gap-12">
           {/* Left: Interactive Rich-Text Toolbar + Headline */}
-          <div className="max-w-[630px]">
+          <motion.div
+            style={{ y: heroInnerY }}
+            className="max-w-[630px] will-change-transform"
+          >
             {/* Role Tag */}
             <div className="mb-3">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-mono uppercase tracking-[0.2em] text-white/75">
@@ -99,7 +122,6 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
 
             {/* Interactive Rich-Text Editor Toolbar */}
             <div className="relative inline-flex items-center gap-1 px-2.5 py-1.5 mb-2.5 rounded-xl bg-[#141414]/95 border border-white/15 shadow-2xl select-none">
-              {/* Heading Dropdown */}
               <div className="relative">
                 <button
                   type="button"
@@ -139,7 +161,6 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
 
               <span className="w-px h-4 bg-white/15 mx-1" />
 
-              {/* Bold Toggle */}
               <button
                 type="button"
                 onClick={() => setIsBold((v) => !v)}
@@ -153,7 +174,6 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
                 B
               </button>
 
-              {/* Italic (Cormorant Infant) Toggle */}
               <button
                 type="button"
                 onClick={() => setIsItalic((v) => !v)}
@@ -167,7 +187,6 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
                 I
               </button>
 
-              {/* Underline Toggle */}
               <button
                 type="button"
                 onClick={() => setIsUnderline((v) => !v)}
@@ -183,7 +202,6 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
 
               <span className="w-px h-4 bg-white/15 mx-1" />
 
-              {/* Color Swatch Picker */}
               <div className="relative">
                 <button
                   type="button"
@@ -259,10 +277,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
 
             {/* Subtle Quick Actions */}
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <a
-                href="#work"
-                className="editorial-pill-btn"
-              >
+              <a href="#work" className="editorial-pill-btn">
                 <ArrowUpRight size={17} className="pill-arrow rotate-90" />
                 <span className="pill-label">Selected Work</span>
               </a>
@@ -280,10 +295,13 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
                 </button>
               )}
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Synchronized Showcase Frame */}
-          <div className="w-full lg:w-[440px] xl:w-[490px] shrink-0">
+          <motion.div
+            style={{ y: heroShotY }}
+            className="w-full lg:w-[440px] xl:w-[490px] shrink-0 will-change-transform"
+          >
             <Link
               href={`/projects/${currentSlide.slug}`}
               className="group block relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
@@ -302,7 +320,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
                     alt={currentSlide.projectTitle}
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 530px"
+                    sizes="(max-width: 1024px) 100vw, 500px"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </motion.div>
@@ -318,14 +336,15 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
                 </span>
               </div>
             </Link>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Bottom: WebGL Crimson Wave + Giant Color-Dodge Name Watermark */}
       <div className="relative mt-8 sm:mt-10 lg:mt-6 pt-8 sm:pt-12">
         <HeroWaveCanvas />
-        <div
+        <motion.div
+          style={{ y: watermarkY }}
           aria-hidden="true"
           className="relative z-10 w-full text-center select-none pointer-events-none overflow-hidden leading-[0.82] -mb-[1.5vw]"
         >
@@ -341,7 +360,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
           >
             {watermarkName}
           </span>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
