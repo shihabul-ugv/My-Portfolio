@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 const RAYS = ["01", "02", "03", "04", "05", "06", "07", "08"];
 
@@ -11,10 +11,16 @@ export function PurposeSection() {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"],
+    offset: ["start end", "end start"],
   });
 
-  const rotation = useTransform(scrollYProgress, [0, 1], [0, 52]);
+  // 0deg -> 180deg radial sweep smoothed with spring inertia
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 22,
+    mass: 0.5,
+  });
+  const rotation = useTransform(smoothProgress, [0, 1], [0, 180]);
 
   useEffect(() => {
     const syncTheme = () => {
@@ -23,39 +29,33 @@ export function PurposeSection() {
       const rect = el.getBoundingClientRect();
       const total = Math.max(rect.height - window.innerHeight, 1);
       const progress = Math.min(Math.max(-rect.top / total, 0), 1);
-      setIsDark(progress >= 0.45);
+      setIsDark(progress >= 0.46);
     };
 
     syncTheme();
-    const unsubscribe = scrollYProgress.on("change", (latest) => {
-      setIsDark(latest >= 0.45);
-    });
     window.addEventListener("scroll", syncTheme, { passive: true });
-    return () => {
-      unsubscribe();
-      window.removeEventListener("scroll", syncTheme);
-    };
-  }, [scrollYProgress]);
+    return () => window.removeEventListener("scroll", syncTheme);
+  }, []);
 
   return (
     <section
       ref={containerRef}
       id="purpose"
       data-header-theme={isDark ? "dark" : "light"}
-      className={`relative h-[165vh] transition-colors duration-500 ${
+      className={`relative h-[195vh] transition-colors duration-300 ease-[cubic-bezier(0.17,0.84,0.44,1)] ${
         isDark ? "bg-[#050505] text-white" : "bg-[#e6e6e6] text-[#050505]"
       }`}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center px-6">
-        {/* Smooth Scroll-Driven Radial Lines 01 - 08 */}
+        {/* Radial 01-08 Lines Rotating 0 -> 180 deg across scroll */}
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center will-change-transform"
           style={{ rotate: rotation }}
         >
-          <div className="relative w-[min(86vw,780px)] h-[min(86vw,780px)]">
+          <div className="relative w-[min(90vw,860px)] h-[min(90vw,860px)]">
             {RAYS.map((num, idx) => {
-              const angle = idx * 45;
+              const angle = idx * 45 - 2.3;
               return (
                 <div
                   key={num}
@@ -64,15 +64,15 @@ export function PurposeSection() {
                 >
                   <div className="flex flex-col items-center h-1/2">
                     <span
-                      className={`text-[11px] font-mono mb-2 transition-colors duration-500 ${
-                        isDark ? "text-white/30" : "text-black/30"
+                      className={`text-[12px] font-mono mb-2.5 transition-colors duration-300 ${
+                        isDark ? "text-white/45" : "text-black/35"
                       }`}
                     >
                       {num}
                     </span>
                     <span
-                      className={`w-px flex-1 transition-colors duration-500 ${
-                        isDark ? "bg-white/[0.08]" : "bg-black/[0.08]"
+                      className={`w-px flex-1 transition-colors duration-300 ${
+                        isDark ? "bg-white/[0.14]" : "bg-black/[0.12]"
                       }`}
                     />
                   </div>
@@ -82,27 +82,30 @@ export function PurposeSection() {
           </div>
         </motion.div>
 
-        {/* Masked Swapping Statement */}
+        {/* Masked Vertical Slide Statement Swap */}
         <div className="relative z-10 text-center max-w-3xl">
-          <div className="overflow-hidden relative py-2">
+          <div className="relative h-[120px] sm:h-[170px] flex items-center justify-center overflow-hidden">
             <h2
-              className={`text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.025em] transition-all duration-500 ${
+              className={`text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.025em] transition-all duration-700 ease-[cubic-bezier(0.17,0.84,0.44,1)] ${
                 isDark
-                  ? "opacity-0 -translate-y-8 absolute inset-x-0 pointer-events-none"
+                  ? "opacity-0 -translate-y-[105%] pointer-events-none"
                   : "opacity-100 translate-y-0"
               }`}
             >
-              I design with purpose.
+              I design with
+              <br />
+              purpose.
             </h2>
 
             <h2
-              className={`text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.025em] transition-all duration-500 ${
+              className={`absolute inset-x-0 text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.025em] transition-all duration-700 ease-[cubic-bezier(0.17,0.84,0.44,1)] ${
                 isDark
                   ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8 absolute inset-x-0 pointer-events-none"
+                  : "opacity-0 translate-y-[105%] pointer-events-none"
               }`}
             >
-              And craft interfaces{" "}
+              And craft interfaces
+              <br />
               <span className="font-editorial italic text-[#f57468] font-semibold">
                 with feeling.
               </span>

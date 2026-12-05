@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { CERTIFICATES } from "@/lib/certificates";
 
@@ -12,13 +12,15 @@ interface Props {
   skills: any[];
 }
 
+// Sweeping curved arc coordinates (parabolic sag + tilt matching atiasilvia's arc)
 const ARC_SHOTS = [
-  { src: "/uploads/atelier-cover.png", label: "ATELIER Cover", yOffset: 38, rot: -10 },
-  { src: "/uploads/dealr-cover.png", label: "DEALR Cover", yOffset: 14, rot: -6 },
-  { src: "/uploads/solea-cover.png", label: "SOLÉA® Cover", yOffset: 2, rot: -2 },
-  { src: "/uploads/heykind-cover.png", label: "HeyKind Cover", yOffset: 0, rot: 2 },
-  { src: "/uploads/mauritius-cover.png", label: "Mauritius Cover", yOffset: 8, rot: 6 },
-  { src: "/uploads/memorial-cover.png", label: "Memorial Cover", yOffset: 24, rot: 10 },
+  { src: "/uploads/atelier-cover.png", label: "ATELIER Cover", yOffset: 95, rot: -18 },
+  { src: "/uploads/dealr-cover.png", label: "DEALR Cover", yOffset: 44, rot: -11 },
+  { src: "/uploads/solea-cover.png", label: "SOLÉA® Cover", yOffset: 10, rot: -4 },
+  { src: "/uploads/heykind-cover.png", label: "HeyKind Cover", yOffset: -2, rot: 2 },
+  { src: "/uploads/mauritius-cover.png", label: "Mauritius Cover", yOffset: 14, rot: 8 },
+  { src: "/uploads/memorial-cover.png", label: "Memorial Cover", yOffset: 46, rot: 14 },
+  { src: "/uploads/atelier-desktop.png", label: "ATELIER Desktop", yOffset: 98, rot: 20 },
 ];
 
 const RING_SHOTS = [
@@ -36,22 +38,70 @@ const RING_SHOTS = [
   { src: "/uploads/dealr-module-9.png", label: "DEALR Voucher" },
 ];
 
+// Experience half-ring angled thumbnails on the left (atiasilvia TILTS = [-14, 12, -9, 15, -11])
+const HALF_RING_WORK = [
+  { src: "/uploads/atelier-cover.png", alt: "ATELIER", angleDeg: -58, tiltDeg: -14, x: -24 },
+  { src: "/uploads/dealr-cover.png", alt: "DEALR", angleDeg: -28, tiltDeg: 12, x: 56 },
+  { src: "/uploads/solea-cover.png", alt: "SOLÉA", angleDeg: 0, tiltDeg: -9, x: 96 },
+  { src: "/uploads/heykind-cover.png", alt: "HeyKind", angleDeg: 28, tiltDeg: 15, x: 54 },
+  { src: "/uploads/mauritius-cover.png", alt: "Mauritius", angleDeg: 58, tiltDeg: -11, x: -22 },
+];
+
 export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
   const arcRef = useRef<HTMLElement>(null);
+  const ringRef = useRef<HTMLElement>(null);
   const expRef = useRef<HTMLElement>(null);
+  const expItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [activeExpIndex, setActiveExpIndex] = useState(0);
 
-  const { scrollYProgress: arcProgress } = useScroll({
+  // 1. Scroll-driven Craft Arc sweep
+  const { scrollYProgress: arcRaw } = useScroll({
     target: arcRef,
     offset: ["start end", "end start"],
   });
-  const arcX = useTransform(arcProgress, [0, 1], ["-6%", "6%"]);
+  const arcProgress = useSpring(arcRaw, { stiffness: 90, damping: 24 });
+  const arcX = useTransform(arcProgress, [0, 1], ["-12%", "10%"]);
+  const arcRotate = useTransform(arcProgress, [0, 1], [-2, 2]);
 
-  const { scrollYProgress: expProgress } = useScroll({
+  // 2. Scroll-driven Ring orbit & expand
+  const { scrollYProgress: ringRaw } = useScroll({
+    target: ringRef,
+    offset: ["start end", "end start"],
+  });
+  const ringProgress = useSpring(ringRaw, { stiffness: 85, damping: 24 });
+  const ringRotation = useTransform(ringProgress, [0, 1], [-40, 85]);
+  const ringScale = useTransform(ringProgress, [0, 0.35, 0.75, 1], [0.84, 1, 1, 0.92]);
+
+  // 3. Scroll-driven Experience Half-Ring parallax & active item lighting
+  const { scrollYProgress: expRaw } = useScroll({
     target: expRef,
     offset: ["start end", "end start"],
   });
-  const previewOneY = useTransform(expProgress, [0, 1], [35, -35]);
-  const previewTwoY = useTransform(expProgress, [0, 1], [-20, 40]);
+  const expProgress = useSpring(expRaw, { stiffness: 90, damping: 24 });
+  const halfRingY = useTransform(expProgress, [0, 1], [65, -65]);
+  const halfRingRot = useTransform(expProgress, [0, 1], [-8, 8]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const centerY = window.innerHeight * 0.5;
+      let best = 0;
+      let bestDist = Infinity;
+      expItemRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const mid = rect.top + rect.height / 2;
+        const dist = Math.abs(mid - centerY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = idx;
+        }
+      });
+      setActiveExpIndex(best);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [experiences]);
 
   const safeExperiences =
     Array.isArray(experiences) && experiences.length > 0
@@ -67,6 +117,21 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
           },
         ];
 
+  const careerEntries = [
+    ...safeExperiences.map((exp, idx) => ({
+      id: exp.id || `exp-${idx}`,
+      period: exp.period,
+      headline: `${exp.company} — ${exp.role}`,
+      sub: exp.description,
+    })),
+    {
+      id: "edu-ugv",
+      period: "2020 — 2024 • Education",
+      headline: "B.Sc. in Computer Science & Engineering",
+      sub: "University of Global Village (UGV), Barishal — Focused on Human-Computer Interaction, UI Architecture & Product Systems.",
+    },
+  ];
+
   const safeSkills =
     Array.isArray(skills) && skills.length > 0
       ? skills
@@ -81,27 +146,26 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
 
   return (
     <>
-      {/* 0. Sweeping Curved UI Craft Arc (matching atiasilvia.com Art Arc) */}
+      {/* 1. Curved UI Craft Arc (scroll-driven parabolic sweep) */}
       <section
         ref={arcRef}
-        className="relative bg-[#050505] text-white py-20 sm:py-28 overflow-hidden"
+        className="relative bg-[#050505] text-white pt-24 pb-28 sm:pt-32 sm:pb-36 overflow-hidden"
       >
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mb-12 sm:mb-16">
-          <h2 className="text-[36px] sm:text-[56px] lg:text-[68px] font-semibold leading-[1.12] tracking-[-0.02em]">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 mb-12 sm:mb-20">
+          <h2 className="text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.02em]">
             <span className="block text-white">Beyond screens,</span>
             <span className="block text-white/45">I craft systems.</span>
           </h2>
         </div>
 
-        {/* Sweeping Scroll-Driven Curved Row */}
         <motion.div
-          style={{ x: arcX }}
-          className="flex items-center justify-center gap-4 sm:gap-7 px-4 will-change-transform"
+          style={{ x: arcX, rotate: arcRotate }}
+          className="flex items-center justify-center gap-4 sm:gap-8 px-4 pb-20 will-change-transform"
         >
           {ARC_SHOTS.map((shot, i) => (
             <div
               key={shot.src + i}
-              className="w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 shrink-0 rounded-2xl overflow-hidden border border-white/15 bg-[#121212] shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-transform duration-500 hover:scale-105"
+              className="w-36 h-36 sm:w-56 sm:h-56 md:w-64 md:h-64 shrink-0 rounded-2xl overflow-hidden border border-white/15 bg-[#121212] shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:scale-105"
               style={{
                 transform: `translateY(${shot.yOffset}px) rotate(${shot.rot}deg)`,
               }}
@@ -118,12 +182,21 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
         </motion.div>
       </section>
 
-      {/* 1. Orbiting UI Shots Showcase Ring */}
-      <section className="relative bg-[#050505] text-white py-20 sm:py-36 overflow-hidden">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="relative mx-auto w-[300px] h-[300px] sm:w-[580px] sm:h-[580px] md:w-[740px] md:h-[740px] flex items-center justify-center">
-            {/* Rotating Outer UI Tiles Ring */}
-            <div className="absolute inset-0 animate-spin-very-slow">
+      {/* 2. Sticky Scroll-Reactive Orbiting UI Showcase Ring */}
+      <section
+        ref={ringRef}
+        className="relative bg-[#050505] text-white h-[140svh] sm:h-[160svh] overflow-x-clip"
+      >
+        <div className="sticky top-0 h-[100svh] flex items-center justify-center px-4 sm:px-8 overflow-hidden">
+          <motion.div
+            style={{ scale: ringScale }}
+            className="relative mx-auto w-[300px] h-[300px] sm:w-[580px] sm:h-[580px] md:w-[740px] md:h-[740px] flex items-center justify-center will-change-transform"
+          >
+            {/* Scroll-Rotating Outer UI Tiles Ring */}
+            <motion.div
+              style={{ rotate: ringRotation }}
+              className="absolute inset-0 will-change-transform"
+            >
               {RING_SHOTS.map((shot, idx) => {
                 const angle = (idx / RING_SHOTS.length) * 360;
                 return (
@@ -147,7 +220,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
                   </div>
                 );
               })}
-            </div>
+            </motion.div>
 
             {/* Center Statement Inside Ring */}
             <div className="relative z-10 text-center max-w-[165px] sm:max-w-[360px] md:max-w-[420px] px-2">
@@ -161,46 +234,45 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
                 </span>
               </h2>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 2. Experience & Career Timeline (Scroll-Driven Stacked Mockups) */}
+      {/* 3. Experience Section with Left Half-Ring & Active Center Highlighting */}
       <section
         ref={expRef}
         id="experience"
-        className="relative bg-[#050505] text-white py-24 sm:py-32 overflow-hidden scroll-mt-10"
+        className="relative bg-[#050505] text-white py-28 sm:py-36 overflow-hidden scroll-mt-10"
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-            {/* Left Stacked Scroll-Parallax UI Previews */}
-            <div className="lg:col-span-5 relative h-[340px] sm:h-[460px] flex items-center justify-center">
+            {/* Left Half-Ring of Angled Work Cards reacting to scroll */}
+            <div className="lg:col-span-5 relative h-[360px] sm:h-[520px] flex items-center justify-center lg:justify-start">
               <motion.div
-                style={{ y: previewOneY }}
-                className="relative w-52 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-[#121212] shadow-2xl -rotate-6 -translate-x-6 sm:-translate-x-10 -translate-y-8 sm:-translate-y-10 transition-transform duration-500 hover:rotate-0 will-change-transform"
+                style={{ y: halfRingY, rotate: halfRingRot }}
+                className="relative w-full max-w-[360px] h-full flex flex-col justify-between py-4 will-change-transform"
               >
-                <Image
-                  src="/uploads/atelier-desktop.png"
-                  alt="ATELIER UI Preview"
-                  fill
-                  className="object-cover"
-                />
-              </motion.div>
-
-              <motion.div
-                style={{ y: previewTwoY }}
-                className="relative w-52 sm:w-72 aspect-[4/3] rounded-2xl overflow-hidden border border-white/20 bg-[#121212] shadow-2xl rotate-6 translate-x-4 sm:translate-x-6 translate-y-10 sm:translate-y-12 transition-transform duration-500 hover:rotate-0 will-change-transform"
-              >
-                <Image
-                  src="/uploads/dealr-hero.png"
-                  alt="DEALR UI Preview"
-                  fill
-                  className="object-cover"
-                />
+                {HALF_RING_WORK.map((tile, idx) => (
+                  <div
+                    key={tile.alt + idx}
+                    className="relative w-32 h-24 sm:w-44 sm:h-32 rounded-xl overflow-hidden border border-white/15 bg-[#121212] shadow-2xl mx-auto lg:mx-0"
+                    style={{
+                      transform: `translateX(${tile.x}px) rotate(${tile.tiltDeg}deg)`,
+                    }}
+                  >
+                    <Image
+                      src={tile.src}
+                      alt={tile.alt}
+                      fill
+                      sizes="180px"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
               </motion.div>
             </div>
 
-            {/* Right Experience & Academic Typography */}
+            {/* Right Experience & Academic Entries (Centered Active Item Glows 100%, Others Dim 25%) */}
             <div className="lg:col-span-7 space-y-12">
               <div>
                 <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468] mb-3">
@@ -211,40 +283,39 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
                 </h2>
               </div>
 
-              <div className="space-y-10 border-t border-white/10 pt-8">
-                {safeExperiences.map((exp, idx) => (
-                  <div key={exp.id || idx} className="group">
-                    <p className="text-xs font-mono uppercase tracking-widest text-white/45 mb-2">
-                      {exp.period}
-                    </p>
-                    <h3 className="text-[28px] sm:text-[38px] lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-white group-hover:text-[#f57468] transition-colors">
-                      {exp.company} — {exp.role}
-                    </h3>
-                    <p className="mt-3 text-[15px] sm:text-[17px] leading-[1.6] text-white/65 max-w-xl">
-                      {exp.description}
-                    </p>
-                  </div>
-                ))}
-
-                {/* Academic Note */}
-                <div className="pt-4 border-t border-white/10">
-                  <p className="text-xs font-mono uppercase tracking-widest text-white/45 mb-2">
-                    2020 — 2024 &bull; Education
-                  </p>
-                  <h3 className="text-[24px] sm:text-[30px] font-medium leading-snug text-white/90">
-                    B.Sc. in Computer Science &amp; Engineering
-                  </h3>
-                  <p className="mt-1 text-sm text-white/55">
-                    University of Global Village (UGV), Barishal
-                  </p>
-                </div>
+              <div className="space-y-12 border-t border-white/10 pt-8">
+                {careerEntries.map((entry, idx) => {
+                  const isActive = idx === activeExpIndex;
+                  return (
+                    <div
+                      key={entry.id}
+                      ref={(el) => {
+                        expItemRefs.current[idx] = el;
+                      }}
+                      onMouseEnter={() => setActiveExpIndex(idx)}
+                      className={`transition-opacity duration-300 cursor-default ${
+                        isActive ? "opacity-100" : "opacity-25 hover:opacity-75"
+                      }`}
+                    >
+                      <p className="text-xs font-mono uppercase tracking-widest text-[#f57468] mb-2">
+                        {entry.period}
+                      </p>
+                      <h3 className="text-[28px] sm:text-[38px] lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-white">
+                        {entry.headline}
+                      </h3>
+                      <p className="mt-3 text-[15px] sm:text-[17px] leading-[1.6] text-white/70 max-w-xl">
+                        {entry.sub}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Credentials (Microsoft & IBM) + Core Skills Grid */}
+      {/* 4. Credentials & Skills Grid with Bottom-Up Clip-Path Wipe Open */}
       <section
         id="certifications"
         className="relative bg-[#050505] text-white py-24 sm:py-32 scroll-mt-10"
@@ -277,17 +348,30 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
               </div>
             </div>
 
-            {/* Right Cards Grid */}
+            {/* Right Cards Grid with Curtain Clip-Path Wipe */}
             <div className="lg:col-span-8 space-y-6">
-              {/* Verified Microsoft & IBM Certificate Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-                {CERTIFICATES.map((cert) => (
-                  <a
+                {CERTIFICATES.map((cert, idx) => (
+                  <motion.a
                     key={cert.id}
                     href={cert.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#f0f0f0]/[0.05] border border-[#f0f0f0]/[0.12] hover:border-[#d82a21]/60 hover:bg-[#f0f0f0]/[0.08] transition-all"
+                    initial={{
+                      clipPath: "inset(100% 0% 0% 0% round 16px)",
+                      y: 36,
+                    }}
+                    whileInView={{
+                      clipPath: "inset(0% 0% 0% 0% round 16px)",
+                      y: 0,
+                    }}
+                    viewport={{ once: true, amount: "some" }}
+                    transition={{
+                      duration: 0.85,
+                      delay: idx * 0.08,
+                      ease: [0.17, 0.84, 0.44, 1],
+                    }}
+                    className="group flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#f0f0f0]/[0.05] border border-[#f0f0f0]/[0.12] hover:border-[#d82a21]/60 hover:bg-[#f0f0f0]/[0.08] transition-colors"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-4">
@@ -323,15 +407,29 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
                         Verify <ArrowUpRight size={13} />
                       </span>
                     </div>
-                  </a>
+                  </motion.a>
                 ))}
               </div>
 
-              {/* 3x3 Frosted Skill Tiles */}
+              {/* Staggered Wipe-Open Skill Tiles */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 {safeSkills.map((skill, idx) => (
-                  <div
+                  <motion.div
                     key={skill.id || idx}
+                    initial={{
+                      clipPath: "inset(100% 0% 0% 0% round 12px)",
+                      y: 28,
+                    }}
+                    whileInView={{
+                      clipPath: "inset(0% 0% 0% 0% round 12px)",
+                      y: 0,
+                    }}
+                    viewport={{ once: true, amount: "some" }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.06 + idx * 0.06,
+                      ease: [0.17, 0.84, 0.44, 1],
+                    }}
                     className="h-28 sm:h-32 rounded-xl bg-[#f0f0f0]/[0.05] border border-[#f0f0f0]/[0.12] hover:border-white/30 flex flex-col items-center justify-center p-4 text-center transition-colors"
                   >
                     <span className="text-[10px] font-mono text-white/35 mb-1.5">
@@ -340,7 +438,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
                     <span className="text-base sm:text-lg font-medium text-white/90 tracking-tight">
                       {skill.name}
                     </span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>

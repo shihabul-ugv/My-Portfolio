@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { 
-  X, 
-  ArrowDownToLine, 
-  ExternalLink, 
-  FileText, 
-  Loader2, 
+import {
+  X,
+  ArrowDownToLine,
+  ExternalLink,
+  FileText,
+  Loader2,
 } from "lucide-react";
 
 interface ResumeModalProps {
@@ -56,89 +56,102 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
       }`}
       aria-hidden={!isOpen}
     >
-      {/* Backdrop */}
+      {/* Frosted Dark Backdrop */}
       <div
         onClick={onClose}
-        className={`fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-[#050505]/85 backdrop-blur-xl cursor-pointer transition-opacity duration-300 ${
           isOpen ? "opacity-100" : "opacity-0"
         }`}
         aria-hidden="true"
       />
 
-      {/* Modal Window */}
+      {/* Editorial Dark Modal Window */}
       <div
-        className={`relative w-full max-w-5xl h-[92vh] max-h-[920px] bg-white border-4 border-zinc-900 shadow-[12px_12px_0px_0px_rgba(24,24,27,1)] flex flex-col overflow-hidden z-10 transition-all duration-300 ease-out ${
-          isOpen ? "scale-100 translate-y-0 opacity-100" : "scale-95 translate-y-4 opacity-0"
+        className={`relative w-full max-w-5xl h-[92vh] max-h-[920px] rounded-[24px] sm:rounded-[28px] bg-[#0d0d0d] border border-white/15 shadow-[0_32px_100px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden z-10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isOpen
+            ? "scale-100 translate-y-0 opacity-100"
+            : "scale-95 translate-y-4 opacity-0"
         }`}
       >
-        {/* Top Command Bar */}
-        <div className="px-4 sm:px-6 py-3.5 bg-[#f8f8f5] border-b-4 border-zinc-900 flex flex-wrap items-center justify-between gap-3 select-none">
+        {/* Top Crimson Ambient Glow + Command Bar */}
+        <div className="relative px-4 sm:px-7 py-4 bg-[#141414]/95 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 select-none overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-12 left-0 w-72 h-28 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(216,42,33,0.35) 0%, rgba(20,20,20,0) 75%)",
+              filter: "blur(18px)",
+            }}
+          />
+
           {/* Document Meta Info */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2 bg-blue-600 text-white border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] shrink-0">
-              <FileText size={18} strokeWidth={2.5} />
+          <div className="relative z-10 flex items-center gap-3.5 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-[#d82a21]/15 border border-[#d82a21]/40 text-[#f57468] flex items-center justify-center shrink-0">
+              <FileText size={18} strokeWidth={2} />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h3 className="text-sm sm:text-base font-black uppercase tracking-wider text-zinc-900 truncate">
+              <div className="flex items-center gap-2.5">
+                <h3 className="text-sm sm:text-base font-semibold tracking-tight text-white truncate">
                   Curriculum Vitae
                 </h3>
-                <span className="hidden sm:inline-block px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-mono font-bold uppercase tracking-wider border border-blue-300 rounded">
-                  PDF &bull; Live Preview
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-[#f57468]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#d82a21]" />
+                  PDF &bull; Live
                 </span>
               </div>
-              <p className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest truncate">
+              <p className="text-xs text-white/55 truncate mt-0.5">
                 Md. Shihabul Islam &bull; UX/UI Designer
               </p>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+          <div className="relative z-10 flex items-center gap-2 sm:gap-3 ml-auto">
             {/* Open Fullscreen / New Tab */}
             <a
               href={viewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-zinc-900 hover:text-blue-600 text-xs font-black uppercase tracking-wider border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/20 text-xs font-medium text-white/85 hover:text-white hover:border-white/50 hover:bg-white/[0.06] transition-all"
               title="Open PDF directly in a new browser tab"
             >
-              <ExternalLink size={14} strokeWidth={2.5} />
-              <span>Open Fullscreen</span>
+              <ExternalLink size={13} />
+              <span>Fullscreen</span>
             </a>
 
-            {/* Download PDF Button */}
+            {/* Download PDF Pill */}
             <a
               href={downloadUrl}
               download="Md_Shihabul_Islam_Resume.pdf"
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 bg-blue-600 text-white text-xs font-black uppercase tracking-wider border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] hover:bg-zinc-900 hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#050505] text-xs font-semibold tracking-tight hover:bg-[#f0f0f0] hover:shadow-[0_8px_24px_rgba(216,42,33,0.28)] transition-all"
               title="Save PDF file to your device"
             >
-              <ArrowDownToLine size={14} strokeWidth={2.5} />
+              <ArrowDownToLine size={14} strokeWidth={2.2} />
               <span>Download PDF</span>
             </a>
 
-            {/* Close Button */}
+            {/* Circular Close Button */}
             <button
               type="button"
               onClick={onClose}
               aria-label="Close CV preview"
-              className="p-2 bg-zinc-900 text-white hover:bg-red-600 border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all inline-flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1c1c1c] border border-white/15 text-white/80 hover:bg-[#d82a21] hover:border-[#d82a21] hover:text-white transition-all inline-flex items-center justify-center cursor-pointer"
               title="Press ESC to close"
             >
-              <X size={18} strokeWidth={3} />
+              <X size={17} strokeWidth={2.2} />
             </button>
           </div>
         </div>
 
         {/* Embedded PDF Viewer Stage */}
-        <div className="relative flex-1 w-full bg-zinc-900 overflow-hidden flex items-center justify-center">
+        <div className="relative flex-1 w-full bg-[#070707] overflow-hidden flex items-center justify-center">
           {/* Loading Indicator */}
           {!isLoaded && (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-zinc-950 text-white gap-3 select-none pointer-events-none transition-opacity duration-300">
-              <Loader2 size={36} className="text-blue-500 animate-spin" />
-              <span className="text-xs font-mono font-bold tracking-widest text-zinc-400 uppercase">
-                Loading Document...
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#070707] text-white gap-3 select-none pointer-events-none transition-opacity duration-300">
+              <Loader2 size={32} className="text-[#d82a21] animate-spin" />
+              <span className="text-xs font-mono tracking-[0.2em] text-white/45 uppercase">
+                Loading Resume...
               </span>
             </div>
           )}
@@ -149,27 +162,29 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               key={version}
               src={`${viewUrl}#toolbar=1&navpanes=0&scrollbar=1&view=FitH`}
               title="Md Shihabul Islam Resume"
-              className="w-full h-full border-0 bg-white"
+              className="w-full h-full border-0 bg-[#181818]"
               onLoad={() => setIsLoaded(true)}
             />
           )}
         </div>
 
         {/* Bottom Status Ribbon */}
-        <div className="px-4 sm:px-6 py-2 bg-zinc-100 border-t-2 border-zinc-300 flex items-center justify-between text-[11px] font-mono font-bold text-zinc-500">
+        <div className="px-4 sm:px-7 py-2.5 bg-[#121212] border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-white/45">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span>Verified Resume &bull; Updated 2026</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
+            <span>Verified Resume &bull; UX/UI Designer &bull; 2026</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="hidden sm:inline-block">Press ESC or click outside to close</span>
+            <span className="hidden sm:inline-block">
+              Press ESC or click outside to close
+            </span>
             <a
               href={viewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 hover:text-zinc-900 sm:hidden underline"
+              className="text-[#f57468] hover:text-white sm:hidden underline"
             >
-              Open in Tab ↗
+              Open in Tab &rarr;
             </a>
           </div>
         </div>

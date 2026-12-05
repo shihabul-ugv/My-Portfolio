@@ -135,17 +135,53 @@ body {
   animation: spinSlow 60s linear infinite;
 }
 
-@keyframes lampFlicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% {
-    opacity: 0.92;
-  }
-  20%, 24%, 55% {
-    opacity: 0.35;
-  }
+@keyframes bulb-start {
+  0% { opacity: 0.15; }
+  10% { opacity: 0.9; }
+  16% { opacity: 0.15; }
+  30% { opacity: 1; }
+  38% { opacity: 0.25; }
+  46% { opacity: 0.85; }
+  52% { opacity: 0.15; }
+  70%, 100% { opacity: 1; }
 }
 
-.animate-lamp-flicker {
-  animation: lampFlicker 7s infinite;
+@keyframes bulb-flicker {
+  0%, 30%, 60%, 76%, 100% { opacity: 1; }
+  15% { opacity: 0.94; }
+  45% { opacity: 0.96; }
+  78% { opacity: 0.2; }
+  79.5% { opacity: 1; }
+  81% { opacity: 0.15; }
+  82.5% { opacity: 0.9; }
+  84% { opacity: 0.3; }
+  86% { opacity: 1; }
+  92% { opacity: 0.95; }
+}
+
+.lamp-bulb-on {
+  animation: bulb-start 1.8s linear 0.4s both, bulb-flicker 7s linear 2.2s infinite;
+}
+
+.lamp-bulb-reswitched {
+  animation: bulb-start 0.9s linear both, bulb-flicker 7s linear 0.9s infinite;
+}
+
+.lamp-bulb-off {
+  animation: none;
+  opacity: 0.15;
+}
+
+.lamp-group:hover .lamp-bulb-off {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-bulb-on,
+  .lamp-bulb-reswitched {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 /* Anti-copy & Image Guard */
