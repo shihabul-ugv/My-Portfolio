@@ -12,6 +12,9 @@ const LAYER_ITEMS = [
   "04_Studio_Showcase",
 ];
 
+// Tracks per-page-load only: browser reload resets this flag so preloader plays on every reload
+let hasPlayedOnLoad = false;
+
 export function CanvasPreloader() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
@@ -20,29 +23,20 @@ export function CanvasPreloader() {
   const [expanding, setExpanding] = useState(false);
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/" || hasPlayedOnLoad) return;
 
-    try {
-      const seen = sessionStorage.getItem("shihab-loader-seen");
-      if (seen === "1") return;
-    } catch {
-      return;
-    }
-
+    hasPlayedOnLoad = true;
     setVisible(true);
 
-    const t1 = setTimeout(() => setActiveLayerIndex(1), 350);
-    const t2 = setTimeout(() => setActiveLayerIndex(2), 700);
-    const t3 = setTimeout(() => setActiveLayerIndex(3), 1050);
-    const t4 = setTimeout(() => setActiveLayerIndex(4), 1450);
-    const t5 = setTimeout(() => setClickingPresent(true), 1850);
-    const t6 = setTimeout(() => setExpanding(true), 2200);
+    const t1 = setTimeout(() => setActiveLayerIndex(1), 500);
+    const t2 = setTimeout(() => setActiveLayerIndex(2), 1000);
+    const t3 = setTimeout(() => setActiveLayerIndex(3), 1500);
+    const t4 = setTimeout(() => setActiveLayerIndex(4), 2050);
+    const t5 = setTimeout(() => setClickingPresent(true), 2650);
+    const t6 = setTimeout(() => setExpanding(true), 3150);
     const t7 = setTimeout(() => {
-      try {
-        sessionStorage.setItem("shihab-loader-seen", "1");
-      } catch {}
       setVisible(false);
-    }, 2650);
+    }, 3650);
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
@@ -64,9 +58,7 @@ export function CanvasPreloader() {
   }, [pathname]);
 
   const dismiss = () => {
-    try {
-      sessionStorage.setItem("shihab-loader-seen", "1");
-    } catch {}
+    hasPlayedOnLoad = true;
     setExpanding(true);
     setTimeout(() => setVisible(false), 320);
   };
@@ -194,7 +186,7 @@ export function CanvasPreloader() {
                   }
             }
             transition={{
-              duration: clickingPresent ? 0.48 : 1.75,
+              duration: clickingPresent ? 0.55 : 2.4,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="pointer-events-none fixed z-30 flex items-start"
@@ -252,7 +244,7 @@ export function CanvasPreloader() {
                 <motion.div
                   initial={{ clipPath: "inset(0 100% 0 0)" }}
                   animate={{ clipPath: "inset(0 0% 0 0)" }}
-                  transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 1.9, ease: [0.22, 1, 0.36, 1] }}
                   className="px-6"
                 >
                   <span className="font-signature text-6xl sm:text-7xl md:text-8xl text-white tracking-wide block leading-none">
@@ -273,7 +265,7 @@ export function CanvasPreloader() {
                     strokeLinecap="round"
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
                   />
                   {/* Anchor Handles */}
                   <motion.rect

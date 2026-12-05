@@ -93,10 +93,10 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
 
   const headingScaleClass =
     headingLevel === "Heading 1"
-      ? "text-[44px] sm:text-[62px] lg:text-[74px] xl:text-[80px]"
+      ? "text-[34px] sm:text-[52px] lg:text-[64px] xl:text-[72px]"
       : headingLevel === "Heading 2"
-      ? "text-[38px] sm:text-[54px] lg:text-[64px] xl:text-[70px]"
-      : "text-[34px] sm:text-[46px] lg:text-[54px] xl:text-[60px]";
+      ? "text-[30px] sm:text-[46px] lg:text-[56px] xl:text-[64px]"
+      : "text-[26px] sm:text-[40px] lg:text-[48px] xl:text-[56px]";
 
   return (
     <section
@@ -110,7 +110,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
           {/* Left: Interactive Rich-Text Toolbar + Headline */}
           <motion.div
             style={{ y: heroInnerY }}
-            className="max-w-[630px] will-change-transform"
+            className="max-w-[680px] will-change-transform"
           >
             {/* Role Tag */}
             <div className="mb-3">
@@ -241,7 +241,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
             </div>
 
             {/* Hero Display Title */}
-            <h1 className="text-[44px] sm:text-[62px] lg:text-[74px] xl:text-[80px] font-semibold leading-[1.15] tracking-[-0.02em]">
+            <h1 className="text-[34px] sm:text-[52px] lg:text-[64px] xl:text-[72px] font-semibold leading-[1.15] tracking-[-0.02em]">
               <span
                 className={`inline-block px-3 py-0.5 rounded-xl bg-white/[0.08] transition-all duration-300 ${headingScaleClass} ${
                   isItalic ? "font-editorial italic pr-4" : ""
@@ -256,17 +256,17 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
               </span>
               <br />
               <span className="block mt-1">the easy part.</span>
-              <span className="mt-1 flex items-baseline gap-3 flex-wrap">
-                <span className="text-white/45">I design</span>
-                <span className="relative inline-block min-w-[210px] sm:min-w-[270px] h-[1.2em] overflow-hidden align-bottom">
+              <span className="mt-1 flex items-center gap-2.5 sm:gap-3.5 flex-nowrap whitespace-nowrap h-[1.22em]">
+                <span className="text-white/45 shrink-0">I design</span>
+                <span className="relative inline-flex items-center w-[170px] sm:w-[270px] lg:w-[340px] h-[1.22em] overflow-hidden shrink-0">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={currentSlide.noun}
-                      initial={{ y: "90%", opacity: 0 }}
+                      initial={{ y: "85%", opacity: 0 }}
                       animate={{ y: "0%", opacity: 1 }}
-                      exit={{ y: "-90%", opacity: 0 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      className="inline-block text-white"
+                      exit={{ y: "-85%", opacity: 0 }}
+                      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                      className="inline-block text-white whitespace-nowrap"
                     >
                       {currentSlide.noun}
                     </motion.span>
