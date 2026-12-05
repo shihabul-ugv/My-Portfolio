@@ -65,7 +65,7 @@ export default function ProjectsPage() {
         className="pointer-events-none absolute top-0 left-0 right-0 h-[440px]"
         style={{
           background:
-            "radial-gradient(ellipse 90% 70% at 50% 0%, rgba(216,42,33,0.42) 0%, rgba(121,11,26,0.35) 45%, rgba(5,5,5,0) 85%)",
+            "radial-gradient(ellipse 90% 70% at 50% 0%, rgba(37, 99, 235,0.42) 0%, rgba(15, 37, 110,0.35) 45%, rgba(5,5,5,0) 85%)",
         }}
       />
 
@@ -88,7 +88,7 @@ export default function ProjectsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468] mb-3">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-3">
               Case Study Archive
             </p>
             <h1 className="text-[44px] sm:text-[64px] lg:text-[78px] font-semibold tracking-[-0.025em] leading-[1.08]">
@@ -174,7 +174,7 @@ export default function ProjectsPage() {
                   </div>
 
                   <div className="mt-5 space-y-1.5">
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#f57468]">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[#60a5fa]">
                       <span>UX/UI Case Study</span>
                       {project.timeline && (
                         <>
@@ -183,7 +183,7 @@ export default function ProjectsPage() {
                         </>
                       )}
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-white group-hover:text-[#f57468] transition-colors">
+                    <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-white group-hover:text-[#60a5fa] transition-colors">
                       {project.title}
                     </h2>
                     {project.description && (

@@ -89,7 +89,7 @@ export function CanvasPreloader() {
           >
             <div className="flex items-center justify-between text-[11px] uppercase tracking-widest text-white/50 pb-2.5 mb-2 border-b border-white/10 font-mono">
               <span>Layers</span>
-              <span className="text-[#f57468]">
+              <span className="text-[#60a5fa]">
                 {Math.min(activeLayerIndex, 4)}/4
               </span>
             </div>
@@ -108,7 +108,7 @@ export function CanvasPreloader() {
                     <span
                       className={`w-4 h-4 rounded-full flex items-center justify-center transition-all ${
                         done
-                          ? "bg-[#d82a21] text-white scale-100"
+                          ? "bg-[#2563eb] text-white scale-100"
                           : "border border-white/20 scale-90"
                       }`}
                     >
@@ -122,7 +122,7 @@ export function CanvasPreloader() {
             {/* Progress Track */}
             <div className="mt-3 h-1 w-full bg-white/10 rounded-full overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#d82a21] to-[#f57468]"
+                className="h-full bg-gradient-to-r from-[#2563eb] to-[#60a5fa]"
                 initial={{ width: "0%" }}
                 animate={{ width: `${(activeLayerIndex / 4) * 100}%` }}
                 transition={{ duration: 0.3 }}
@@ -143,7 +143,7 @@ export function CanvasPreloader() {
             <span className="p-1.5 rounded-lg text-white/55">
               <Frame size={14} />
             </span>
-            <span className="p-1.5 rounded-lg bg-[#d82a21] text-white">
+            <span className="p-1.5 rounded-lg bg-[#2563eb] text-white">
               <PenTool size={14} />
             </span>
             <span className="p-1.5 rounded-lg text-white/55">
@@ -194,13 +194,13 @@ export function CanvasPreloader() {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path
                 d="M4 3L20 11.5L12.5 14L10 21L4 3Z"
-                fill="#d82a21"
+                fill="#2563eb"
                 stroke="#ffffff"
                 strokeWidth="1.5"
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="ml-1 mt-3 px-2 py-0.5 rounded bg-[#d82a21] text-white text-[10px] font-semibold shadow-md">
+            <span className="ml-1 mt-3 px-2 py-0.5 rounded bg-[#2563eb] text-white text-[10px] font-semibold shadow-md">
               Me
             </span>
           </motion.div>
@@ -213,20 +213,20 @@ export function CanvasPreloader() {
               opacity: expanding ? 0 : 1,
             }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-[760px] aspect-[16/10] border border-[#d82a21] bg-[#080808]/95 flex flex-col items-center justify-center shadow-[0_0_80px_rgba(216,42,33,0.14)]"
+            className="relative w-full max-w-[760px] aspect-[16/10] border border-[#2563eb] bg-[#080808]/95 flex flex-col items-center justify-center shadow-[0_0_80px_rgba(37, 99, 235,0.14)]"
           >
             {/* Dimension Pill */}
-            <div className="absolute -top-7 left-0 flex items-center gap-2 text-[11px] font-mono text-[#f57468]">
+            <div className="absolute -top-7 left-0 flex items-center gap-2 text-[11px] font-mono text-[#60a5fa]">
               <span>Frame 01</span>
               <span className="text-white/30">&bull;</span>
               <span className="text-white/60">1440 &times; 900</span>
             </div>
 
             {/* White Resize Corner Handles */}
-            <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-[#d82a21]" />
-            <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-[#d82a21]" />
-            <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-[#d82a21]" />
-            <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-[#d82a21]" />
+            <span className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-[#2563eb]" />
+            <span className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-[#2563eb]" />
+            <span className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-[#2563eb]" />
+            <span className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-[#2563eb]" />
 
             {/* User's Real Logo + Pen Stroke Flourish + Signature */}
             <div className="relative flex flex-col items-center">
@@ -260,7 +260,7 @@ export function CanvasPreloader() {
                 >
                   <motion.path
                     d="M8 18 C 65 4, 175 26, 252 10"
-                    stroke="#d82a21"
+                    stroke="#2563eb"
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     initial={{ pathLength: 0 }}
@@ -274,7 +274,7 @@ export function CanvasPreloader() {
                     width="7"
                     height="7"
                     fill="#ffffff"
-                    stroke="#d82a21"
+                    stroke="#2563eb"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: [0, 1, 1, 0.25] }}
                     transition={{ duration: 1.5 }}
@@ -283,7 +283,7 @@ export function CanvasPreloader() {
                     cx="130"
                     cy="14"
                     r="3.5"
-                    fill="#d82a21"
+                    fill="#2563eb"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: [0, 1, 1, 0.25] }}
                     transition={{ duration: 1.5 }}
@@ -294,7 +294,7 @@ export function CanvasPreloader() {
                     width="7"
                     height="7"
                     fill="#ffffff"
-                    stroke="#d82a21"
+                    stroke="#2563eb"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: [0, 1, 1, 0.25] }}
                     transition={{ duration: 1.5 }}

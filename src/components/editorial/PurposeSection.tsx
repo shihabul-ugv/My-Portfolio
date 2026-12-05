@@ -106,7 +106,7 @@ export function PurposeSection() {
             >
               And craft interfaces
               <br />
-              <span className="font-editorial italic text-[#f57468] font-semibold">
+              <span className="font-editorial italic text-[#60a5fa] font-semibold">
                 with feeling.
               </span>
             </h2>

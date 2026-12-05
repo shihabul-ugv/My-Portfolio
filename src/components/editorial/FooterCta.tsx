@@ -82,13 +82,13 @@ export function FooterCta({ profile }: FooterCtaProps) {
             className="pointer-events-none absolute -top-24 left-0 right-0 h-[360px]"
             style={{
               background:
-                "linear-gradient(176deg, rgba(216,42,33,0.45) 0%, rgba(255,125,78,0.22) 34%, rgba(20,20,20,0) 76%)",
+                "linear-gradient(176deg, rgba(37, 99, 235,0.45) 0%, rgba(56, 189, 248,0.22) 34%, rgba(20,20,20,0) 76%)",
             }}
           />
 
           <div className="relative z-10 max-w-3xl">
             <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] text-white/75 mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#d82a21] shadow-[0_0_12px_#d82a21]" />
+              <span className="w-2 h-2 rounded-full bg-[#2563eb] shadow-[0_0_12px_#2563eb]" />
               <span>IDEA &rarr; REALITY</span>
             </div>
 
@@ -205,9 +205,9 @@ export function FooterCta({ profile }: FooterCtaProps) {
               y2="400"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0" stopColor="#8A0E20" />
-              <stop offset="0.55" stopColor="#6C0D19" />
-              <stop offset="1" stopColor="#4E0F18" />
+              <stop offset="0" stopColor="#2563eb" />
+              <stop offset="0.55" stopColor="#1d4ed8" />
+              <stop offset="1" stopColor="#0f256e" />
             </linearGradient>
 
             <radialGradient

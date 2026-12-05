@@ -36,7 +36,7 @@ export function HeroWaveCanvas() {
         vec2 uv = v_uv;
         float aspect = u_resolution.x / max(u_resolution.y, 1.0);
 
-        // Organic layered sine wave cresting below letter tops
+        // Organic layered aurora wave cresting below letter tops
         float wave1 = sin(uv.x * 3.4 + u_time * 0.55) * 0.11;
         float wave2 = cos(uv.x * 5.8 - u_time * 0.38) * 0.06;
         float wave3 = sin(uv.x * 1.9 * (0.7 + 0.3 * aspect) + u_time * 0.25) * 0.08;
@@ -44,18 +44,18 @@ export function HeroWaveCanvas() {
         float crest = 0.44 + wave1 + wave2 + wave3;
         float dist = uv.y - crest;
 
-        // Smooth fade from deep crimson/coral glow at bottom into #050505 above crest
+        // Smooth fade from deep midnight sapphire / electric cobalt / sky aura into #050505
         float bodyMask = smoothstep(0.24, -0.32, dist);
         float coreMask = smoothstep(0.06, -0.45, dist);
 
         vec3 bg = vec3(0.0196, 0.0196, 0.0196);
-        vec3 wine = vec3(0.474, 0.043, 0.102);
-        vec3 crimson = vec3(0.847, 0.165, 0.129);
-        vec3 coral = vec3(0.961, 0.455, 0.408);
+        vec3 abyss = vec3(0.047, 0.137, 0.408);
+        vec3 cobalt = vec3(0.145, 0.388, 0.922);
+        vec3 sky = vec3(0.376, 0.647, 0.980);
 
-        vec3 col = mix(bg, wine, smoothstep(0.0, 0.45, bodyMask));
-        col = mix(col, crimson, smoothstep(0.28, 0.85, bodyMask));
-        col = mix(col, coral, pow(coreMask, 1.7) * 0.72);
+        vec3 col = mix(bg, abyss, smoothstep(0.0, 0.45, bodyMask));
+        col = mix(col, cobalt, smoothstep(0.28, 0.85, bodyMask));
+        col = mix(col, sky, pow(coreMask, 1.7) * 0.72);
 
         gl_FragColor = vec4(col, 1.0);
       }
@@ -138,7 +138,7 @@ export function HeroWaveCanvas() {
         className="absolute inset-0 opacity-90"
         style={{
           background:
-            "radial-gradient(ellipse 85% 65% at 50% 100%, rgba(216,42,33,0.75) 0%, rgba(121,11,26,0.45) 45%, rgba(5,5,5,0) 80%)",
+            "radial-gradient(ellipse 85% 65% at 50% 100%, rgba(37,99,235,0.75) 0%, rgba(15,37,110,0.45) 45%, rgba(5,5,5,0) 80%)",
         }}
       />
       <canvas ref={canvasRef} className="w-full h-full block opacity-95" />

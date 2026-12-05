@@ -84,7 +84,7 @@ export default async function ProjectPage({
           className="pointer-events-none absolute top-0 left-0 right-0 h-[520px]"
           style={{
             background:
-              "radial-gradient(ellipse 95% 75% at 50% 0%, rgba(216,42,33,0.44) 0%, rgba(121,11,26,0.38) 42%, rgba(5,5,5,0) 85%)",
+              "radial-gradient(ellipse 95% 75% at 50% 0%, rgba(37, 99, 235,0.44) 0%, rgba(15, 37, 110,0.38) 42%, rgba(5,5,5,0) 85%)",
           }}
         />
 
@@ -110,13 +110,13 @@ export default async function ProjectPage({
               <span>UX/UI Case Study</span>
               {project.timeline && (
                 <>
-                  <span className="text-[#d82a21]">&bull;</span>
+                  <span className="text-[#2563eb]">&bull;</span>
                   <span>{project.timeline}</span>
                 </>
               )}
               {project.role && (
                 <>
-                  <span className="text-[#d82a21]">&bull;</span>
+                  <span className="text-[#2563eb]">&bull;</span>
                   <span>{project.role}</span>
                 </>
               )}
@@ -274,7 +274,7 @@ export default async function ProjectPage({
                         />
                       ) : null}
                     </div>
-                    <h3 className="text-xl font-medium text-white group-hover:text-[#f57468] transition-colors">
+                    <h3 className="text-xl font-medium text-white group-hover:text-[#60a5fa] transition-colors">
                       {item.title}
                     </h3>
                   </Link>

@@ -88,13 +88,13 @@ export function CustomCursor() {
       >
         <path
           d="M4 3L20 11.5L12.5 14L10 21L4 3Z"
-          fill="#d82a21"
+          fill="#2563eb"
           stroke="#ffffff"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
       </svg>
-      <span className="ml-0.5 mt-3.5 px-1.5 py-[1px] rounded-[4px] bg-[#d82a21] text-white text-[10px] font-semibold tracking-tight shadow-md">
+      <span className="ml-0.5 mt-3.5 px-1.5 py-[1px] rounded-[4px] bg-[#2563eb] text-white text-[10px] font-semibold tracking-tight shadow-md">
         Me
       </span>
     </motion.div>

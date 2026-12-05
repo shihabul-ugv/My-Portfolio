@@ -39,7 +39,7 @@ export function BackToTop() {
           whileHover={{ scale: 1.08, y: -3 }}
           whileTap={{ scale: 0.94 }}
           aria-label="Scroll to top"
-          className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 w-12 h-12 rounded-full bg-[#141414]/90 backdrop-blur-md text-white border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:border-[#d82a21] hover:bg-[#d82a21] transition-colors flex items-center justify-center cursor-pointer"
+          className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 w-12 h-12 rounded-full bg-[#141414]/90 backdrop-blur-md text-white border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:border-[#2563eb] hover:bg-[#2563eb] transition-colors flex items-center justify-center cursor-pointer"
         >
           <ArrowUp size={18} strokeWidth={2.2} />
         </motion.button>

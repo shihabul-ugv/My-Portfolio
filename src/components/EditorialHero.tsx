@@ -23,9 +23,9 @@ interface EditorialHeroProps {
 
 const SWATCH_COLORS = [
   { label: "Pure White", value: "#ffffff" },
-  { label: "Crimson Red", value: "#e2261e" },
-  { label: "Coral Glow", value: "#f57468" },
-  { label: "Soft Blush", value: "#e5c1c1" },
+  { label: "Electric Cobalt", value: "#3b82f6" },
+  { label: "Ice Sky", value: "#60a5fa" },
+  { label: "Arctic Tint", value: "#c7d7ff" },
 ];
 
 const SHOWCASE_SLIDES = [
@@ -115,7 +115,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
             {/* Role Tag */}
             <div className="mb-3">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-mono uppercase tracking-[0.2em] text-white/75">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#d82a21] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] animate-pulse" />
                 <span>UX/UI Designer</span>
               </span>
             </div>
@@ -147,7 +147,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
                           }}
                           className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer ${
                             headingLevel === lvl
-                              ? "bg-[#d82a21] text-white font-semibold"
+                              ? "bg-[#2563eb] text-white font-semibold"
                               : "text-white/75 hover:bg-white/10"
                           }`}
                         >
@@ -247,7 +247,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
                   isItalic ? "font-editorial italic pr-4" : ""
                 } ${isBold ? "font-extrabold" : "font-semibold"} ${
                   isUnderline
-                    ? "underline decoration-[#d82a21] decoration-[4px] underline-offset-[10px]"
+                    ? "underline decoration-[#2563eb] decoration-[4px] underline-offset-[10px]"
                     : ""
                 }`}
                 style={{ color: textColor }}
@@ -353,7 +353,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
             style={{
               fontSize: "clamp(100px, 22vw, 350px)",
               backgroundImage:
-                "radial-gradient(ellipse 75% 70% at 50% 65%, #e5c1c1 0%, rgba(217,182,182,0.55) 60%, rgba(255,255,255,0.2) 100%)",
+                "radial-gradient(ellipse 75% 70% at 50% 65%, #c7d7ff 0%, rgba(165,196,255,0.58) 60%, rgba(255,255,255,0.22) 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}

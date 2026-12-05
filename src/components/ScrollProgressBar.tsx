@@ -19,7 +19,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#d82a21] via-[#f57468] to-[#ff7d4e] origin-left z-[9990] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#2563eb] via-[#60a5fa] to-[#38bdf8] origin-left z-[9990] pointer-events-none"
     />
   );
 }

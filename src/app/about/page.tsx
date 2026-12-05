@@ -63,7 +63,7 @@ export default function AboutPage() {
         className="pointer-events-none absolute top-0 left-0 right-0 h-[440px]"
         style={{
           background:
-            "radial-gradient(ellipse 90% 70% at 50% 0%, rgba(216,42,33,0.42) 0%, rgba(121,11,26,0.35) 45%, rgba(5,5,5,0) 85%)",
+            "radial-gradient(ellipse 90% 70% at 50% 0%, rgba(37, 99, 235,0.42) 0%, rgba(15, 37, 110,0.35) 45%, rgba(5,5,5,0) 85%)",
         }}
       />
 
@@ -87,7 +87,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7 space-y-7"
           >
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468]">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa]">
               UX/UI Designer &bull; Dhaka, Bangladesh
             </p>
             <h1 className="text-[42px] sm:text-[62px] lg:text-[74px] font-semibold tracking-[-0.025em] leading-[1.08]">
@@ -145,7 +145,7 @@ export default function AboutPage() {
               />
               <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
                 <p className="font-semibold text-white">Md. Shihabul Islam</p>
-                <p className="text-xs font-mono text-[#f57468] mt-0.5">
+                <p className="text-xs font-mono text-[#60a5fa] mt-0.5">
                   Shihab &bull; UX/UI Designer
                 </p>
               </div>
@@ -157,7 +157,7 @@ export default function AboutPage() {
         <section id="skills" className="py-20 border-b border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468] mb-2">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-2">
                 Capabilities
               </p>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
@@ -169,7 +169,7 @@ export default function AboutPage() {
               {skills.map((skill, idx) => (
                 <span
                   key={skill.id || idx}
-                  className="px-5 py-2.5 rounded-full bg-[#141414] border border-white/12 text-sm sm:text-base font-medium text-white/90 hover:border-[#d82a21] transition-colors"
+                  className="px-5 py-2.5 rounded-full bg-[#141414] border border-white/12 text-sm sm:text-base font-medium text-white/90 hover:border-[#2563eb] transition-colors"
                 >
                   {skill.name}
                 </span>
@@ -181,7 +181,7 @@ export default function AboutPage() {
         {/* Verified Certifications */}
         <section id="certifications" className="py-20 border-b border-white/10 scroll-mt-24">
           <div className="mb-12">
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468] mb-2">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-2">
               Credentials
             </p>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
@@ -196,11 +196,11 @@ export default function AboutPage() {
                 href={cert.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-2xl bg-[#121212] border border-white/10 hover:border-[#d82a21]/60 p-6 sm:p-8 flex flex-col justify-between transition-all"
+                className="group rounded-2xl bg-[#121212] border border-white/10 hover:border-[#2563eb]/60 p-6 sm:p-8 flex flex-col justify-between transition-all"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-5">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#f57468]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#60a5fa]">
                       <Sparkles size={13} />
                       {cert.issuer} &bull; {cert.platform}
                     </span>
@@ -219,7 +219,7 @@ export default function AboutPage() {
                     />
                   </div>
 
-                  <h3 className="text-xl font-medium text-white group-hover:text-[#f57468] transition-colors mb-2">
+                  <h3 className="text-xl font-medium text-white group-hover:text-[#60a5fa] transition-colors mb-2">
                     {cert.title}
                   </h3>
                   <p className="text-sm text-white/60 leading-relaxed mb-5">
@@ -242,7 +242,7 @@ export default function AboutPage() {
         <section id="experience" className="py-20 border-b border-white/10 scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468] mb-2">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-2">
                 Career History
               </p>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
@@ -256,7 +256,7 @@ export default function AboutPage() {
                   key={exp.id || idx}
                   className="p-6 sm:p-8 rounded-2xl bg-[#121212] border border-white/10"
                 >
-                  <p className="text-xs font-mono uppercase tracking-widest text-[#f57468] mb-2">
+                  <p className="text-xs font-mono uppercase tracking-widest text-[#60a5fa] mb-2">
                     {exp.period}
                   </p>
                   <h3 className="text-2xl sm:text-3xl font-medium text-white mb-3">
@@ -275,7 +275,7 @@ export default function AboutPage() {
         <section id="academic" className="py-20 scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468] mb-2">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-2">
                 Education
               </p>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
@@ -295,7 +295,7 @@ export default function AboutPage() {
                   <h3 className="text-2xl font-medium text-white mb-1">
                     {acad.degree}
                   </h3>
-                  <p className="text-sm font-medium text-[#f57468] mb-3">
+                  <p className="text-sm font-medium text-[#60a5fa] mb-3">
                     {acad.institution}
                   </p>
                   <p className="text-sm sm:text-base text-white/60 leading-relaxed">

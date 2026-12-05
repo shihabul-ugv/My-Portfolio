@@ -224,7 +224,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
 
             {/* Center Statement Inside Ring */}
             <div className="relative z-10 text-center max-w-[165px] sm:max-w-[360px] md:max-w-[420px] px-2">
-              <p className="text-[9px] sm:text-[11px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#f57468] mb-2 sm:mb-3">
+              <p className="text-[9px] sm:text-[11px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#60a5fa] mb-2 sm:mb-3">
                 UI Craft &amp; Systems
               </p>
               <h2 className="text-[19px] sm:text-[38px] md:text-[48px] font-semibold leading-[1.15] tracking-[-0.02em] text-white">
@@ -275,7 +275,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
             {/* Right Experience & Academic Entries (Centered Active Item Glows 100%, Others Dim 25%) */}
             <div className="lg:col-span-7 space-y-12">
               <div>
-                <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468] mb-3">
+                <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-3">
                   Experience
                 </p>
                 <h2 className="text-[36px] sm:text-[50px] font-semibold tracking-[-0.02em] leading-[1.15]">
@@ -297,7 +297,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
                         isActive ? "opacity-100" : "opacity-25 hover:opacity-75"
                       }`}
                     >
-                      <p className="text-xs font-mono uppercase tracking-widest text-[#f57468] mb-2">
+                      <p className="text-xs font-mono uppercase tracking-widest text-[#60a5fa] mb-2">
                         {entry.period}
                       </p>
                       <h3 className="text-[28px] sm:text-[38px] lg:text-[44px] font-semibold leading-[1.15] tracking-tight text-white">
@@ -324,7 +324,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Heading */}
             <div className="lg:col-span-4 space-y-4">
-              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468]">
+              <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa]">
                 Accreditations &amp; Stack
               </p>
               <h2 className="text-[36px] sm:text-[48px] lg:text-[58px] font-semibold leading-[1.1] tracking-[-0.02em]">
@@ -340,7 +340,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
               <div className="pt-2">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-[#f57468] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-[#60a5fa] transition-colors"
                 >
                   <span>Full Biography &amp; Credentials</span>
                   <ArrowUpRight size={15} />
@@ -371,11 +371,11 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
                       delay: idx * 0.08,
                       ease: [0.17, 0.84, 0.44, 1],
                     }}
-                    className="group flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#f0f0f0]/[0.05] border border-[#f0f0f0]/[0.12] hover:border-[#d82a21]/60 hover:bg-[#f0f0f0]/[0.08] transition-colors"
+                    className="group flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-[#f0f0f0]/[0.05] border border-[#f0f0f0]/[0.12] hover:border-[#2563eb]/60 hover:bg-[#f0f0f0]/[0.08] transition-colors"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-4">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#f57468]">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#60a5fa]">
                           <Sparkles size={13} />
                           {cert.issuer} Certified
                         </span>
@@ -394,7 +394,7 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
                         />
                       </div>
 
-                      <h3 className="text-lg font-medium text-white group-hover:text-[#f57468] transition-colors">
+                      <h3 className="text-lg font-medium text-white group-hover:text-[#60a5fa] transition-colors">
                         {cert.title}
                       </h3>
                     </div>

@@ -169,7 +169,7 @@ export function Nav() {
               isLightSurface ? "brightness-0" : "brightness-0 invert"
             }`}
           />
-          <span className="absolute -top-0.5 -right-2 w-2 h-2 rounded-full bg-[#d82a21] shadow-[0_0_8px_#d82a21]" />
+          <span className="absolute -top-0.5 -right-2 w-2 h-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
         </div>
         <span
           className={`text-[9px] md:text-[10px] font-bold tracking-[0.34em] transition-colors duration-300 ${
@@ -248,10 +248,10 @@ export function Nav() {
                     <Link
                       href={item.href}
                       onClick={(e) => handleLinkClick(item.href, e)}
-                      className="group inline-flex flex-col py-1 text-[28px] sm:text-[32px] font-medium leading-[1.25] tracking-tight text-white hover:text-[#e2261e] transition-colors"
+                      className="group inline-flex flex-col py-1 text-[28px] sm:text-[32px] font-medium leading-[1.25] tracking-tight text-white hover:text-[#3b82f6] transition-colors"
                     >
                       <span>{item.label}</span>
-                      <span className="h-[2px] w-0 bg-[#e2261e] transition-all duration-300 group-hover:w-full" />
+                      <span className="h-[2px] w-0 bg-[#3b82f6] transition-all duration-300 group-hover:w-full" />
                     </Link>
                   </motion.li>
                 ))}
@@ -270,10 +270,10 @@ export function Nav() {
                         openResumeModal();
                       }}
                       onMouseEnter={prefetchResume}
-                      className="group inline-flex flex-col text-left py-1 text-[28px] sm:text-[32px] font-medium leading-[1.25] tracking-tight text-[#f57468] hover:text-[#e2261e] transition-colors cursor-pointer"
+                      className="group inline-flex flex-col text-left py-1 text-[28px] sm:text-[32px] font-medium leading-[1.25] tracking-tight text-[#60a5fa] hover:text-[#3b82f6] transition-colors cursor-pointer"
                     >
                       <span>Resume ↗</span>
-                      <span className="h-[2px] w-0 bg-[#e2261e] transition-all duration-300 group-hover:w-full" />
+                      <span className="h-[2px] w-0 bg-[#3b82f6] transition-all duration-300 group-hover:w-full" />
                     </button>
                   </motion.li>
                 )}

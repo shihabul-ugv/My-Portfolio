@@ -78,7 +78,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${bricolage.variable} ${cormorant.variable} ${msMadi.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#050505] text-white font-sans selection:bg-[#d82a21] selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#050505] text-white font-sans selection:bg-[#2563eb] selection:text-white">
         <Providers>
           <AntiCopyGuard />
           <CanvasPreloader />

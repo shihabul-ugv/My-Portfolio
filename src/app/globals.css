@@ -10,12 +10,12 @@
   --off-white: #f0f0f0;
   --dim: rgba(255, 255, 255, 0.6);
   --grey: #9b9b9b;
-  --red: #d82a21;
-  --red-bright: #e2261e;
-  --coral: #f57468;
-  --beam-warm: #ff7d4e;
-  --wine: #790b1a;
-  --blush: #e5c1c1;
+  --red: #2563eb;
+  --red-bright: #3b82f6;
+  --coral: #60a5fa;
+  --beam-warm: #38bdf8;
+  --wine: #0f256e;
+  --blush: #c7d7ff;
 }
 
 @theme inline {
@@ -50,11 +50,11 @@ body {
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #d82a21;
+  background: #2563eb;
 }
 
 ::selection {
-  background-color: #d82a21;
+  background-color: #2563eb;
   color: #ffffff;
 }
 
@@ -86,7 +86,7 @@ body {
 .editorial-pill-btn:hover {
   transform: translateY(-2px);
   background-color: #f0f0f0;
-  box-shadow: 0 12px 32px rgba(216, 42, 33, 0.22);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.22);
 }
 
 .editorial-pill-btn .pill-arrow {

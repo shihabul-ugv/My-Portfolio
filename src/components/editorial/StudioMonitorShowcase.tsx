@@ -70,7 +70,7 @@ export function StudioMonitorShowcase() {
         className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto w-[min(92vw,860px)] h-[420px] rounded-full"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(216,42,33,0.22) 0%, rgba(121,11,26,0.12) 48%, rgba(5,5,5,0) 76%)",
+            "radial-gradient(ellipse at center, rgba(37, 99, 235,0.22) 0%, rgba(15, 37, 110,0.12) 48%, rgba(5,5,5,0) 76%)",
           filter: "blur(45px)",
         }}
       />
@@ -79,7 +79,7 @@ export function StudioMonitorShowcase() {
         {/* Top Switcher Bar */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#f57468] mb-2">
+            <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-2">
               Studio Display
             </p>
             <h2 className="text-[32px] sm:text-[48px] font-semibold tracking-[-0.02em] leading-[1.15]">
@@ -152,7 +152,7 @@ export function StudioMonitorShowcase() {
                 {/* Bottom Subtle Info Bar Inside Bezel */}
                 <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6 bg-gradient-to-t from-black/90 via-black/45 to-transparent flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-mono uppercase tracking-widest text-[#f57468] block">
+                    <span className="text-xs font-mono uppercase tracking-widest text-[#60a5fa] block">
                       {current.name}
                     </span>
                     <span className="text-sm sm:text-base font-medium text-white">
@@ -177,7 +177,7 @@ export function StudioMonitorShowcase() {
                 className="w-full max-w-[740px] h-10 mt-1 border-t border-white/10 opacity-45"
                 style={{
                   backgroundImage:
-                    "repeating-linear-gradient(90deg, rgba(216,42,33,0.18) 0px, rgba(216,42,33,0.18) 1px, transparent 1px, transparent 12px)",
+                    "repeating-linear-gradient(90deg, rgba(37, 99, 235,0.18) 0px, rgba(37, 99, 235,0.18) 1px, transparent 1px, transparent 12px)",
                   maskImage:
                     "linear-gradient(to bottom, rgba(0,0,0,0.8), transparent)",
                 }}

@@ -80,14 +80,14 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             className="pointer-events-none absolute -top-12 left-0 w-72 h-28 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(216,42,33,0.35) 0%, rgba(20,20,20,0) 75%)",
+                "radial-gradient(circle, rgba(37, 99, 235,0.35) 0%, rgba(20,20,20,0) 75%)",
               filter: "blur(18px)",
             }}
           />
 
           {/* Document Meta Info */}
           <div className="relative z-10 flex items-center gap-3.5 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#d82a21]/15 border border-[#d82a21]/40 text-[#f57468] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#2563eb]/15 border border-[#2563eb]/40 text-[#60a5fa] flex items-center justify-center shrink-0">
               <FileText size={18} strokeWidth={2} />
             </div>
             <div className="min-w-0">
@@ -95,8 +95,8 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <h3 className="text-sm sm:text-base font-semibold tracking-tight text-white truncate">
                   Curriculum Vitae
                 </h3>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-[#f57468]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#d82a21]" />
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-[#60a5fa]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb]" />
                   PDF &bull; Live
                 </span>
               </div>
@@ -124,7 +124,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             <a
               href={downloadUrl}
               download="Md_Shihabul_Islam_Resume.pdf"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#050505] text-xs font-semibold tracking-tight hover:bg-[#f0f0f0] hover:shadow-[0_8px_24px_rgba(216,42,33,0.28)] transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#050505] text-xs font-semibold tracking-tight hover:bg-[#f0f0f0] hover:shadow-[0_8px_24px_rgba(37, 99, 235,0.28)] transition-all"
               title="Save PDF file to your device"
             >
               <ArrowDownToLine size={14} strokeWidth={2.2} />
@@ -136,7 +136,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               type="button"
               onClick={onClose}
               aria-label="Close CV preview"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1c1c1c] border border-white/15 text-white/80 hover:bg-[#d82a21] hover:border-[#d82a21] hover:text-white transition-all inline-flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1c1c1c] border border-white/15 text-white/80 hover:bg-[#2563eb] hover:border-[#2563eb] hover:text-white transition-all inline-flex items-center justify-center cursor-pointer"
               title="Press ESC to close"
             >
               <X size={17} strokeWidth={2.2} />
@@ -149,7 +149,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           {/* Loading Indicator */}
           {!isLoaded && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#070707] text-white gap-3 select-none pointer-events-none transition-opacity duration-300">
-              <Loader2 size={32} className="text-[#d82a21] animate-spin" />
+              <Loader2 size={32} className="text-[#2563eb] animate-spin" />
               <span className="text-xs font-mono tracking-[0.2em] text-white/45 uppercase">
                 Loading Resume...
               </span>
@@ -182,7 +182,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               href={viewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#f57468] hover:text-white sm:hidden underline"
+              className="text-[#60a5fa] hover:text-white sm:hidden underline"
             >
               Open in Tab &rarr;
             </a>

@@ -78,7 +78,7 @@ export function AboutSection({ profile }: AboutSectionProps) {
 
               <Link
                 href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-white/65 hover:text-white transition-colors underline underline-offset-4 decoration-white/25 hover:decoration-[#d82a21]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-white/65 hover:text-white transition-colors underline underline-offset-4 decoration-white/25 hover:decoration-[#2563eb]"
               >
                 <span>Career &amp; Accreditations</span>
                 <ArrowUpRight size={14} />

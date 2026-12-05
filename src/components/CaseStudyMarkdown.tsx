@@ -29,7 +29,7 @@ function renderInlineText(text: string): React.ReactNode {
             href={linkMatch[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#f57468] hover:text-white underline underline-offset-4 font-medium inline-flex items-center gap-1 transition-colors"
+            className="text-[#60a5fa] hover:text-white underline underline-offset-4 font-medium inline-flex items-center gap-1 transition-colors"
           >
             <span>{linkMatch[1]}</span>
             <ExternalLink size={12} className="inline shrink-0" />
@@ -52,7 +52,7 @@ function renderInlineText(text: string): React.ReactNode {
       tokens.push(
         <code
           key={key}
-          className="font-mono text-xs px-2 py-0.5 bg-white/[0.08] border border-white/15 text-[#f57468] rounded"
+          className="font-mono text-xs px-2 py-0.5 bg-white/[0.08] border border-white/15 text-[#60a5fa] rounded"
         >
           {raw.slice(1, -1)}
         </code>
@@ -113,7 +113,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
               {altText && (
                 <figcaption className="px-4 py-2.5 bg-[#121212] border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/50">
                   <span>{altText}</span>
-                  <span className="text-[#f57468]/70">Visual Frame</span>
+                  <span className="text-[#60a5fa]/70">Visual Frame</span>
                 </figcaption>
               )}
             </figure>
@@ -126,7 +126,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
           return (
             <blockquote
               key={idx}
-              className="my-6 p-6 rounded-xl bg-white/[0.04] border-l-4 border-[#d82a21] text-white/90 font-editorial italic text-xl sm:text-2xl leading-relaxed"
+              className="my-6 p-6 rounded-xl bg-white/[0.04] border-l-4 border-[#2563eb] text-white/90 font-editorial italic text-xl sm:text-2xl leading-relaxed"
             >
               {renderInlineText(quoteText)}
             </blockquote>
@@ -139,7 +139,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
           return (
             <div key={idx} className="pt-8 pb-3 border-b border-white/10">
               <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#d82a21] shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#2563eb] shrink-0" />
                 <span>{renderInlineText(title)}</span>
               </h3>
             </div>
@@ -152,7 +152,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
           return (
             <div key={idx} className="pt-3">
               <h4 className="text-lg sm:text-xl font-medium tracking-tight text-white flex items-center gap-2">
-                <span className="text-[#f57468] font-mono text-sm">&rarr;</span>
+                <span className="text-[#60a5fa] font-mono text-sm">&rarr;</span>
                 <span>{renderInlineText(subTitle)}</span>
               </h4>
             </div>
@@ -174,7 +174,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
                 const itemContent = line.replace(/^[-*]\s+/, "");
                 return (
                   <li key={lIdx} className="flex items-start gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#f57468] mt-2.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#60a5fa] mt-2.5 shrink-0" />
                     <span className="text-white/75 font-normal leading-relaxed text-[16px] sm:text-[17px]">
                       {renderInlineText(itemContent)}
                     </span>
@@ -200,7 +200,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
 
                 return (
                   <li key={lIdx} className="flex items-start gap-3.5">
-                    <span className="w-6 h-6 rounded-full bg-white/[0.08] border border-white/15 text-[#f57468] text-xs font-mono flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-white/[0.08] border border-white/15 text-[#60a5fa] text-xs font-mono flex items-center justify-center shrink-0 mt-0.5">
                       {num}
                     </span>
                     <span className="text-white/75 font-normal leading-relaxed text-[16px] sm:text-[17px]">

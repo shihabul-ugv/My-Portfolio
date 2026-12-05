@@ -84,7 +84,7 @@ export function ProcessSection() {
         className="pointer-events-none absolute top-1/2 -right-40 w-[560px] h-[560px] rounded-full animate-breathe-glow"
         style={{
           background:
-            "radial-gradient(circle, rgba(216,42,33,0.48) 0%, rgba(245,116,104,0.22) 40%, rgba(5,5,5,0) 72%)",
+            "radial-gradient(circle, rgba(37, 99, 235,0.48) 0%, rgba(96, 165, 250,0.22) 40%, rgba(5,5,5,0) 72%)",
           filter: "blur(38px)",
         }}
       />
@@ -156,7 +156,7 @@ export function ProcessSection() {
 
               {/* Stationary 3 o'clock Glowing Crimson Indicator Dot */}
               <div className="relative z-20 ml-[193px] flex items-center gap-3 pointer-events-none">
-                <span className="w-3.5 h-3.5 rounded-full bg-[#d82a21] shadow-[0_0_24px_rgba(216,42,33,1)] ring-4 ring-[#d82a21]/20" />
+                <span className="w-3.5 h-3.5 rounded-full bg-[#2563eb] shadow-[0_0_24px_rgba(37, 99, 235,1)] ring-4 ring-[#2563eb]/20" />
               </div>
             </div>
           </div>
@@ -182,7 +182,7 @@ export function ProcessSection() {
                   <span
                     className={`lg:hidden absolute -left-[25px] top-3 w-2.5 h-2.5 rounded-full transition-colors ${
                       isActive
-                        ? "bg-[#d82a21] shadow-[0_0_12px_#d82a21]"
+                        ? "bg-[#2563eb] shadow-[0_0_12px_#2563eb]"
                         : "bg-white/25"
                     }`}
                   />
@@ -202,7 +202,7 @@ export function ProcessSection() {
                         key={tag}
                         className={`px-4 py-1.5 rounded-full border text-xs sm:text-[13px] font-medium transition-colors ${
                           isActive
-                            ? "bg-[#1a1a1a] border-[#d82a21]/45 text-white"
+                            ? "bg-[#1a1a1a] border-[#2563eb]/45 text-white"
                             : "bg-[#141414] border-white/12 text-white/70"
                         }`}
                       >

@@ -114,7 +114,7 @@ function StaggeredWorkCard({
       {/* Clean Centered Caption Below Card */}
       <div className="mt-5 text-center px-2">
         <Link href={`/projects/${project.slug}`} className="group/title inline-block">
-          <h3 className="text-[22px] sm:text-[28px] lg:text-[32px] font-normal leading-[1.25] tracking-[-0.015em] text-white group-hover/title:text-[#f57468] transition-colors">
+          <h3 className="text-[22px] sm:text-[28px] lg:text-[32px] font-normal leading-[1.25] tracking-[-0.015em] text-white group-hover/title:text-[#60a5fa] transition-colors">
             {project.title}
           </h3>
         </Link>
