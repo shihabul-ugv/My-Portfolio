@@ -2,274 +2,278 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDownToLine, Menu, X, FileText } from "lucide-react";
+import { X } from "lucide-react";
 import { useResumeModal } from "@/context/ResumeModalContext";
 import { getInitialProfile } from "@/lib/initial-data";
 
 export function Nav() {
   const pathname = usePathname();
   const { openResumeModal, prefetchResume } = useResumeModal();
-  const [profileName, setProfileName] = useState(() => getInitialProfile()?.name || "SHIHAB.");
-  const [logoUrl, setLogoUrl] = useState<string | null>(() => getInitialProfile()?.logoUrl || "/images/logo.png");
-  const [resumeUrl, setResumeUrl] = useState<string | null>(() => getInitialProfile()?.resumeUrl || "/uploads/Md_Shihabul_Islam_Resume.pdf");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileName, setProfileName] = useState(
+    () => getInitialProfile()?.name || "SHIHAB"
+  );
+  const [resumeUrl, setResumeUrl] = useState<string | null>(
+    () => getInitialProfile()?.resumeUrl || "/uploads/Md_Shihabul_Islam_Resume.pdf"
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isLightSurface, setIsLightSurface] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
+  const openScrollY = useRef<number>(0);
 
   useEffect(() => {
     fetch(`/api/profile?t=${Date.now()}`, { cache: "no-store" })
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.name) {
-          setProfileName(data.name);
-        }
-        if (data && data.logoUrl !== undefined) {
-          setLogoUrl(data.logoUrl || "/images/logo.png");
-        }
-        if (data && data.resumeUrl) {
-          setResumeUrl(data.resumeUrl);
-        }
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.name) setProfileName(data.name);
+        if (data && data.resumeUrl) setResumeUrl(data.resumeUrl);
       })
-      .catch(console.error);
+      .catch(() => {});
   }, []);
 
-  // Close mobile menu on page change
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
 
-  const [activeSection, setActiveSection] = useState<string>('hero');
-
-  // Track active section on homepage
+  // Detect whether fixed header sits over a light section ([data-header-theme="light"])
   useEffect(() => {
-    if (pathname !== '/') return;
+    if (pathname?.startsWith("/admin") || pathname?.startsWith("/login")) return;
 
-    const sectionIds = ['hero', 'projects', 'experience', 'process'];
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 200;
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(id);
-            return;
-          }
+    let rafId = 0;
+    const checkSurface = () => {
+      const probeY = 72;
+      const lightSections = document.querySelectorAll(
+        '[data-header-theme="light"]'
+      );
+      let overLight = false;
+      lightSections.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          overLight = true;
         }
-      }
-      if (window.scrollY < 200) {
-        setActiveSection('hero');
+      });
+      setIsLightSurface(overLight);
+    };
+
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(checkSurface);
+
+      if (menuOpen && Math.abs(window.scrollY - openScrollY.current) > 150) {
+        setMenuOpen(false);
       }
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [pathname]);
+    checkSurface();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", checkSurface, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", checkSurface);
+    };
+  }, [pathname, menuOpen]);
 
-  const navItems = [
-    { label: 'Home', href: '/#hero' },
-    { label: 'Work', href: '/#projects' },
-    { label: 'Experience', href: '/#experience' },
-    { label: 'Process', href: '/#process' },
-    { label: 'About', href: '/about' },
-    { label: 'All Projects', href: '/projects' },
+  // Close drawer on Esc or outside click
+  useEffect(() => {
+    if (!menuOpen) return;
+    openScrollY.current = window.scrollY;
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [menuOpen]);
+
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/login")) {
+    return null;
+  }
+
+  const navLinks = [
+    { label: "About", href: "/#about" },
+    { label: "Work", href: "/#work" },
+    { label: "Services", href: "/#services" },
+    { label: "Process", href: "/#process" },
+    { label: "Experience", href: "/#experience" },
+    { label: "All Projects", href: "/projects" },
+    { label: "Contact", href: "/#contact" },
   ];
 
-  const handleNavClick = (item: { label: string; href: string }, e: React.MouseEvent<HTMLAnchorElement>) => {
-    setMobileMenuOpen(false);
-    if (item.label === 'Home') {
-      if (pathname === '/') {
-        e.preventDefault();
-        const heroElement = document.getElementById('hero');
-        if (heroElement) {
-          heroElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-        if (window.location.hash) {
-          window.history.pushState(null, '', '/');
-        }
-      }
-    }
-  };
-
-  const isItemActive = (item: { label: string; href: string }) => {
-    if (item.href === '/projects') {
-      return pathname.startsWith('/projects');
-    }
-    if (item.href === '/about') {
-      return pathname === '/about';
-    }
-    if (pathname === '/') {
-      if (item.label === 'Home') {
-        return activeSection === 'hero';
-      }
-      return activeSection === item.href.replace('/#', '');
-    }
-    return false;
-  };
-
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    setMobileMenuOpen(false);
+    setMenuOpen(false);
     if (pathname === "/") {
       e.preventDefault();
-      const heroElement = document.getElementById("hero");
-      if (heroElement) {
-        heroElement.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
       if (window.location.hash) {
         window.history.pushState(null, "", "/");
       }
     }
   };
 
-  if (pathname.startsWith('/admin') || pathname.startsWith('/login')) {
-    return null;
-  }
+  const handleLinkClick = (
+    href: string,
+    e: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    setMenuOpen(false);
+    if (pathname === "/" && href.startsWith("/#")) {
+      const targetId = href.slice(2);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
+
+  const brandWord = (profileName || "SHIHAB").toUpperCase().replace(/\.$/, "");
 
   return (
-    <motion.header 
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 100, damping: 20 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-[#f8f8f5]/95 backdrop-blur-md border-b-4 border-zinc-900"
-    >
-      <div className="max-w-[90rem] mx-auto px-6 h-20 md:h-24 flex items-center justify-between">
-        
-        {/* Brand Logo */}
-        <div className="flex items-center gap-6">
-          <Link 
-            href="/#hero" 
-            onClick={handleLogoClick}
-            className="hover:scale-105 active:scale-95 transition-transform flex items-center gap-3 py-1 cursor-pointer"
-            aria-label={profileName || "Home"}
-          >
-            {logoUrl ? (
-              <img 
-                src={logoUrl} 
-                alt={profileName || "Logo"} 
-                className="h-10 md:h-12 w-auto object-contain max-w-[150px]" 
-              />
-            ) : (
-              <span className="text-2xl md:text-3xl font-black uppercase tracking-widest text-zinc-900">
-                {profileName}
-              </span>
-            )}
-          </Link>
-        </div>
+    <header className="fixed top-5 left-5 right-5 md:top-10 md:left-12 md:right-12 z-50 pointer-events-none flex items-start justify-between">
+      {/* Left: Calligraphic S Mark + SHIHAB Wordmark */}
+      <Link
+        href="/"
+        onClick={handleLogoClick}
+        className="pointer-events-auto group flex flex-col items-center gap-1 select-none transition-transform duration-300 hover:scale-105"
+        aria-label="Shihab Home"
+      >
+        <svg
+          width="40"
+          height="50"
+          viewBox="0 0 48 60"
+          fill="none"
+          className="w-9 h-11 md:w-[44px] md:h-[54px] transition-colors duration-300"
+        >
+          <path
+            d="M35.5 13.5C33.5 7 25 4.5 18 7.5C11.5 10.3 9.5 17.5 14 23C18.5 28.5 31 29.5 35.5 36.5C40 43.5 36.5 52.5 27.5 55C19 57.3 10.5 53 8.5 46.5"
+            stroke={isLightSurface ? "#050505" : "#ffffff"}
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <circle cx="38.5" cy="18.5" r="2.6" fill="#d82a21" />
+        </svg>
+        <span
+          className={`text-[10px] md:text-[11px] font-bold tracking-[0.32em] transition-colors duration-300 ${
+            isLightSurface ? "text-[#050505]" : "text-white"
+          }`}
+        >
+          {brandWord}
+        </span>
+      </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-8 xl:gap-10">
-          {navItems.map((item, idx) => {
-            const isActive = isItemActive(item);
-            return (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: -15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.12 + idx * 0.06 }}
-              >
-                <Link 
-                  href={item.href}
-                  prefetch={true}
-                  onClick={(e) => handleNavClick(item, e)}
-                  className={`text-sm lg:text-base font-black uppercase tracking-wider relative group py-1 transition-colors ${isActive ? 'text-blue-600' : 'text-zinc-900 hover:text-blue-600'}`}
-                >
-                  {item.label}
-                  <span className={`absolute -bottom-1 left-0 h-0.5 bg-blue-600 transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
-                </Link>
-              </motion.div>
-            );
-          })}
-
-          {resumeUrl && (
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <button 
-                type="button"
-                onClick={openResumeModal}
-                onMouseEnter={prefetchResume}
-                onFocus={prefetchResume}
-                className="px-4 lg:px-5 py-2 lg:py-2.5 bg-zinc-900 text-white text-xs font-black uppercase tracking-widest hover:bg-blue-600 transition-colors shadow-[4px_4px_0px_0px_rgba(37,99,235,1)] inline-flex items-center gap-2 border-2 border-zinc-900 cursor-pointer">
-                <FileText size={15} strokeWidth={2.5} />
-                Resume
-              </button>
-            </motion.div>
-          )}
-        </nav>
-
-        {/* Mobile Hamburger Toggle */}
-        <div className="flex items-center gap-3 md:hidden">
-          {resumeUrl && (
-            <button 
+      {/* Right: Adaptive Circular Menu Button & Morphing Frosted Drawer */}
+      <div ref={navRef} className="pointer-events-auto relative">
+        <AnimatePresence mode="wait">
+          {!menuOpen ? (
+            <motion.button
+              key="menu-btn"
               type="button"
-              onClick={openResumeModal}
-              onTouchStart={prefetchResume}
-              onMouseEnter={prefetchResume}
-              className="px-3 py-1.5 bg-blue-600 text-white text-xs font-black uppercase tracking-wider border-2 border-zinc-900 cursor-pointer">
-              Resume
-            </button>
-          )}
-          <button 
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-            className="p-2 border-2 border-zinc-900 bg-white shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] active:translate-x-0.5 active:translate-y-0.5"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-      </div>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-zinc-100 border-t-2 border-zinc-900 px-6 py-6 overflow-hidden"
-          >
-            <div className="flex flex-col gap-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  prefetch={true}
-                  onClick={(e) => handleNavClick(item, e)}
-                  className="text-2xl font-black uppercase tracking-tight py-2 border-b-2 border-zinc-300 flex items-center justify-between"
-                >
-                  <span>{item.label}</span>
-                  <span>→</span>
-                </Link>
-              ))}
-
-              {resumeUrl && (
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.85, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => {
+                setMenuOpen(true);
+                prefetchResume();
+              }}
+              aria-label="Open Navigation Menu"
+              className={`w-12 h-12 md:w-[60px] md:h-[60px] rounded-full flex flex-col items-center justify-center gap-[5px] shadow-xl cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 ${
+                isLightSurface
+                  ? "bg-[#050505] text-[#f0f0f0]"
+                  : "bg-[#f0f0f0] text-[#050505]"
+              }`}
+            >
+              <span
+                className={`w-5 md:w-6 h-[2.5px] rounded-full transition-colors ${
+                  isLightSurface ? "bg-[#f0f0f0]" : "bg-[#050505]"
+                }`}
+              />
+              <span
+                className={`w-5 md:w-6 h-[2.5px] rounded-full transition-colors ${
+                  isLightSurface ? "bg-[#f0f0f0]" : "bg-[#050505]"
+                }`}
+              />
+            </motion.button>
+          ) : (
+            <motion.nav
+              key="menu-drawer"
+              initial={{ opacity: 0, scale: 0.88, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: -10 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: "top right" }}
+              className="w-[290px] sm:w-[320px] rounded-[28px] bg-[#0a0a0a]/80 backdrop-blur-2xl border border-white/15 p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.65)] text-white"
+            >
+              <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/10">
+                <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/45">
+                  Menu
+                </span>
                 <button
                   type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openResumeModal();
-                  }}
-                  className="text-xl font-black uppercase tracking-tight py-3 text-blue-600 flex items-center justify-between border-t-2 border-zinc-900 mt-2 cursor-pointer"
+                  onClick={() => setMenuOpen(false)}
+                  aria-label="Close Menu"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition cursor-pointer"
                 >
-                  <span className="flex items-center gap-2">
-                    <FileText size={20} />
-                    <span>View Curriculum Vitae</span>
-                  </span>
-                  <span>↗</span>
+                  <X size={20} />
                 </button>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+              </div>
+
+              <ul className="space-y-1.5">
+                {navLinks.map((item, idx) => (
+                  <motion.li
+                    key={item.label}
+                    initial={{ opacity: 0, x: 12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.04 * idx, duration: 0.25 }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={(e) => handleLinkClick(item.href, e)}
+                      className="group inline-flex flex-col py-1 text-[28px] sm:text-[32px] font-medium leading-[1.25] tracking-tight text-white hover:text-[#e2261e] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <span className="h-[2px] w-0 bg-[#e2261e] transition-all duration-300 group-hover:w-full" />
+                    </Link>
+                  </motion.li>
+                ))}
+
+                {resumeUrl && (
+                  <motion.li
+                    initial={{ opacity: 0, x: 12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.04 * navLinks.length, duration: 0.25 }}
+                    className="pt-2 mt-2 border-t border-white/10"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        openResumeModal();
+                      }}
+                      onMouseEnter={prefetchResume}
+                      className="group inline-flex flex-col text-left py-1 text-[28px] sm:text-[32px] font-medium leading-[1.25] tracking-tight text-[#f57468] hover:text-[#e2261e] transition-colors cursor-pointer"
+                    >
+                      <span>Resume ↗</span>
+                      <span className="h-[2px] w-0 bg-[#e2261e] transition-all duration-300 group-hover:w-full" />
+                    </button>
+                  </motion.li>
+                )}
+              </ul>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </div>
+    </header>
   );
 }

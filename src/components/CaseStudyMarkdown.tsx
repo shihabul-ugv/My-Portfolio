@@ -29,7 +29,7 @@ function renderInlineText(text: string): React.ReactNode {
             href={linkMatch[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-600 hover:text-blue-800 underline font-bold inline-flex items-center gap-1 transition"
+            className="text-[#f57468] hover:text-white underline underline-offset-4 font-medium inline-flex items-center gap-1 transition-colors"
           >
             <span>{linkMatch[1]}</span>
             <ExternalLink size={12} className="inline shrink-0" />
@@ -38,13 +38,13 @@ function renderInlineText(text: string): React.ReactNode {
       }
     } else if (raw.startsWith("**") && raw.endsWith("**")) {
       tokens.push(
-        <strong key={key} className="font-semibold text-zinc-900">
+        <strong key={key} className="font-semibold text-white">
           {raw.slice(2, -2)}
         </strong>
       );
     } else if (raw.startsWith("*") && raw.endsWith("*")) {
       tokens.push(
-        <em key={key} className="italic text-zinc-800">
+        <em key={key} className="italic text-white/85">
           {raw.slice(1, -1)}
         </em>
       );
@@ -52,7 +52,7 @@ function renderInlineText(text: string): React.ReactNode {
       tokens.push(
         <code
           key={key}
-          className="font-mono text-xs px-2 py-0.5 bg-zinc-200/80 border border-zinc-300 text-blue-700 font-bold rounded"
+          className="font-mono text-xs px-2 py-0.5 bg-white/[0.08] border border-white/15 text-[#f57468] rounded"
         >
           {raw.slice(1, -1)}
         </code>
@@ -74,7 +74,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
   const blocks = content.split(/\n\s*\n/);
 
   return (
-    <article className="space-y-8 font-sans text-zinc-700 leading-relaxed text-base sm:text-lg">
+    <article className="space-y-7 text-white/75 leading-[1.7] text-[16px] sm:text-[17px]">
       {blocks.map((block, idx) => {
         const trimmed = block.trim();
         if (!trimmed) return null;
@@ -82,8 +82,8 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
         // 1. Horizontal Divider
         if (trimmed === "---") {
           return (
-            <div key={idx} className="py-6">
-              <hr className="border-t-2 border-zinc-300" />
+            <div key={idx} className="py-4">
+              <hr className="border-t border-white/10" />
             </div>
           );
         }
@@ -96,22 +96,24 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
           return (
             <figure
               key={idx}
-              className="my-10 overflow-hidden border-4 border-zinc-900 shadow-[10px_10px_0px_0px_rgba(24,24,27,1)] bg-zinc-100 group"
+              className="my-8 rounded-2xl overflow-hidden border border-white/10 bg-[#121212]"
             >
-              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-zinc-900">
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-[#0b0b0b]">
                 <Image
                   src={imgUrl}
                   alt={altText || "Case Study Visual"}
                   fill
-                  sizes="(max-width: 1200px) 100vw, 1100px"
+                  sizes="(max-width: 1200px) 100vw, 900px"
                   className="object-cover object-top"
-                  unoptimized={imgUrl.endsWith(".gif") || imgUrl.startsWith("data:")}
+                  unoptimized={
+                    imgUrl.endsWith(".gif") || imgUrl.startsWith("data:")
+                  }
                 />
               </div>
               {altText && (
-                <figcaption className="px-4 py-2.5 bg-[#f8f8f5] border-t-2 border-zinc-900 flex items-center justify-between text-xs font-mono font-bold text-zinc-600 uppercase tracking-wider">
+                <figcaption className="px-4 py-2.5 bg-[#121212] border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/50">
                   <span>{altText}</span>
-                  <span className="text-zinc-400">❖ Visual Proof</span>
+                  <span className="text-[#f57468]/70">Visual Frame</span>
                 </figcaption>
               )}
             </figure>
@@ -124,7 +126,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
           return (
             <blockquote
               key={idx}
-              className="my-6 p-6 sm:p-8 bg-blue-50/70 border-l-8 border-blue-600 border-y-2 border-r-2 border-zinc-900 shadow-[4px_4px_0px_0px_rgba(24,24,27,1)] text-zinc-900 font-medium text-lg sm:text-xl italic leading-relaxed"
+              className="my-6 p-6 rounded-xl bg-white/[0.04] border-l-4 border-[#d82a21] text-white/90 font-editorial italic text-xl sm:text-2xl leading-relaxed"
             >
               {renderInlineText(quoteText)}
             </blockquote>
@@ -135,9 +137,9 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
         if (trimmed.startsWith("### ")) {
           const title = trimmed.replace("### ", "");
           return (
-            <div key={idx} className="pt-8 pb-3 border-b-4 border-zinc-900">
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-zinc-900 flex items-center gap-3">
-                <span className="w-3 h-3 bg-blue-600 inline-block shrink-0 shadow-sm" />
+            <div key={idx} className="pt-8 pb-3 border-b border-white/10">
+              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white flex items-center gap-3">
+                <span className="w-2 h-2 rounded-full bg-[#d82a21] shrink-0" />
                 <span>{renderInlineText(title)}</span>
               </h3>
             </div>
@@ -148,9 +150,9 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
         if (trimmed.startsWith("#### ")) {
           const subTitle = trimmed.replace("#### ", "");
           return (
-            <div key={idx} className="pt-4 pb-1">
-              <h4 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-zinc-900 flex items-center gap-2">
-                <span className="text-blue-600 font-mono text-sm">→</span>
+            <div key={idx} className="pt-3">
+              <h4 className="text-lg sm:text-xl font-medium tracking-tight text-white flex items-center gap-2">
+                <span className="text-[#f57468] font-mono text-sm">&rarr;</span>
                 <span>{renderInlineText(subTitle)}</span>
               </h4>
             </div>
@@ -161,16 +163,19 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
         if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
           const lines = trimmed
             .split("\n")
-            .filter((line) => line.trim().startsWith("- ") || line.trim().startsWith("* "));
+            .filter(
+              (line) =>
+                line.trim().startsWith("- ") || line.trim().startsWith("* ")
+            );
 
           return (
-            <ul key={idx} className="space-y-3.5 my-4 pl-1">
+            <ul key={idx} className="space-y-3 my-4 pl-1">
               {lines.map((line, lIdx) => {
                 const itemContent = line.replace(/^[-*]\s+/, "");
                 return (
-                  <li key={lIdx} className="flex items-start gap-3.5">
-                    <span className="w-2 h-2 rounded-full bg-blue-600 mt-2.5 shrink-0 shadow-xs" />
-                    <span className="text-zinc-700 font-normal leading-relaxed text-base sm:text-lg">
+                  <li key={lIdx} className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#f57468] mt-2.5 shrink-0" />
+                    <span className="text-white/75 font-normal leading-relaxed text-[16px] sm:text-[17px]">
                       {renderInlineText(itemContent)}
                     </span>
                   </li>
@@ -187,18 +192,18 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
             .filter((line) => /^\d+\.\s/.test(line.trim()));
 
           return (
-            <ol key={idx} className="space-y-4 my-4 pl-1">
+            <ol key={idx} className="space-y-3.5 my-4 pl-1">
               {lines.map((line, lIdx) => {
                 const match = line.match(/^(\d+)\.\s*(.*)$/);
                 const num = match ? match[1] : `${lIdx + 1}`;
                 const text = match ? match[2] : line;
 
                 return (
-                  <li key={lIdx} className="flex items-start gap-4">
-                    <span className="w-7 h-7 rounded-full bg-zinc-900 text-white border-2 border-zinc-900 text-xs font-mono font-black flex items-center justify-center shrink-0 mt-0.5 shadow-[2px_2px_0px_0px_rgba(37,99,235,1)]">
+                  <li key={lIdx} className="flex items-start gap-3.5">
+                    <span className="w-6 h-6 rounded-full bg-white/[0.08] border border-white/15 text-[#f57468] text-xs font-mono flex items-center justify-center shrink-0 mt-0.5">
                       {num}
                     </span>
-                    <span className="text-zinc-700 font-normal leading-relaxed text-base sm:text-lg">
+                    <span className="text-white/75 font-normal leading-relaxed text-[16px] sm:text-[17px]">
                       {renderInlineText(text)}
                     </span>
                   </li>
@@ -212,7 +217,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
         return (
           <p
             key={idx}
-            className="text-zinc-700 font-normal leading-relaxed text-base sm:text-lg"
+            className="text-white/75 font-normal leading-[1.7] text-[16px] sm:text-[17px]"
           >
             {renderInlineText(trimmed)}
           </p>

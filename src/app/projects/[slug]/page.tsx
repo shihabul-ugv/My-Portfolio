@@ -2,34 +2,30 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { 
-  ExternalLink, 
-  ArrowLeft, 
-  ArrowRight, 
-  Target, 
-  Lightbulb, 
-  Layers, 
-  Calendar, 
-  User, 
-  Monitor,
-  Sparkles,
-  Smartphone
-} from "lucide-react";
-import { getInitialProjects } from "@/lib/initial-data";
+import { ArrowLeft, ArrowUpRight, Smartphone } from "lucide-react";
+import { getInitialProjects, getInitialProfile } from "@/lib/initial-data";
 import { ProjectReadingBar } from "@/components/ProjectReadingBar";
 import { CaseStudyMarkdown } from "@/components/CaseStudyMarkdown";
+import { FooterCta } from "@/components/editorial/FooterCta";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   let project: any = null;
+  let profile: any = getInitialProfile() || {};
 
   try {
     project = await prisma.project.findUnique({
       where: { slug },
     });
+    const dbProfile = await prisma.profile.findFirst();
+    if (dbProfile) profile = dbProfile;
   } catch (err) {
     console.error("Prisma error in project slug page:", err);
   }
@@ -43,298 +39,252 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     notFound();
   }
 
-  // Fetch adjacent project for "Next Project" footer link
-  let nextProject: any = null;
+  // Fetch up to 2 related projects for "More work."
+  let moreProjects: any[] = [];
   try {
-    nextProject = await prisma.project.findFirst({
-      where: { 
+    moreProjects = await prisma.project.findMany({
+      where: {
         published: true,
         NOT: { id: project.id },
-        slug: { notIn: ["smartpark-ai-parking-management", "lovekonnection-dating-app"] }
+        slug: {
+          notIn: [
+            "smartpark-ai-parking-management",
+            "lovekonnection-dating-app",
+          ],
+        },
       },
       orderBy: [{ order: "asc" }, { createdAt: "desc" }],
+      take: 2,
     });
   } catch {}
 
-  if (!nextProject) {
+  if (!moreProjects || moreProjects.length === 0) {
     const fallbackProjects = getInitialProjects();
-    nextProject = fallbackProjects.find((p) => 
-      p.published && 
-      p.id !== project.id && 
-      p.slug !== "smartpark-ai-parking-management" && 
-      p.slug !== "lovekonnection-dating-app"
-    ) || null;
+    moreProjects = fallbackProjects
+      .filter(
+        (p) =>
+          p.published &&
+          p.id !== project.id &&
+          p.slug !== "smartpark-ai-parking-management" &&
+          p.slug !== "lovekonnection-dating-app"
+      )
+      .slice(0, 2);
   }
 
   const isDealr = project.slug === "dealr-deals-app";
 
   return (
     <>
-      {/* Scroll Reading Progress Bar */}
       <ProjectReadingBar />
 
-      <main className="flex-1 px-4 sm:px-6 md:px-8 pt-28 sm:pt-36 pb-32 max-w-6xl mx-auto w-full">
-        
-        {/* Navigation Breadcrumbs */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <Link 
-            href="/projects" 
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white text-zinc-700 hover:text-black font-black uppercase tracking-wider text-xs border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] hover:bg-zinc-100 transition-all"
-          >
-            <ArrowLeft strokeWidth={2.5} size={15} />
-            <span>All Projects</span>
-          </Link>
+      <main className="flex-1 relative bg-[#050505] text-white overflow-hidden">
+        {/* Top Atmospheric Wine / Crimson Rays Fade (like atiasilvia.com subpages) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 right-0 h-[520px]"
+          style={{
+            background:
+              "radial-gradient(ellipse 95% 75% at 50% 0%, rgba(216,42,33,0.44) 0%, rgba(121,11,26,0.38) 42%, rgba(5,5,5,0) 85%)",
+          }}
+        />
 
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono font-bold text-zinc-500 uppercase">
-            <span>Portfolio</span>
-            <span>/</span>
-            <span className="text-blue-600 font-bold truncate max-w-[200px]">{project.title}</span>
-          </div>
-        </div>
-
-        {/* Case Study Editorial Header */}
-        <header className="mb-14">
-          {/* Category Tag */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 border-2 border-zinc-900 text-blue-700 text-xs font-black uppercase tracking-widest mb-4 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)]">
-            <Sparkles size={13} className="text-blue-600" />
-            <span>UX/UI Case Study</span>
+        <div className="relative z-10 max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-36 pb-20">
+          {/* Top Back Breadcrumb */}
+          <div className="mb-10">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-white/60 hover:text-white transition-colors"
+            >
+              <ArrowLeft size={15} />
+              <span>All Case Studies</span>
+            </Link>
           </div>
 
-          {/* Project Title */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-zinc-900 leading-[1.08] mb-6">
-            {project.title}
-          </h1>
+          {/* Centered Editorial Case Study Header */}
+          <header className="text-center max-w-4xl mx-auto mb-14">
+            <h1 className="text-[36px] sm:text-[56px] lg:text-[68px] font-semibold tracking-[-0.025em] leading-[1.1] text-white mb-5">
+              {project.title}
+            </h1>
 
-          {/* Project Description / Hook */}
-          {project.description && (
-            <p className="text-lg sm:text-xl md:text-2xl text-zinc-600 font-medium leading-relaxed max-w-4xl mb-10">
-              {project.description}
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm text-white/70 font-normal">
+              <span>UX/UI Case Study</span>
+              {project.timeline && (
+                <>
+                  <span className="text-[#d82a21]">&bull;</span>
+                  <span>{project.timeline}</span>
+                </>
+              )}
+              {project.role && (
+                <>
+                  <span className="text-[#d82a21]">&bull;</span>
+                  <span>{project.role}</span>
+                </>
+              )}
+            </div>
+          </header>
+
+          {/* Two-Column Executive Lead Summary */}
+          {(project.description || project.problem) && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 max-w-5xl mx-auto mb-14 text-[16px] sm:text-[18px] leading-[1.6] text-white/75">
+              <p>{project.description}</p>
+              <p className="text-white/60">{project.problem}</p>
+            </div>
           )}
 
-          {/* Project Meta Bar (Grid of Badges) */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 p-6 sm:p-8 bg-[#fbfbfa] border-4 border-zinc-900 shadow-[8px_8px_0px_0px_rgba(24,24,27,1)]">
-            {project.role && (
-              <div>
-                <div className="flex items-center gap-1.5 text-zinc-400 mb-1">
-                  <User size={13} />
-                  <span className="text-[11px] font-black uppercase tracking-widest">Role &amp; Scope</span>
-                </div>
-                <p className="text-zinc-900 font-black text-sm sm:text-base uppercase tracking-wider">
-                  {project.role}
-                </p>
-              </div>
-            )}
-
-            {project.timeline && (
-              <div>
-                <div className="flex items-center gap-1.5 text-zinc-400 mb-1">
-                  <Calendar size={13} />
-                  <span className="text-[11px] font-black uppercase tracking-widest">Timeline</span>
-                </div>
-                <p className="text-zinc-900 font-black text-sm sm:text-base uppercase tracking-wider">
-                  {project.timeline}
-                </p>
-              </div>
-            )}
-
-            <div>
-              <div className="flex items-center gap-1.5 text-zinc-400 mb-1">
-                <Monitor size={13} />
-                <span className="text-[11px] font-black uppercase tracking-widest">Platform</span>
-              </div>
-              <p className="text-zinc-900 font-black text-sm sm:text-base uppercase tracking-wider">
-                {isDealr ? "iOS • Android • Web" : "Web • Tablet • Mobile"}
-              </p>
+          {/* Full-Width Rounded Feature Showcase Cover */}
+          {project.thumbnail && (
+            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10 mb-16 sm:mb-20 shadow-[0_30px_90px_rgba(0,0,0,0.6)]">
+              <Image
+                src={project.thumbnail}
+                alt={project.title}
+                fill
+                sizes="(max-width: 1200px) 100vw, 1200px"
+                className="object-cover object-top"
+                priority
+                unoptimized={project.thumbnail.startsWith("data:")}
+              />
             </div>
+          )}
 
-            {isDealr ? (
-              <div className="col-span-2 md:col-span-1 flex flex-wrap md:justify-end gap-2">
-                <a 
-                  href="https://play.google.com/store/apps/details?id=de.dealrapp.app&hl=en" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-600 text-white font-black text-xs uppercase tracking-wider hover:bg-emerald-500 transition-colors shadow-[2px_2px_0px_0px_rgba(24,24,27,1)] border border-zinc-900"
-                >
-                  <Smartphone size={13} />
-                  <span>Google Play</span>
-                </a>
-                <a 
-                  href="https://apps.apple.com/de/app/dealr-deals-f%C3%BCr-deine-stadt/id6743126867?l=en-GB" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 bg-zinc-900 text-white font-black text-xs uppercase tracking-wider hover:bg-blue-600 transition-colors shadow-[2px_2px_0px_0px_rgba(37,99,235,1)] border border-zinc-900"
-                >
-                  <Smartphone size={13} />
-                  <span>App Store</span>
-                </a>
-              </div>
-            ) : project.externalLink ? (
-              <div className="col-span-2 md:col-span-1 flex items-center md:justify-end">
-                <a 
-                  href={project.externalLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-zinc-900 text-white font-black text-xs uppercase tracking-widest hover:bg-blue-600 transition-colors shadow-[4px_4px_0px_0px_rgba(37,99,235,1)] border-2 border-zinc-900"
-                >
-                  <span>View on Behance</span>
-                  <ExternalLink size={14} strokeWidth={2.5} />
-                </a>
-              </div>
-            ) : (
-              <div className="col-span-2 md:col-span-1 flex items-center md:justify-end">
-                <span className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-wider">
-                  Live Showcase
-                </span>
-              </div>
-            )}
-          </div>
-        </header>
+          {/* Sticky Dark #121212 Overview Sidebar + Editorial Narrative Gallery */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Sticky #121212 Overview Card */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-28 rounded-2xl bg-[#121212] border border-white/10 p-6 sm:p-8 space-y-6">
+              <h2 className="text-xl font-medium tracking-tight text-white pb-4 border-b border-white/10">
+                Overview
+              </h2>
 
-        {/* Main Feature Hero Thumbnail */}
-        {project.thumbnail && (
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-zinc-900 overflow-hidden mb-16 border-4 border-zinc-900 shadow-[12px_12px_0px_0px_rgba(24,24,27,1)]">
-            <Image 
-              src={project.thumbnail} 
-              alt={project.title} 
-              fill 
-              sizes="(max-width: 1200px) 100vw, 1150px"
-              className="object-cover object-top" 
-              priority
-              unoptimized={project.thumbnail.startsWith("data:")}
-            />
-          </div>
-        )}
-
-        {/* Side-by-Side The Challenge vs The Solution Grid */}
-        {(project.problem || project.solution) && (
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-16">
-            
-            {/* The Problem Card */}
-            {project.problem && (
-              <div className="p-6 sm:p-8 md:p-10 bg-white border-4 border-zinc-900 shadow-[8px_8px_0px_0px_rgba(24,24,27,1)] flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-3 mb-6 pb-4 border-b-2 border-zinc-200">
-                    <div className="p-2.5 bg-rose-100 text-rose-700 border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)]">
-                      <Target size={22} strokeWidth={2.5} />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-400 block">
-                        Phase 01 // Challenge
-                      </span>
-                      <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900">
-                        The Problem
-                      </h2>
-                    </div>
+              <dl className="space-y-4 text-sm">
+                {project.role && (
+                  <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
+                    <dt className="text-white/45 shrink-0">Role</dt>
+                    <dd className="text-right text-white font-medium">
+                      {project.role}
+                    </dd>
                   </div>
-                  <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-normal">
-                    {project.problem}
-                  </p>
-                </div>
-              </div>
-            )}
+                )}
 
-            {/* The Solution Card */}
-            {project.solution && (
-              <div className="p-6 sm:p-8 md:p-10 bg-white border-4 border-zinc-900 shadow-[8px_8px_0px_0px_rgba(37,99,235,1)] flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-3 mb-6 pb-4 border-b-2 border-zinc-200">
-                    <div className="p-2.5 bg-blue-100 text-blue-700 border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)]">
-                      <Lightbulb size={22} strokeWidth={2.5} />
-                    </div>
-                    <div>
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-blue-600 block">
-                        Phase 02 // Strategic Execution
-                      </span>
-                      <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-zinc-900">
-                        The Solution &amp; Impact
-                      </h2>
-                    </div>
+                {project.timeline && (
+                  <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
+                    <dt className="text-white/45 shrink-0">Timeline</dt>
+                    <dd className="text-right text-white font-medium">
+                      {project.timeline}
+                    </dd>
                   </div>
-                  <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-normal">
-                    {project.solution}
-                  </p>
+                )}
+
+                <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
+                  <dt className="text-white/45 shrink-0">Platform</dt>
+                  <dd className="text-right text-white font-medium">
+                    {isDealr ? "iOS, Android & Web" : "Web & Responsive"}
+                  </dd>
                 </div>
+
+                {project.solution && (
+                  <div className="pt-1">
+                    <dt className="text-white/45 mb-2">Outcome &amp; Impact</dt>
+                    <dd className="text-white/75 leading-relaxed text-[13.5px]">
+                      {project.solution}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              {/* External Action Pill(s) */}
+              <div className="pt-2 flex flex-col gap-2.5">
+                {project.externalLink && (
+                  <a
+                    href={project.externalLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-pill-btn w-full justify-center"
+                  >
+                    <ArrowUpRight size={16} className="pill-arrow" />
+                    <span className="pill-label">Explore on Behance</span>
+                  </a>
+                )}
+
+                {isDealr && (
+                  <div className="grid grid-cols-2 gap-2.5 pt-1">
+                    <a
+                      href="https://play.google.com/store/apps/details?id=de.dealrapp.app&hl=en"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-white/20 text-xs text-white/85 hover:bg-white hover:text-[#050505] transition"
+                    >
+                      <Smartphone size={13} />
+                      <span>Play Store</span>
+                    </a>
+                    <a
+                      href="https://apps.apple.com/de/app/dealr-deals-f%C3%BCr-deine-stadt/id6743126867?l=en-GB"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-white/20 text-xs text-white/85 hover:bg-white hover:text-[#050505] transition"
+                    >
+                      <Smartphone size={13} />
+                      <span>App Store</span>
+                    </a>
+                  </div>
+                )}
               </div>
-            )}
+            </aside>
 
-          </section>
-        )}
-
-        {/* Detailed Case Study Walkthrough */}
-        {project.caseStudy && (
-          <section className="p-6 sm:p-10 md:p-14 bg-white border-4 border-zinc-900 shadow-[10px_10px_0px_0px_rgba(24,24,27,1)] mb-20">
-            {/* Header Ribbon */}
-            <div className="flex items-center justify-between mb-10 pb-6 border-b-4 border-zinc-900">
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-600 text-white border-2 border-zinc-900 shadow-[2px_2px_0px_0px_rgba(24,24,27,1)]">
-                  <Layers size={20} strokeWidth={2.5} />
-                </div>
-                <div>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-zinc-900">
-                    Case Study Walkthrough
-                  </h3>
-                  <span className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-widest">
-                    In-Depth UX Documentation &bull; Product Architecture
-                  </span>
-                </div>
-              </div>
-
-              {project.externalLink && (
-                <a
-                  href={project.externalLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold font-mono uppercase tracking-wider border border-zinc-300 rounded"
-                >
-                  <span>Behance Source</span>
-                  <ExternalLink size={12} />
-                </a>
-              )}
-            </div>
-
-            {/* Markdown Body */}
-            <CaseStudyMarkdown content={project.caseStudy} />
-          </section>
-        )}
-
-        {/* Next Project Footer Strip */}
-        <section className="pt-16 border-t-4 border-zinc-900">
-          <div className="p-8 sm:p-12 bg-[#f8f8f5] border-4 border-zinc-900 shadow-[10px_10px_0px_0px_rgba(24,24,27,1)] flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="max-w-xl text-center md:text-left">
-              <span className="text-xs font-mono font-black uppercase tracking-widest text-zinc-400 block mb-2">
-                Continue Reading // Next Case Study
-              </span>
-              <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-zinc-900 mb-2">
-                {nextProject ? nextProject.title : "All Case Studies"}
-              </h3>
-              {nextProject?.description && (
-                <p className="text-sm sm:text-base text-zinc-600 line-clamp-2">
-                  {nextProject.description}
+            {/* Right Markdown Case Study Story */}
+            <div className="lg:col-span-8">
+              {project.caseStudy ? (
+                <CaseStudyMarkdown content={project.caseStudy} />
+              ) : (
+                <p className="text-white/60 text-lg leading-relaxed">
+                  {project.solution || project.description}
                 </p>
               )}
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 shrink-0">
-              <Link 
-                href="/projects" 
-                className="px-6 py-4 border-2 border-zinc-900 bg-white font-black uppercase tracking-widest text-xs hover:bg-zinc-100 transition-colors shadow-[4px_4px_0px_0px_rgba(24,24,27,1)]"
-              >
-                All Work
-              </Link>
-              {nextProject && (
-                <Link 
-                  href={`/projects/${nextProject.slug}`} 
-                  className="inline-flex items-center gap-2.5 px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest text-xs hover:bg-blue-600 transition-colors shadow-[4px_4px_0px_0px_rgba(37,99,235,1)] border-2 border-zinc-900"
+          {/* Bottom "More Work." 2-Card Cross-Link Section */}
+          {moreProjects.length > 0 && (
+            <section className="mt-28 pt-16 border-t border-white/10">
+              <div className="flex items-end justify-between gap-4 mb-10">
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+                  More work.
+                </h2>
+                <Link
+                  href="/projects"
+                  className="text-xs font-mono uppercase tracking-widest text-white/55 hover:text-white transition"
                 >
-                  <span>Explore Next</span>
-                  <ArrowRight size={16} strokeWidth={3} />
+                  View All &rarr;
                 </Link>
-              )}
-            </div>
-          </div>
-        </section>
+              </div>
 
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {moreProjects.map((item) => (
+                  <Link
+                    key={item.id || item.slug}
+                    href={`/projects/${item.slug}`}
+                    className="group block"
+                  >
+                    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10 mb-4">
+                      {item.thumbnail ? (
+                        <Image
+                          src={item.thumbnail}
+                          alt={item.title}
+                          fill
+                          unoptimized={item.thumbnail.startsWith("data:")}
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                      ) : null}
+                    </div>
+                    <h3 className="text-xl font-medium text-white group-hover:text-[#f57468] transition-colors">
+                      {item.title}
+                    </h3>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <FooterCta profile={profile} />
       </main>
     </>
   );

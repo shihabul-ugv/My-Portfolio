@@ -16,7 +16,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f8f5] flex">
+    <div className="min-h-screen bg-[#f8f8f5] text-zinc-900 flex">
       {/* Sidebar */}
       <aside className="w-64 bg-white border-r-4 border-zinc-900 flex flex-col">
         <div className="p-6 border-b-4 border-zinc-900">

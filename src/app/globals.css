@@ -1,17 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8f8f5;
-  --foreground: #111111;
-  --accent: #2563eb;
-  --accent-glow: rgba(37, 99, 235, 0.15);
+  --bg: #050505;
+  --loader-bg: #0b0b0b;
+  --light-bg: #e6e6e6;
+  --card-dark: #121212;
+  --cta-bg: #141414;
+  --white: #ffffff;
+  --off-white: #f0f0f0;
+  --dim: rgba(255, 255, 255, 0.6);
+  --grey: #9b9b9b;
+  --red: #d82a21;
+  --red-bright: #e2261e;
+  --coral: #f57468;
+  --beam-warm: #ff7d4e;
+  --wine: #790b1a;
+  --blush: #e5c1c1;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--white);
+  --font-sans: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-signature: var(--font-signature), cursive;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
 html {
@@ -19,67 +32,121 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  background-image: radial-gradient(#d4d4d8 1.2px, transparent 1.2px);
-  background-size: 28px 28px;
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: var(--font-bricolage), sans-serif;
   overflow-x: hidden;
 }
 
-/* Custom modern scrollbar */
+/* Custom sleek dark scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f0f0ec;
-  border-left: 2px solid #18181b;
+  background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #18181b;
+  background: #2b2b2b;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #d82a21;
 }
 
 ::selection {
-  background-color: #18181b;
-  color: #f8f8f5;
+  background-color: #d82a21;
+  color: #ffffff;
 }
 
-@layer utilities {
-  .animate-marquee {
-    animation: marquee 28s linear infinite;
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-signature {
+  font-family: var(--font-signature), cursive;
+}
+
+/* Editorial Pill Button (atiasilvia.com arrow + blur hover feel) */
+.editorial-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #050505;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.editorial-pill-btn:hover {
+  transform: translateY(-2px);
+  background-color: #f0f0f0;
+  box-shadow: 0 12px 32px rgba(216, 42, 33, 0.22);
+}
+
+.editorial-pill-btn .pill-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-pill-btn:hover .pill-arrow {
+  transform: rotate(45deg);
+}
+
+.editorial-pill-btn .pill-label {
+  transition: filter 0.2s ease;
+}
+
+.editorial-pill-btn:hover .pill-label {
+  animation: textBlurFlash 0.35s ease;
+}
+
+@keyframes textBlurFlash {
+  0% { filter: blur(0px); }
+  40% { filter: blur(2.5px); opacity: 0.75; }
+  100% { filter: blur(0px); opacity: 1; }
+}
+
+@keyframes breatheGlow {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 0.55;
   }
-  .animate-marquee-reverse {
-    animation: marquee-reverse 28s linear infinite;
-  }
-  .animate-pulse-subtle {
-    animation: pulse-subtle 3s ease-in-out infinite;
-  }
-  .text-stroke-zinc {
-    -webkit-text-stroke: 2px #18181b;
-  }
-  .text-stroke-white {
-    -webkit-text-stroke: 2px #ffffff;
+  50% {
+    transform: translateY(-50%) scale(1.12);
+    opacity: 0.85;
   }
 }
 
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+.animate-breathe-glow {
+  animation: breatheGlow 5.5s ease-in-out infinite;
 }
 
-@keyframes marquee-reverse {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0%); }
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-@keyframes pulse-subtle {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.04); opacity: 0.85; }
+.animate-spin-very-slow {
+  animation: spinSlow 60s linear infinite;
 }
 
+@keyframes lampFlicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 0.92;
+  }
+  20%, 24%, 55% {
+    opacity: 0.35;
+  }
+}
+
+.animate-lamp-flicker {
+  animation: lampFlicker 7s infinite;
+}
 
 /* Anti-copy & Image Guard */
 img, picture, svg {
