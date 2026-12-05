@@ -88,7 +88,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 </span>
               </div>
               <p className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest truncate">
-                Md. Shihabul Islam &bull; Senior UX/UI &amp; Product Designer
+                Md. Shihabul Islam &bull; UX/UI Designer
               </p>
             </div>
           </div>

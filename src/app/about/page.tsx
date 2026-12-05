@@ -131,7 +131,7 @@ export default function AboutPage() {
           />
           <div className="absolute bottom-4 left-4 right-4 bg-zinc-900/90 backdrop-blur-md p-3 text-white border border-white/20">
             <span className="text-xs font-mono font-bold uppercase tracking-widest block">
-              Shihab &bull; Senior UX/UI
+              Shihab &bull; UX/UI Designer
             </span>
             <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider">
               Dhaka, Bangladesh (UTC+6)

@@ -247,7 +247,7 @@ export function FigmaHero({ profile }: FigmaHeroProps) {
               {/* Designer Category Pill */}
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-zinc-100 border border-zinc-900 text-zinc-900 text-xs font-black uppercase tracking-widest">
                 <span className="w-2 h-2 rounded-full bg-blue-600" />
-                <span>Senior UX/UI &bull; Product Designer</span>
+                <span>UX/UI Designer</span>
               </div>
 
               {/* Massive Headline */}

@@ -538,7 +538,7 @@ export default function Home() {
                   Md. Shihabul Islam
                 </h3>
                 <span className="px-3 py-1 bg-blue-600 text-white text-xs font-black uppercase tracking-widest">
-                  Senior Product &amp; UX/UI Designer
+                  UX/UI Designer
                 </span>
               </div>
               <p className="text-base md:text-lg text-zinc-700 font-medium leading-relaxed">

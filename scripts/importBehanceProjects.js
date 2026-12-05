@@ -52,7 +52,7 @@ LoveKonnection is an innovative, event-driven dating and social matchmaking appl
   {
     title: "Memorial Moments Magazine — Storytelling App",
     slug: "memorial-moments-magazine",
-    role: "Senior UI/UX Designer",
+    role: "UX/UI Designer",
     timeline: "6 Weeks (2024)",
     description: "An emotional storytelling and digital magazine mobile application crafted to preserve, cherish, and celebrate legacy family memories and life milestones.",
     imageUrl: "https://mir-s3-cdn-cf.behance.net/project_modules/1400/dad303235791995.68de6b96642d3.png",

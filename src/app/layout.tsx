@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SHIHAB | Senior UX/UI & Product Designer",
-  description: "Senior UX/UI & Product Designer crafting bold, high-converting digital products, design systems, and web experiences.",
+  title: "SHIHAB | UX/UI Designer",
+  description: "UX/UI Designer crafting bold, high-converting digital products, design systems, and web experiences.",
   robots: {
     index: true,
     follow: true,
