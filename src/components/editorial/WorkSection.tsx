@@ -22,12 +22,12 @@ function StaggeredWorkCard({
   const [hovered, setHovered] = useState(false);
   const isRight = index % 2 !== 0;
 
-  // Scroll-scrub internal image parallax (.work-shift)
+  // Gentle scroll-scrub parallax without slicing cover typography
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "end start"],
   });
-  const shiftY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
+  const shiftY = useTransform(scrollYProgress, [0, 1], ["-2%", "2%"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -44,7 +44,7 @@ function StaggeredWorkCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`w-full md:w-[68%] lg:w-[56%] ${
+      className={`w-full md:w-[66%] lg:w-[54%] ${
         isRight ? "md:ml-auto" : "md:mr-auto"
       }`}
     >
@@ -54,20 +54,20 @@ function StaggeredWorkCard({
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="group relative block aspect-[726/440] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10"
+        className="group relative block aspect-[808/632] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10"
       >
         {project.thumbnail ? (
           <motion.div
             style={{ y: shiftY }}
-            className="relative w-full h-[116%] -top-[8%] will-change-transform"
+            className="relative w-full h-[104%] -top-[2%] will-change-transform"
           >
             <Image
               src={project.thumbnail}
               alt={project.title}
               fill
               unoptimized={project.thumbnail.startsWith("data:")}
-              sizes="(max-width: 768px) 100vw, 58vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              sizes="(max-width: 768px) 100vw, 56vw"
+              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           </motion.div>
         ) : (

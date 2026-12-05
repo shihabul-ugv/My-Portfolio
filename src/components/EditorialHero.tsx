@@ -31,20 +31,20 @@ const SWATCH_COLORS = [
 const SHOWCASE_SLIDES = [
   {
     noun: "Websites",
-    projectTitle: "ATELIER — Editorial Storefront",
-    image: "/uploads/atelier-desktop.png",
+    projectTitle: "ATELIER — Premium E-commerce Website",
+    image: "/uploads/atelier-cover.png",
     slug: "atelier-premium-ecommerce",
   },
   {
     noun: "Apps",
-    projectTitle: "DEALR — iOS & Android App",
-    image: "/uploads/dealr-hero.png",
+    projectTitle: "DEALR — Deals App Case Study",
+    image: "/uploads/dealr-cover.png",
     slug: "dealr-deals-app",
   },
   {
     noun: "Systems",
-    projectTitle: "SOLÉA® — Luxury Resort Booking",
-    image: "/uploads/solea-hero.png",
+    projectTitle: "SOLÉA® — Luxury Hotel Booking",
+    image: "/uploads/solea-cover.png",
     slug: "solea-hotel-booking-website",
   },
 ];
@@ -304,7 +304,7 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
           >
             <Link
               href={`/projects/${currentSlide.slug}`}
-              className="group block relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+              className="group block relative aspect-[808/632] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
             >
               <AnimatePresence mode="wait">
                 <motion.div

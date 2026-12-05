@@ -141,7 +141,7 @@ export default function ProjectsPage() {
                   href={`/projects/${project.slug}`}
                   className="group block"
                 >
-                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10">
+                  <div className="relative aspect-[808/632] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10">
                     {project.thumbnail ? (
                       <Image
                         src={project.thumbnail}
@@ -149,7 +149,7 @@ export default function ProjectsPage() {
                         fill
                         unoptimized={project.thumbnail.startsWith("data:")}
                         sizes="(max-width: 768px) 100vw, 48vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-white/25 text-5xl">

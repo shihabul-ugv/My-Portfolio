@@ -133,13 +133,13 @@ export default async function ProjectPage({
 
           {/* Full-Width Rounded Feature Showcase Cover */}
           {project.thumbnail && (
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10 mb-16 sm:mb-20 shadow-[0_30px_90px_rgba(0,0,0,0.6)]">
+            <div className="relative aspect-[808/632] max-w-4xl mx-auto w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10 mb-16 sm:mb-20 shadow-[0_30px_90px_rgba(0,0,0,0.6)]">
               <Image
                 src={project.thumbnail}
                 alt={project.title}
                 fill
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                className="object-cover object-top"
+                sizes="(max-width: 1200px) 100vw, 960px"
+                className="object-cover object-center"
                 priority
                 unoptimized={project.thumbnail.startsWith("data:")}
               />
@@ -263,14 +263,14 @@ export default async function ProjectPage({
                     href={`/projects/${item.slug}`}
                     className="group block"
                   >
-                    <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10 mb-4">
+                    <div className="relative aspect-[808/632] w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10 mb-4">
                       {item.thumbnail ? (
                         <Image
                           src={item.thumbnail}
                           alt={item.title}
                           fill
                           unoptimized={item.thumbnail.startsWith("data:")}
-                          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                          className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       ) : null}
                     </div>

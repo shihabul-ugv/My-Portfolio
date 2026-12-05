@@ -10,25 +10,25 @@ const MONITOR_PROJECTS = [
   {
     name: "ATELIER",
     subtitle: "Premium E-commerce Website",
-    image: "/uploads/atelier-desktop.png",
+    image: "/uploads/atelier-cover.png",
     slug: "atelier-premium-ecommerce",
   },
   {
     name: "SOLÉA®",
     subtitle: "Luxury Hotel Booking Website",
-    image: "/uploads/solea-hero.png",
+    image: "/uploads/solea-cover.png",
     slug: "solea-hotel-booking-website",
   },
   {
     name: "DEALR",
     subtitle: "2-for-1 City Deals App",
-    image: "/uploads/dealr-hero.png",
+    image: "/uploads/dealr-cover.png",
     slug: "dealr-deals-app",
   },
   {
     name: "HeyKind",
     subtitle: "Digital Gifting Ecosystem",
-    image: "/uploads/heykind-hero.png",
+    image: "/uploads/heykind-cover.png",
     slug: "heykind-digital-gifting-platform",
   },
 ];
@@ -113,7 +113,7 @@ export function StudioMonitorShowcase() {
               {/* Screen Viewport */}
               <Link
                 href={`/projects/${current.slug}`}
-                className="group relative block aspect-[16/10] w-full rounded-[12px] sm:rounded-[18px] overflow-hidden bg-[#0a0a0a]"
+                className="group relative block aspect-[808/632] w-full rounded-[12px] sm:rounded-[18px] overflow-hidden bg-[#0a0a0a]"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -123,14 +123,14 @@ export function StudioMonitorShowcase() {
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.55 }}
                     style={{ y: screenPanY }}
-                    className="relative w-full h-[108%] -top-[4%]"
+                    className="relative w-full h-[104%] -top-[2%]"
                   >
                     <Image
                       src={current.image}
                       alt={current.name}
                       fill
                       sizes="(max-width: 1024px) 100vw, 960px"
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </motion.div>
                 </AnimatePresence>

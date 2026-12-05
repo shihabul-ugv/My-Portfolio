@@ -13,21 +13,21 @@ interface Props {
 }
 
 const ARC_SHOTS = [
-  { src: "/uploads/atelier-hero.png", label: "ATELIER Cover", yOffset: 38, rot: -10 },
-  { src: "/uploads/dealr-module-6.png", label: "DEALR Offers", yOffset: 14, rot: -6 },
-  { src: "/uploads/solea-hero.png", label: "SOLÉA® Resort", yOffset: 2, rot: -2 },
-  { src: "/uploads/heykind-module-4.png", label: "HeyKind Studio", yOffset: 0, rot: 2 },
-  { src: "/uploads/atelier-desktop.png", label: "ATELIER Desktop", yOffset: 8, rot: 6 },
-  { src: "/uploads/dealr-module-9.png", label: "DEALR Voucher", yOffset: 24, rot: 10 },
+  { src: "/uploads/atelier-cover.png", label: "ATELIER Cover", yOffset: 38, rot: -10 },
+  { src: "/uploads/dealr-cover.png", label: "DEALR Cover", yOffset: 14, rot: -6 },
+  { src: "/uploads/solea-cover.png", label: "SOLÉA® Cover", yOffset: 2, rot: -2 },
+  { src: "/uploads/heykind-cover.png", label: "HeyKind Cover", yOffset: 0, rot: 2 },
+  { src: "/uploads/mauritius-cover.png", label: "Mauritius Cover", yOffset: 8, rot: 6 },
+  { src: "/uploads/memorial-cover.png", label: "Memorial Cover", yOffset: 24, rot: 10 },
 ];
 
 const RING_SHOTS = [
-  { src: "/uploads/atelier-hero.png", label: "ATELIER Hero" },
-  { src: "/uploads/dealr-hero.png", label: "DEALR Mobile" },
-  { src: "/uploads/solea-hero.png", label: "SOLÉA Resort" },
-  { src: "/uploads/heykind-hero.png", label: "HeyKind App" },
-  { src: "/uploads/mauritius-travel-hero.png", label: "Mauritius Travel" },
-  { src: "/uploads/memorial-moments-hero.png", label: "Memorial Moments" },
+  { src: "/uploads/atelier-cover.png", label: "ATELIER Cover" },
+  { src: "/uploads/dealr-cover.png", label: "DEALR Cover" },
+  { src: "/uploads/solea-cover.png", label: "SOLÉA Cover" },
+  { src: "/uploads/heykind-cover.png", label: "HeyKind Cover" },
+  { src: "/uploads/mauritius-cover.png", label: "Mauritius Travel" },
+  { src: "/uploads/memorial-cover.png", label: "Memorial Moments" },
   { src: "/uploads/atelier-desktop.png", label: "ATELIER Desktop" },
   { src: "/uploads/dealr-module-6.png", label: "DEALR Offers" },
   { src: "/uploads/solea-module-2.png", label: "SOLÉA Booking" },

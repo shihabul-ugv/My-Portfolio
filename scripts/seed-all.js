@@ -95,12 +95,25 @@ async function main() {
           },
         });
       } else {
-        // Project exists! NEVER overwrite user's uploaded thumbnail!
+        // Project exists! NEVER overwrite user's uploaded custom thumbnail (data URLs or custom files),
+        // only migrate legacy bundled *-hero.png defaults to official *-cover.png
+        const legacyDefaults = [
+          '/uploads/atelier-hero.png',
+          '/uploads/dealr-hero.png',
+          '/uploads/solea-hero.png',
+          '/uploads/mauritius-travel-hero.png',
+          '/uploads/memorial-moments-hero.png',
+          '/uploads/heykind-hero.png',
+        ];
+        const nextThumb =
+          !existing.thumbnail || legacyDefaults.includes(existing.thumbnail)
+            ? pr.thumbnail
+            : existing.thumbnail;
+
         await prisma.project.update({
           where: { id: pr.id },
           data: {
-            // Keep user's custom thumbnail (whether data URL or custom upload) if it exists
-            thumbnail: existing.thumbnail || pr.thumbnail,
+            thumbnail: nextThumb,
             order: existing.order !== undefined && existing.order !== null ? existing.order : (pr.order !== undefined ? Number(pr.order) : 0),
           },
         });
