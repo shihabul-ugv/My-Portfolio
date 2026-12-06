@@ -5,7 +5,15 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Lock, ArrowLeft, ArrowRight, Eye, EyeOff, ShieldCheck, AlertCircle } from "lucide-react";
+import {
+  Lock,
+  ArrowLeft,
+  ArrowUpRight,
+  Eye,
+  EyeOff,
+  ShieldCheck,
+  AlertCircle,
+} from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,79 +48,107 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f8f5] text-zinc-900 flex flex-col justify-between p-6 md:p-12 relative overflow-hidden select-none">
-      
-      {/* Top Bar: Return Link */}
-      <div className="max-w-[90rem] mx-auto w-full flex items-center justify-between z-10">
-        <Link 
-          href="/" 
-          className="inline-flex items-center gap-2 px-4 py-2 bg-white border-2 border-zinc-900 shadow-[3px_3px_0px_0px_rgba(24,24,27,1)] text-xs font-black uppercase tracking-widest text-zinc-900 hover:bg-zinc-900 hover:text-white transition-all"
+    <div className="min-h-screen bg-[#050505] text-white flex flex-col justify-between p-5 sm:p-8 md:p-12 relative overflow-hidden">
+      {/* Top Electric Cobalt Atmospheric Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[440px]"
+        style={{
+          background:
+            "radial-gradient(ellipse 85% 70% at 50% 0%, rgba(37,99,235,0.34) 0%, rgba(15,37,110,0.28) 45%, rgba(5,5,5,0) 85%)",
+        }}
+      />
+
+      {/* Top Bar */}
+      <div className="max-w-[1320px] mx-auto w-full flex items-center justify-between relative z-10">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-white/15 text-xs font-mono uppercase tracking-widest text-white/75 hover:text-white hover:border-white/40 transition-all"
         >
-          <ArrowLeft size={16} strokeWidth={3} />
-          <span>Return To Portfolio</span>
+          <ArrowLeft size={14} />
+          <span>Back to Portfolio</span>
         </Link>
 
-        <div className="hidden sm:flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-zinc-500">
-          <ShieldCheck size={16} className="text-blue-600" />
-          <span>Security Protocol Active</span>
+        <div className="hidden sm:flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white/50">
+          <ShieldCheck size={15} className="text-[#60a5fa]" />
+          <span>Encrypted CMS Session</span>
         </div>
       </div>
 
-      {/* Main Center Login Card */}
-      <div className="flex items-center justify-center my-auto py-12 z-10">
+      {/* Main Center Editorial Login Card */}
+      <div className="flex items-center justify-center my-auto py-12 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.96 }}
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="w-full max-w-lg bg-white border-4 border-zinc-900 shadow-[14px_14px_0px_0px_rgba(24,24,27,1)] p-8 md:p-12"
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-md rounded-[28px] bg-[#121212] border border-white/12 shadow-[0_32px_90px_rgba(0,0,0,0.85)] p-7 sm:p-10 relative overflow-hidden"
         >
+          {/* Card Corner Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none -top-20 -right-20 absolute w-56 h-56 rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(37,99,235,0.25) 0%, rgba(18,18,18,0) 72%)",
+              filter: "blur(24px)",
+            }}
+          />
+
           {/* Card Header */}
-          <div className="border-b-4 border-zinc-900 pb-6 mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-zinc-900 text-white text-xs font-black uppercase tracking-widest mb-3">
-              <Lock size={12} className="text-blue-400" /> Restricted Access
+          <div className="relative z-10 border-b border-white/10 pb-6 mb-7">
+            <div className="flex items-center justify-between mb-5">
+              <div className="relative inline-flex items-center">
+                <img
+                  src="/images/logo.png"
+                  alt="Shihab Logo"
+                  className="h-9 w-auto object-contain brightness-0 invert"
+                />
+                <span className="absolute -top-0.5 -right-2 w-2 h-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2563eb]/15 border border-[#2563eb]/35 text-[10px] font-mono uppercase tracking-widest text-[#60a5fa]">
+                <Lock size={11} /> Restricted
+              </span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-black text-zinc-900 uppercase tracking-tighter">
-              Admin Portal
+
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+              Admin Studio
             </h1>
-            <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mt-2">
-              Sign in to manage projects, bio, skills, and credentials
+            <p className="text-sm text-white/55 mt-1.5">
+              Sign in to manage projects, resume, experience, and skills.
             </p>
           </div>
 
           {/* Error Alert Box */}
           {error && (
-            <motion.div 
-              initial={{ opacity: 0, y: -10 }}
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-6 p-4 bg-red-50 border-2 border-red-600 text-red-700 text-xs font-bold uppercase tracking-wider shadow-[3px_3px_0px_0px_rgba(220,38,38,1)] flex items-start gap-2.5"
+              className="mb-6 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/35 text-rose-300 text-xs font-medium flex items-start gap-2.5"
             >
-              <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-600" />
+              <AlertCircle size={16} className="shrink-0 mt-0.5 text-rose-400" />
               <span>{error}</span>
             </motion.div>
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            
-            {/* Email Field */}
+          <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
             <div className="space-y-2">
-              <label className="block text-xs font-black uppercase tracking-widest text-zinc-900">
+              <label className="block text-[11px] font-mono uppercase tracking-[0.18em] text-white/55">
                 Authorized Email
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@example.com"
-                className="w-full px-4 py-3.5 bg-[#f8f8f5] text-zinc-900 border-2 border-zinc-900 font-bold placeholder:text-zinc-400 placeholder:font-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-[3px_3px_0px_0px_rgba(24,24,27,1)] transition-all text-base"
+                placeholder="shihabulislam.ugv@gmail.com"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] text-white border border-white/15 placeholder:text-white/30 focus:border-[#3b82f6] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/30 transition-all text-sm sm:text-base"
                 required
                 autoComplete="email"
               />
             </div>
 
-            {/* Password Field with Toggle */}
             <div className="space-y-2">
-              <label className="block text-xs font-black uppercase tracking-widest text-zinc-900">
+              <label className="block text-[11px] font-mono uppercase tracking-[0.18em] text-white/55">
                 Password
               </label>
               <div className="relative">
@@ -121,14 +157,14 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full px-4 py-3.5 pr-12 bg-[#f8f8f5] text-zinc-900 border-2 border-zinc-900 font-bold placeholder:text-zinc-400 placeholder:font-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-[3px_3px_0px_0px_rgba(24,24,27,1)] transition-all text-base"
+                  className="w-full px-4 py-3.5 pr-12 rounded-xl bg-[#0a0a0a] text-white border border-white/15 placeholder:text-white/30 focus:border-[#3b82f6] focus:outline-none focus:ring-2 focus:ring-[#2563eb]/30 transition-all text-sm sm:text-base"
                   required
                   autoComplete="current-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 p-1 transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/45 hover:text-white p-1 transition-colors cursor-pointer"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -136,32 +172,31 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Sign In Button */}
             <div className="pt-2">
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 px-6 bg-zinc-900 hover:bg-blue-600 text-white font-black text-sm uppercase tracking-widest border-2 border-zinc-900 shadow-[4px_4px_0px_0px_rgba(37,99,235,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3.5 px-6 rounded-full bg-white hover:bg-[#f0f0f0] text-[#050505] font-semibold text-sm tracking-tight transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_12px_32px_rgba(37,99,235,0.3)] cursor-pointer"
               >
-                <span>{loading ? "Authenticating..." : "Sign In to Dashboard"}</span>
-                {!loading && <ArrowRight size={18} strokeWidth={3} />}
+                <span>
+                  {loading ? "Authenticating..." : "Sign In to Dashboard"}
+                </span>
+                {!loading && <ArrowUpRight size={17} />}
               </button>
             </div>
           </form>
 
           {/* Footer Note */}
-          <div className="mt-8 pt-6 border-t-2 border-zinc-100 flex items-center justify-between text-[11px] font-mono font-bold text-zinc-400 uppercase tracking-wider">
-            <span>Shihab Portfolio CMS</span>
-            <span>v2.0 &bull; Encrypted</span>
+          <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-white/40">
+            <span>SHIHAB &bull; UX/UI Designer</span>
+            <span>CMS Studio</span>
           </div>
         </motion.div>
       </div>
 
-      {/* Bottom Bar: Copyright & Security info */}
-      <div className="max-w-[90rem] mx-auto w-full text-center text-xs font-mono font-bold text-zinc-400 uppercase tracking-widest z-10">
-        Authorized administrative access only &bull; All sessions logged
+      <div className="max-w-[1320px] mx-auto w-full text-center text-[11px] font-mono text-white/35 uppercase tracking-widest relative z-10">
+        Authorized administrative access only &bull; Protected portal
       </div>
-
     </div>
   );
 }

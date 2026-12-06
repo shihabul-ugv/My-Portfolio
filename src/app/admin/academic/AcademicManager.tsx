@@ -95,153 +95,165 @@ export default function AcademicManager({ initialAcademics }: { initialAcademics
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {/* List */}
-      <div className="bg-white border-4 border-zinc-900 shadow-[16px_16px_0px_0px_rgba(24,24,27,1)] overflow-hidden">
+      <div className="rounded-2xl bg-[#121212] border border-white/10 overflow-hidden divide-y divide-white/[0.08] shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
         {academics.map((item) => (
-          <div key={item.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-8 border-b-4 border-zinc-900 last:border-0 gap-6">
-            <div className="space-y-2">
+          <div
+            key={item.id}
+            className="flex flex-col sm:flex-row sm:items-center justify-between p-6 sm:p-7 hover:bg-white/[0.02] transition-colors gap-5"
+          >
+            <div className="space-y-2 min-w-0">
               <div className="flex items-center gap-3">
-                <span className="p-2 bg-blue-50 border border-blue-200 text-blue-700">
-                  <GraduationCap size={18} />
+                <span className="p-2 rounded-lg bg-[#2563eb]/15 border border-[#3b82f6]/30 text-[#60a5fa] shrink-0">
+                  <GraduationCap size={17} />
                 </span>
-                <h3 className="text-2xl font-black uppercase tracking-tight text-zinc-900">{item.degree}</h3>
+                <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-white">{item.degree}</h3>
               </div>
-              <p className="text-lg font-bold text-zinc-600">
-                {item.institution} &bull; <span className="font-mono text-sm text-zinc-500">{item.period}</span>
+              <p className="text-sm text-white/60">
+                {item.institution} <span className="text-white/25 mx-1.5">&bull;</span>{" "}
+                <span className="font-mono text-xs text-[#60a5fa]">{item.period}</span>
               </p>
               {item.description && (
-                <p className="text-sm text-zinc-500 max-w-2xl whitespace-pre-wrap">{item.description}</p>
+                <p className="text-xs sm:text-sm text-white/45 max-w-2xl whitespace-pre-wrap leading-relaxed">
+                  {item.description}
+                </p>
               )}
             </div>
-            <div className="flex items-center gap-6 shrink-0 self-end sm:self-center">
-              <button 
-                onClick={() => handleEdit(item)} 
+            <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button
+                onClick={() => handleEdit(item)}
                 title="Edit entry"
-                className="text-blue-600 hover:scale-125 transition-transform"
+                className="p-2.5 rounded-lg bg-[#0a0a0a] border border-white/15 text-white/60 hover:text-[#60a5fa] hover:border-[#3b82f6]/50 transition-colors"
               >
-                <Edit2 size={24} strokeWidth={3} />
+                <Edit2 size={16} />
               </button>
-              <button 
-                onClick={() => handleDelete(item.id)} 
+              <button
+                onClick={() => handleDelete(item.id)}
                 title="Delete entry"
-                className="text-red-600 hover:scale-125 transition-transform"
+                className="p-2.5 rounded-lg bg-[#0a0a0a] border border-white/15 text-white/50 hover:text-red-400 hover:border-red-500/40 transition-colors"
               >
-                <Trash2 size={24} strokeWidth={3} />
+                <Trash2 size={16} />
               </button>
             </div>
           </div>
         ))}
 
         {academics.length === 0 && !isAdding && (
-          <div className="p-12 text-center text-zinc-500 font-bold uppercase tracking-widest text-xl">
+          <div className="p-12 text-center text-white/40 text-sm uppercase tracking-[0.18em]">
             No academic qualifications added yet.
           </div>
         )}
       </div>
 
       {!isAdding && !editingId && (
-        <button 
-          onClick={() => { resetForm(); setIsAdding(true); }}
-          className="flex items-center gap-3 px-10 py-5 bg-zinc-900 text-white font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-[8px_8px_0px_0px_rgba(59,130,246,1)]"
+        <button
+          onClick={() => {
+            resetForm();
+            setIsAdding(true);
+          }}
+          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all"
         >
-          <Plus size={24} strokeWidth={3} /> Add Academic Qualification
+          <Plus size={16} /> Add Academic Qualification
         </button>
       )}
 
       {(isAdding || editingId) && (
-        <form onSubmit={handleSubmit} className="bg-white p-10 border-4 border-zinc-900 shadow-[16px_16px_0px_0px_rgba(24,24,27,1)] space-y-8 mt-12">
-          <div className="flex items-center justify-between border-b-4 border-zinc-900 pb-6 mb-8">
-            <h3 className="text-3xl font-black uppercase tracking-tighter">
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-2xl bg-[#121212] p-6 sm:p-10 border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.5)] space-y-6"
+        >
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
+            <h3 className="text-xl font-semibold tracking-tight text-white">
               {editingId ? "Edit Qualification" : "Add Qualification"}
             </h3>
-            <button type="button" onClick={resetForm} className="text-zinc-500 hover:text-black">
-              <X size={28} />
+            <button type="button" onClick={resetForm} className="text-white/45 hover:text-white transition-colors">
+              <X size={20} />
             </button>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-3">
-              <label className="text-sm font-black uppercase tracking-widest text-zinc-900">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2.5">
+              <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
                 Degree / Qualification Title
               </label>
-              <input 
-                required 
+              <input
+                required
                 placeholder="e.g. B.Sc. in Computer Science & Engineering"
-                value={formData.degree} 
-                onChange={e => setFormData({...formData, degree: e.target.value})} 
-                className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" 
+                value={formData.degree}
+                onChange={(e) => setFormData({ ...formData, degree: e.target.value })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-medium placeholder:text-white/25 focus:outline-none focus:border-[#3b82f6] transition-colors"
               />
             </div>
 
-            <div className="space-y-3">
-              <label className="text-sm font-black uppercase tracking-widest text-zinc-900">
+            <div className="space-y-2.5">
+              <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
                 Institution / University / Board
               </label>
-              <input 
-                required 
+              <input
+                required
                 placeholder="e.g. University of Dhaka"
-                value={formData.institution} 
-                onChange={e => setFormData({...formData, institution: e.target.value})} 
-                className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" 
+                value={formData.institution}
+                onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-medium placeholder:text-white/25 focus:outline-none focus:border-[#3b82f6] transition-colors"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-3">
-              <label className="text-sm font-black uppercase tracking-widest text-zinc-900">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2.5">
+              <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
                 Period / Years
               </label>
-              <input 
-                required 
+              <input
+                required
                 placeholder="e.g. 2020 - 2024"
-                value={formData.period} 
-                onChange={e => setFormData({...formData, period: e.target.value})} 
-                className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" 
+                value={formData.period}
+                onChange={(e) => setFormData({ ...formData, period: e.target.value })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-medium placeholder:text-white/25 focus:outline-none focus:border-[#3b82f6] transition-colors"
               />
             </div>
 
-            <div className="space-y-3">
-              <label className="text-sm font-black uppercase tracking-widest text-zinc-900">
+            <div className="space-y-2.5">
+              <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
                 Display Order
               </label>
-              <input 
+              <input
                 type="number"
-                value={formData.order} 
-                onChange={e => setFormData({...formData, order: parseInt(e.target.value) || 0})} 
-                className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" 
+                value={formData.order}
+                onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-mono focus:outline-none focus:border-[#3b82f6] transition-colors"
               />
             </div>
           </div>
 
-          <div className="space-y-3">
-            <label className="text-sm font-black uppercase tracking-widest text-zinc-900">
+          <div className="space-y-2.5">
+            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
               Description / Major / Achievements (Optional)
             </label>
-            <textarea 
+            <textarea
               placeholder="e.g. Major in Human-Computer Interaction, Information Architecture, and System Engineering. Dean's Honor Roll."
-              value={formData.description} 
-              onChange={e => setFormData({...formData, description: e.target.value})} 
-              rows={5} 
-              className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" 
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              rows={4}
+              className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm leading-relaxed placeholder:text-white/25 focus:outline-none focus:border-[#3b82f6] transition-colors"
             />
           </div>
 
-          <div className="flex gap-6 pt-6">
-            <button 
-              type="submit" 
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button
+              type="submit"
               disabled={loading}
-              className="flex items-center gap-3 px-10 py-5 bg-blue-600 text-white font-black uppercase tracking-widest hover:scale-105 transition-transform disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all disabled:opacity-50"
             >
-              <Check size={24} strokeWidth={3} /> {loading ? "Saving..." : "Save Qualification"}
+              <Check size={16} /> {loading ? "Saving..." : "Save Qualification"}
             </button>
-            <button 
-              type="button" 
-              onClick={resetForm} 
-              className="flex items-center gap-3 px-10 py-5 bg-zinc-200 text-zinc-900 font-black uppercase tracking-widest hover:bg-zinc-300 transition-colors"
+            <button
+              type="button"
+              onClick={resetForm}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white/75 font-semibold text-xs uppercase tracking-[0.16em] hover:bg-white/[0.06] hover:text-white transition-all"
             >
-              <X size={24} strokeWidth={3} /> Cancel
+              <X size={16} /> Cancel
             </button>
           </div>
         </form>

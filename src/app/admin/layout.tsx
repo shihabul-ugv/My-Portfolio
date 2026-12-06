@@ -1,8 +1,7 @@
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import Link from "next/link";
-import { LayoutDashboard, UserCircle, Briefcase, GraduationCap, Wrench, FolderKanban, ShieldCheck } from "lucide-react";
+import { AdminSidebar } from "./components/AdminSidebar";
 
 export default async function AdminLayout({
   children,
@@ -16,57 +15,21 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f8f5] text-zinc-900 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white border-r-4 border-zinc-900 flex flex-col">
-        <div className="p-6 border-b-4 border-zinc-900">
-          <Link href="/" className="text-2xl font-black tracking-widest uppercase">
-            Admin
-          </Link>
-        </div>
-        
-        <nav className="flex-1 p-4 space-y-2">
-          <Link href="/admin" className="flex items-center gap-3 px-4 py-3 text-zinc-900 hover:bg-zinc-100 font-bold uppercase tracking-widest transition">
-            <LayoutDashboard size={20} />
-            <span>Overview</span>
-          </Link>
-          <Link href="/admin/profile" className="flex items-center gap-3 px-4 py-3 text-zinc-900 hover:bg-zinc-100 font-bold uppercase tracking-widest transition">
-            <UserCircle size={20} />
-            <span>Profile</span>
-          </Link>
-          <Link href="/admin/experience" className="flex items-center gap-3 px-4 py-3 text-zinc-900 hover:bg-zinc-100 font-bold uppercase tracking-widest transition">
-            <Briefcase size={20} />
-            <span>Experience</span>
-          </Link>
-          <Link href="/admin/academic" className="flex items-center gap-3 px-4 py-3 text-zinc-900 hover:bg-zinc-100 font-bold uppercase tracking-widest transition">
-            <GraduationCap size={20} />
-            <span>Academic</span>
-          </Link>
-          <Link href="/admin/skills" className="flex items-center gap-3 px-4 py-3 text-zinc-900 hover:bg-zinc-100 font-bold uppercase tracking-widest transition">
-            <Wrench size={20} />
-            <span>Skills</span>
-          </Link>
-          <Link href="/admin/projects" className="flex items-center gap-3 px-4 py-3 text-zinc-900 hover:bg-zinc-100 font-bold uppercase tracking-widest transition">
-            <FolderKanban size={20} />
-            <span>Projects</span>
-          </Link>
-          <Link href="/admin/security" className="flex items-center gap-3 px-4 py-3 text-zinc-900 hover:bg-zinc-100 font-bold uppercase tracking-widest transition">
-            <ShieldCheck size={20} />
-            <span>Security</span>
-          </Link>
-        </nav>
+    <div className="min-h-screen bg-[#050505] text-white flex flex-col md:flex-row relative">
+      {/* Subtle Top Cobalt Atmospheric Glow across Admin Workspace */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 right-0 h-[360px] z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 70% at 60% 0%, rgba(37,99,235,0.22) 0%, rgba(15,37,110,0.16) 45%, rgba(5,5,5,0) 85%)",
+        }}
+      />
 
-        <div className="p-4 border-t-4 border-zinc-900">
-          <form action="/api/auth/signout" method="POST">
-             <button type="submit" className="w-full text-left px-4 py-3 font-bold uppercase tracking-widest text-red-600 hover:bg-red-50 transition border-2 border-transparent hover:border-red-600">
-               Sign Out
-             </button>
-          </form>
-        </div>
-      </aside>
+      <AdminSidebar />
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1 overflow-y-auto relative z-10 min-w-0">
         {children}
       </main>
     </div>

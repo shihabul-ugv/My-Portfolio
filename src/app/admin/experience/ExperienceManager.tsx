@@ -83,63 +83,133 @@ export default function ExperienceManager({ initialExperiences }: { initialExper
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {/* List */}
-      <div className="bg-white border-4 border-zinc-900 shadow-[16px_16px_0px_0px_rgba(24,24,27,1)] overflow-hidden">
+      <div className="rounded-2xl bg-[#121212] border border-white/10 overflow-hidden divide-y divide-white/[0.08] shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
         {experiences.map((exp) => (
-          <div key={exp.id} className="flex items-center justify-between p-8 border-b-4 border-zinc-900 last:border-0">
-            <div>
-              <h3 className="text-2xl font-black uppercase tracking-widest text-zinc-900">{exp.role}</h3>
-              <p className="text-lg font-bold text-zinc-500 mt-2">{exp.company} &bull; {exp.period}</p>
+          <div key={exp.id} className="flex items-center justify-between gap-4 p-6 sm:p-7 hover:bg-white/[0.02] transition-colors">
+            <div className="min-w-0">
+              <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-white">{exp.role}</h3>
+              <p className="text-sm text-white/55 mt-1">
+                {exp.company} <span className="text-white/25 mx-1.5">&bull;</span>{" "}
+                <span className="font-mono text-xs text-[#60a5fa]">{exp.period}</span>
+              </p>
             </div>
-            <div className="flex items-center gap-6">
-              <button onClick={() => handleEdit(exp)} className="text-blue-600 hover:scale-125 transition-transform"><Edit2 size={24} strokeWidth={3} /></button>
-              <button onClick={() => handleDelete(exp.id)} className="text-red-600 hover:scale-125 transition-transform"><Trash2 size={24} strokeWidth={3} /></button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => handleEdit(exp)}
+                title="Edit experience"
+                className="p-2.5 rounded-lg bg-[#0a0a0a] border border-white/15 text-white/60 hover:text-[#60a5fa] hover:border-[#3b82f6]/50 transition-colors"
+              >
+                <Edit2 size={16} />
+              </button>
+              <button
+                onClick={() => handleDelete(exp.id)}
+                title="Delete experience"
+                className="p-2.5 rounded-lg bg-[#0a0a0a] border border-white/15 text-white/50 hover:text-red-400 hover:border-red-500/40 transition-colors"
+              >
+                <Trash2 size={16} />
+              </button>
             </div>
           </div>
         ))}
         {experiences.length === 0 && !isAdding && (
-          <div className="p-12 text-center text-zinc-500 font-bold uppercase tracking-widest text-xl">No experience added yet.</div>
+          <div className="p-12 text-center text-white/40 text-sm uppercase tracking-[0.18em]">
+            No experience added yet.
+          </div>
         )}
       </div>
 
       {!isAdding && !editingId && (
-        <button 
-          onClick={() => { resetForm(); setIsAdding(true); }}
-          className="flex items-center gap-3 px-10 py-5 bg-zinc-900 text-white font-black uppercase tracking-widest hover:scale-105 transition-transform shadow-[8px_8px_0px_0px_rgba(59,130,246,1)]"
+        <button
+          onClick={() => {
+            resetForm();
+            setIsAdding(true);
+          }}
+          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all"
         >
-          <Plus size={24} strokeWidth={3} /> Add Experience
+          <Plus size={16} /> Add Experience
         </button>
       )}
 
       {(isAdding || editingId) && (
-        <form onSubmit={handleSubmit} className="bg-white p-10 border-4 border-zinc-900 shadow-[16px_16px_0px_0px_rgba(24,24,27,1)] space-y-8 mt-12">
-          <h3 className="text-3xl font-black uppercase tracking-tighter mb-8">{editingId ? "Edit Experience" : "Add Experience"}</h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-3">
-              <label className="text-sm font-black uppercase tracking-widest text-zinc-900">Role / Job Title</label>
-              <input required value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})} className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" />
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-2xl bg-[#121212] p-6 sm:p-10 border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.5)] space-y-6"
+        >
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
+            <h3 className="text-xl font-semibold tracking-tight text-white">
+              {editingId ? "Edit Experience" : "Add Experience"}
+            </h3>
+            <button type="button" onClick={resetForm} className="text-white/45 hover:text-white transition-colors">
+              <X size={20} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2.5">
+              <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
+                Role / Job Title
+              </label>
+              <input
+                required
+                placeholder="e.g. UX/UI Designer"
+                value={formData.role}
+                onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-medium placeholder:text-white/25 focus:outline-none focus:border-[#3b82f6] transition-colors"
+              />
             </div>
-            <div className="space-y-3">
-              <label className="text-sm font-black uppercase tracking-widest text-zinc-900">Company Name</label>
-              <input required value={formData.company} onChange={e => setFormData({...formData, company: e.target.value})} className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" />
+            <div className="space-y-2.5">
+              <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
+                Company Name
+              </label>
+              <input
+                required
+                value={formData.company}
+                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-medium focus:outline-none focus:border-[#3b82f6] transition-colors"
+              />
             </div>
           </div>
 
-          <div className="space-y-3">
-            <label className="text-sm font-black uppercase tracking-widest text-zinc-900">Period (e.g. 2020 - 2022)</label>
-            <input required value={formData.period} onChange={e => setFormData({...formData, period: e.target.value})} className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" />
+          <div className="space-y-2.5">
+            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
+              Period (e.g. 2020 - 2022)
+            </label>
+            <input
+              required
+              value={formData.period}
+              onChange={(e) => setFormData({ ...formData, period: e.target.value })}
+              className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-medium focus:outline-none focus:border-[#3b82f6] transition-colors"
+            />
           </div>
 
-          <div className="space-y-3">
-            <label className="text-sm font-black uppercase tracking-widest text-zinc-900">Description (Markdown supported)</label>
-            <textarea value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} rows={6} className="w-full px-6 py-4 bg-transparent border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-bold" />
+          <div className="space-y-2.5">
+            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
+              Description (Markdown supported)
+            </label>
+            <textarea
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              rows={5}
+              className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm leading-relaxed focus:outline-none focus:border-[#3b82f6] transition-colors"
+            />
           </div>
 
-          <div className="flex gap-6 pt-6">
-            <button type="submit" className="flex items-center gap-3 px-10 py-5 bg-blue-600 text-white font-black uppercase tracking-widest hover:scale-105 transition-transform"><Check size={24} strokeWidth={3} /> Save</button>
-            <button type="button" onClick={resetForm} className="flex items-center gap-3 px-10 py-5 bg-zinc-200 text-zinc-900 font-black uppercase tracking-widest hover:bg-zinc-300 transition-colors"><X size={24} strokeWidth={3} /> Cancel</button>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all"
+            >
+              <Check size={16} /> Save
+            </button>
+            <button
+              type="button"
+              onClick={resetForm}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white/75 font-semibold text-xs uppercase tracking-[0.16em] hover:bg-white/[0.06] hover:text-white transition-all"
+            >
+              <X size={16} /> Cancel
+            </button>
           </div>
         </form>
       )}

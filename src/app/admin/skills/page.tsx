@@ -7,8 +7,21 @@ export default async function SkillsPage() {
   });
 
   return (
-    <div className="max-w-4xl p-8">
-      <h1 className="text-3xl font-bold mb-8">Manage Skills</h1>
+    <div className="max-w-4xl space-y-8">
+      <div className="space-y-2 border-b border-white/[0.08] pb-6">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#2563eb]" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#60a5fa]">
+            Capabilities &amp; Tools
+          </p>
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+          Manage Skills
+        </h1>
+        <p className="text-sm text-white/55">
+          Design disciplines, prototyping tools, and core strengths.
+        </p>
+      </div>
       <SkillManager initialSkills={skills} />
     </div>
   );

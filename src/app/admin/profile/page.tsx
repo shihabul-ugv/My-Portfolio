@@ -6,19 +6,25 @@ export default async function ProfilePage() {
   const profile = await prisma.profile.findFirst();
 
   return (
-    <div className="max-w-4xl p-6 sm:p-10 space-y-12">
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-black uppercase tracking-tight text-zinc-900">
+    <div className="max-w-4xl space-y-10">
+      <div className="space-y-2 border-b border-white/[0.08] pb-6">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#2563eb]" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#60a5fa]">
+            Studio Identity
+          </p>
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
           Profile Settings
         </h1>
-        <p className="text-zinc-500 font-bold uppercase tracking-widest mt-1 text-xs">
-          Manage your personal details, portfolio copy &amp; downloadable PDF resume
+        <p className="text-sm text-white/55">
+          Manage your personal details, brand mark, portfolio copy &amp; downloadable PDF resume.
         </p>
       </div>
 
       <ProfileForm initialData={profile || {}} />
 
-      <div className="pt-6">
+      <div className="pt-4">
         <PasswordChangeForm />
       </div>
     </div>

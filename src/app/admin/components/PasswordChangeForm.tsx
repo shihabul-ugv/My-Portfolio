@@ -61,33 +61,33 @@ export function PasswordChangeForm() {
   };
 
   return (
-    <div className="bg-white p-8 md:p-10 border-4 border-zinc-900 shadow-[16px_16px_0px_0px_rgba(24,24,27,1)] space-y-6">
-      <div className="flex items-center gap-3 border-b-4 border-zinc-900 pb-4">
-        <div className="p-2.5 bg-zinc-900 text-white">
-          <KeyRound size={22} />
+    <div className="rounded-2xl bg-[#121212] p-6 sm:p-8 border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.45)] space-y-6">
+      <div className="flex items-center gap-3.5 border-b border-white/[0.08] pb-5">
+        <div className="p-2.5 rounded-xl bg-[#2563eb]/15 border border-[#3b82f6]/30 text-[#60a5fa]">
+          <KeyRound size={20} />
         </div>
         <div>
-          <h2 className="text-xl md:text-2xl font-black uppercase tracking-wider text-zinc-900">
+          <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-white">
             Change Admin Password
           </h2>
-          <p className="text-xs font-bold text-zinc-500 uppercase tracking-widest mt-0.5">
-            Update your account password for secure dashboard access
+          <p className="text-xs text-white/50 mt-0.5">
+            Update your account password for secure studio dashboard access.
           </p>
         </div>
       </div>
 
       {status.type && (
         <div
-          className={`p-4 border-2 flex items-center gap-3 text-sm font-bold ${
+          className={`p-4 rounded-xl border flex items-center gap-3 text-sm font-medium ${
             status.type === "success"
-              ? "bg-emerald-50 border-emerald-600 text-emerald-900"
-              : "bg-red-50 border-red-600 text-red-900"
+              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+              : "bg-red-500/10 border-red-500/30 text-red-300"
           }`}
         >
           {status.type === "success" ? (
-            <CheckCircle2 size={20} className="text-emerald-600 shrink-0" />
+            <CheckCircle2 size={18} className="text-emerald-400 shrink-0" />
           ) : (
-            <AlertCircle size={20} className="text-red-600 shrink-0" />
+            <AlertCircle size={18} className="text-red-400 shrink-0" />
           )}
           <span>{status.message}</span>
         </div>
@@ -95,7 +95,7 @@ export function PasswordChangeForm() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-2">
-          <label className="text-xs font-black uppercase tracking-widest text-zinc-900">
+          <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
             Current Password
           </label>
           <div className="relative">
@@ -105,12 +105,12 @@ export function PasswordChangeForm() {
               onChange={(e) => setCurrentPassword(e.target.value)}
               required
               placeholder="Enter current password"
-              className="w-full px-5 py-3.5 bg-zinc-50 border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-mono text-sm"
+              className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white font-mono text-sm placeholder:text-white/25 focus:outline-none focus:border-[#3b82f6] transition-colors"
             />
             <button
               type="button"
               onClick={() => setShowCurrent(!showCurrent)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/45 hover:text-white transition-colors"
             >
               {showCurrent ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
@@ -119,7 +119,7 @@ export function PasswordChangeForm() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-widest text-zinc-900">
+            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
               New Password
             </label>
             <div className="relative">
@@ -130,12 +130,12 @@ export function PasswordChangeForm() {
                 required
                 minLength={6}
                 placeholder="At least 6 characters"
-                className="w-full px-5 py-3.5 bg-zinc-50 border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-mono text-sm"
+                className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white font-mono text-sm placeholder:text-white/25 focus:outline-none focus:border-[#3b82f6] transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowNew(!showNew)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/45 hover:text-white transition-colors"
               >
                 {showNew ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -143,7 +143,7 @@ export function PasswordChangeForm() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-widest text-zinc-900">
+            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
               Confirm New Password
             </label>
             <input
@@ -153,7 +153,7 @@ export function PasswordChangeForm() {
               required
               minLength={6}
               placeholder="Re-enter new password"
-              className="w-full px-5 py-3.5 bg-zinc-50 border-4 border-zinc-900 focus:outline-none focus:ring-4 focus:ring-blue-500 font-mono text-sm"
+              className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white font-mono text-sm placeholder:text-white/25 focus:outline-none focus:border-[#3b82f6] transition-colors"
             />
           </div>
         </div>
@@ -162,7 +162,7 @@ export function PasswordChangeForm() {
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-4 bg-zinc-900 text-white font-black uppercase tracking-widest hover:bg-blue-600 transition-colors shadow-[4px_4px_0px_0px_rgba(24,24,27,1)] border-2 border-zinc-900 disabled:opacity-50 active:translate-x-0.5 active:translate-y-0.5"
+            className="px-7 py-3.5 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all disabled:opacity-50"
           >
             {loading ? "Updating..." : "Update Password"}
           </button>

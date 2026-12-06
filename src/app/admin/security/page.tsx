@@ -11,13 +11,19 @@ export default async function AdminSecurityPage() {
   }
 
   return (
-    <div className="p-8 md:p-12 max-w-4xl mx-auto space-y-10">
-      <div>
-        <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-zinc-900">
+    <div className="max-w-4xl space-y-8">
+      <div className="space-y-2 border-b border-white/[0.08] pb-6">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#2563eb]" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#60a5fa]">
+            Security Protocol
+          </p>
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
           Account Security
         </h1>
-        <p className="text-zinc-500 font-bold uppercase tracking-widest mt-2 text-sm">
-          Manage administrator credentials &amp; authentication settings
+        <p className="text-sm text-white/55">
+          Manage administrator credentials &amp; authentication settings.
         </p>
       </div>
 
