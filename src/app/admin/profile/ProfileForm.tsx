@@ -265,10 +265,10 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
         <div className="space-y-2.5">
           <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
-            Hero Headline (Line 1 &mdash; Highlighted Badge)
+            Hero Line 1 (Badge)
           </label>
           <input
             name="headlineLine1"
@@ -281,7 +281,7 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
         </div>
         <div className="space-y-2.5">
           <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
-            Hero Headline (Line 2)
+            Hero Line 2 (Headline)
           </label>
           <input
             name="headlineLine2"

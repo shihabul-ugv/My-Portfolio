@@ -3,28 +3,28 @@ const bcrypt = require('bcryptjs')
 
 const prisma = new PrismaClient()
 
+const ADMIN_EMAIL = 'shihabulislam.ugv@gmail.com'
+const DEFAULT_OWNER_HASH = '$2b$10$qFH6GHrHyKuFgKjcWCLDXeDC470DlowVMO3AQuGgxcs/1mbmcgBnm'
+
 async function main() {
-  const hashedPassword = await bcrypt.hash('admin123', 10)
-  
-  const user1 = await prisma.user.upsert({
-    where: { email: 'admin@example.com' },
+  const hashedPassword = process.env.ADMIN_PASSWORD
+    ? await bcrypt.hash(process.env.ADMIN_PASSWORD, 10)
+    : DEFAULT_OWNER_HASH
+
+  await prisma.user.deleteMany({
+    where: { email: { not: ADMIN_EMAIL } },
+  })
+
+  const owner = await prisma.user.upsert({
+    where: { email: ADMIN_EMAIL },
     update: { password: hashedPassword },
     create: {
-      email: 'admin@example.com',
+      email: ADMIN_EMAIL,
       password: hashedPassword,
     },
   })
 
-  const user2 = await prisma.user.upsert({
-    where: { email: 'shihabulislam.ugv@gmail.com' },
-    update: { password: hashedPassword },
-    create: {
-      email: 'shihabulislam.ugv@gmail.com',
-      password: hashedPassword,
-    },
-  })
-  
-  console.log({ user1, user2 })
+  console.log({ owner: { id: owner.id, email: owner.email } })
 }
 
 main()

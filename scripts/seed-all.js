@@ -4,6 +4,10 @@ const path = require('path');
 
 const prisma = new PrismaClient();
 
+const ADMIN_EMAIL = 'shihabulislam.ugv@gmail.com';
+const LEGACY_HASH = '$2b$10$wfd7PCzC/8C1pJlWVSERauyMpkcK/QqeEhdR7oyeH4kKcVzxz8jhy';
+const INITIAL_OWNER_HASH = '$2b$10$qFH6GHrHyKuFgKjcWCLDXeDC470DlowVMO3AQuGgxcs/1mbmcgBnm';
+
 async function main() {
   const dataPath = path.join(__dirname, 'initial-data.json');
   if (!fs.existsSync(dataPath)) {
@@ -11,24 +15,36 @@ async function main() {
     return;
   }
 
-  const { users, profiles, projects, experiences, academics, skills } = JSON.parse(
+  const { profiles, projects, experiences, academics, skills } = JSON.parse(
     fs.readFileSync(dataPath, 'utf8')
   );
 
-  // 1. Seed Users
-  if (Array.isArray(users)) {
-    for (const u of users) {
-      await prisma.user.upsert({
-        where: { email: u.email },
-        update: { password: u.password },
-        create: {
-          id: u.id,
-          email: u.email,
-          password: u.password,
-        },
-      });
-    }
-    console.log(`Seeded ${users.length} users.`);
+  // 1. Enforce Single Authorized Owner Admin Account (remove any legacy accounts)
+  await prisma.user.deleteMany({
+    where: { email: { not: ADMIN_EMAIL } },
+  });
+
+  const existingOwner = await prisma.user.findUnique({
+    where: { email: ADMIN_EMAIL },
+  });
+
+  if (!existingOwner) {
+    await prisma.user.create({
+      data: {
+        id: 'cmugphicp0001nz2v7bi9fb1w',
+        email: ADMIN_EMAIL,
+        password: INITIAL_OWNER_HASH,
+      },
+    });
+    console.log(`Created owner admin user (${ADMIN_EMAIL}).`);
+  } else if (existingOwner.password === LEGACY_HASH) {
+    await prisma.user.update({
+      where: { email: ADMIN_EMAIL },
+      data: { password: INITIAL_OWNER_HASH },
+    });
+    console.log(`Updated owner admin password (${ADMIN_EMAIL}).`);
+  } else {
+    console.log(`Preserved custom owner admin credentials (${ADMIN_EMAIL}).`);
   }
 
   // 2. Seed Profile
