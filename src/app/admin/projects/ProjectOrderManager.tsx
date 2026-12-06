@@ -125,11 +125,11 @@ export default function ProjectOrderManager({
         <table className="w-full text-left min-w-[700px]">
           <thead className="bg-white/[0.03] border-b border-white/10">
             <tr className="text-[11px] font-mono uppercase tracking-[0.18em] text-white/45">
-              <th className="px-6 py-4 w-28">Order</th>
+              <th className="px-6 py-4 w-36 whitespace-nowrap">Order</th>
               <th className="px-6 py-4">Project</th>
-              <th className="px-6 py-4 w-44">Placement</th>
-              <th className="px-6 py-4 w-32">Status</th>
-              <th className="px-6 py-4 text-right w-32">Actions</th>
+              <th className="px-6 py-4 w-40 whitespace-nowrap">Placement</th>
+              <th className="px-6 py-4 w-36 whitespace-nowrap">Status</th>
+              <th className="px-6 py-4 text-right w-28 whitespace-nowrap">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.07]">
@@ -151,37 +151,37 @@ export default function ProjectOrderManager({
                     className="hover:bg-white/[0.03] transition-colors group"
                   >
                     {/* Order Controls */}
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2.5">
-                        <span className="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-semibold border border-white/15 bg-[#0a0a0a] text-white/85">
+                    <td className="px-6 py-4 align-middle whitespace-nowrap">
+                      <div className="inline-flex items-center gap-2">
+                        <span className="w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-semibold border border-white/15 bg-[#0a0a0a] text-white/85 shrink-0">
                           #{index + 1}
                         </span>
-                        <div className="flex flex-col gap-1">
+                        <div className="inline-flex items-center gap-1">
                           <button
                             type="button"
                             onClick={() => moveUp(index)}
                             disabled={index === 0 || isSaving}
                             title="Move Up"
-                            className="p-1 rounded-md border border-white/15 bg-[#0a0a0a] text-white/75 hover:bg-[#2563eb] hover:border-[#2563eb] hover:text-white disabled:opacity-25 disabled:pointer-events-none transition cursor-pointer"
+                            className="w-7 h-7 rounded-md border border-white/15 bg-[#0a0a0a] text-white/75 flex items-center justify-center hover:bg-[#2563eb] hover:border-[#2563eb] hover:text-white disabled:opacity-25 disabled:pointer-events-none transition cursor-pointer"
                           >
-                            <ArrowUp size={12} />
+                            <ArrowUp size={13} />
                           </button>
                           <button
                             type="button"
                             onClick={() => moveDown(index)}
                             disabled={index === projects.length - 1 || isSaving}
                             title="Move Down"
-                            className="p-1 rounded-md border border-white/15 bg-[#0a0a0a] text-white/75 hover:bg-[#2563eb] hover:border-[#2563eb] hover:text-white disabled:opacity-25 disabled:pointer-events-none transition cursor-pointer"
+                            className="w-7 h-7 rounded-md border border-white/15 bg-[#0a0a0a] text-white/75 flex items-center justify-center hover:bg-[#2563eb] hover:border-[#2563eb] hover:text-white disabled:opacity-25 disabled:pointer-events-none transition cursor-pointer"
                           >
-                            <ArrowDown size={12} />
+                            <ArrowDown size={13} />
                           </button>
                         </div>
                       </div>
                     </td>
 
                     {/* Project Title & Cover */}
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-4">
+                    <td className="px-6 py-4 align-middle">
+                      <div className="flex items-center gap-4 min-w-0">
                         <div className="w-16 h-12 rounded-lg bg-[#0a0a0a] border border-white/15 shrink-0 overflow-hidden flex items-center justify-center">
                           {project.thumbnail ? (
                             <img
@@ -195,8 +195,8 @@ export default function ProjectOrderManager({
                             </span>
                           )}
                         </div>
-                        <div className="min-w-0">
-                          <div className="font-medium text-sm sm:text-base text-white group-hover:text-[#60a5fa] transition-colors truncate max-w-xs sm:max-w-sm">
+                        <div className="min-w-0 flex-1">
+                          <div className="font-medium text-sm sm:text-base text-white group-hover:text-[#60a5fa] transition-colors truncate max-w-xs sm:max-w-md">
                             {project.title}
                           </div>
                           <div className="text-xs font-mono text-white/40 mt-0.5 truncate">
@@ -207,22 +207,22 @@ export default function ProjectOrderManager({
                     </td>
 
                     {/* Placement Badge */}
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 align-middle whitespace-nowrap">
                       {isHomepage ? (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-[#2563eb]/40 bg-[#2563eb]/15 text-[#60a5fa]">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-[#2563eb]/40 bg-[#2563eb]/15 text-[#60a5fa] whitespace-nowrap">
                           <Home size={11} /> Home #{index + 1}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-white/15 bg-white/[0.04] text-white/55">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-white/15 bg-white/[0.04] text-white/55 whitespace-nowrap">
                           <Layers size={11} /> Archive
                         </span>
                       )}
                     </td>
 
                     {/* Status */}
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 align-middle whitespace-nowrap">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border whitespace-nowrap ${
                           project.published
                             ? "bg-emerald-500/15 border-emerald-500/35 text-emerald-300"
                             : "bg-amber-500/15 border-amber-500/35 text-amber-300"
@@ -238,8 +238,8 @@ export default function ProjectOrderManager({
                     </td>
 
                     {/* Actions */}
-                    <td className="px-6 py-4 text-right">
-                      <div className="flex items-center justify-end gap-2.5">
+                    <td className="px-6 py-4 align-middle text-right whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-2">
                         <Link
                           href={`/admin/projects/${project.id}/edit`}
                           className="p-2 rounded-lg border border-white/15 bg-[#0a0a0a] text-white/80 hover:bg-[#2563eb] hover:border-[#2563eb] hover:text-white transition"

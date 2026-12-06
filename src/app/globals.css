@@ -35,7 +35,7 @@ body {
   background-color: var(--bg);
   color: var(--white);
   font-family: var(--font-bricolage), sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Custom sleek dark scrollbar */

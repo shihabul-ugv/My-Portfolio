@@ -158,11 +158,11 @@ export function PasswordChangeForm() {
           </div>
         </div>
 
-        <div>
+        <div className="pt-4 border-t border-white/[0.08] flex justify-end">
           <button
             type="submit"
             disabled={loading}
-            className="px-7 py-3.5 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all disabled:opacity-50"
+            className="px-7 py-3.5 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all disabled:opacity-50 cursor-pointer"
           >
             {loading ? "Updating..." : "Update Password"}
           </button>

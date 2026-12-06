@@ -196,7 +196,7 @@ export default function ExperienceManager({ initialExperiences }: { initialExper
             />
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-white/[0.08]">
             <button
               type="submit"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all"

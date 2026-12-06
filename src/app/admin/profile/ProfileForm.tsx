@@ -182,13 +182,13 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
           {/* Logo Visual Preview Box */}
           <div className="h-24 w-36 rounded-xl bg-[#161616] border border-white/15 flex items-center justify-center p-3 relative shrink-0">
             {formData.logoUrl ? (
-              <div className="inline-flex items-center gap-1">
+              <div className="relative inline-flex items-center pr-2">
                 <img
                   src={formData.logoUrl}
                   alt="Brand Logo Preview"
-                  className="max-h-14 max-w-[100px] object-contain brightness-0 invert"
+                  className="max-h-14 max-w-[96px] object-contain brightness-0 invert"
                 />
-                <span className="h-2 w-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_rgba(37,99,235,0.85)]" />
+                <span className="absolute -top-0.5 right-0 h-2 w-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_rgba(37,99,235,0.85)]" />
               </div>
             ) : (
               <span className="text-xs font-mono text-white/30 uppercase">No Logo</span>
@@ -449,11 +449,11 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
         </div>
       </div>
 
-      <div className="pt-2">
+      <div className="pt-4 border-t border-white/[0.08] flex justify-end">
         <button
           type="submit"
           disabled={loading || uploadingPdf}
-          className="px-8 py-3.5 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all disabled:opacity-50"
+          className="px-8 py-3.5 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all disabled:opacity-50 cursor-pointer"
         >
           {loading ? "Saving..." : "Save Profile"}
         </button>

@@ -10,11 +10,11 @@ export default async function ExperiencePage() {
   });
 
   return (
-    <div className="max-w-4xl mx-auto p-6 sm:p-10 space-y-8">
-      <div className="space-y-2 border-b border-white/[0.08] pb-6">
-        <div className="flex items-center gap-2">
+    <div className="max-w-6xl mx-auto p-6 sm:p-8 lg:p-10 space-y-10">
+      <div className="space-y-1.5 border-b border-white/10 pb-7">
+        <div className="inline-flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-[#2563eb]" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#60a5fa]">
+          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#60a5fa]">
             Career Timeline
           </p>
         </div>
@@ -22,7 +22,7 @@ export default async function ExperiencePage() {
           Manage Experience
         </h1>
         <p className="text-sm text-white/55">
-          Roles, studios, and timelines featured on your About page.
+          Roles, studios, and timelines featured on your Homepage and About page.
         </p>
       </div>
       <ExperienceManager initialExperiences={experiences} />

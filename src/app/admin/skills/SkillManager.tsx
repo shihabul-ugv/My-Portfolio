@@ -133,7 +133,7 @@ export default function SkillManager({ initialSkills }: { initialSkills: any[] }
       {(isAdding || editingId) && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl bg-[#121212] p-6 sm:p-8 border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.5)] space-y-6 max-w-2xl"
+          className="rounded-2xl bg-[#121212] p-6 sm:p-8 border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.5)] space-y-6"
         >
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
             <h3 className="text-xl font-semibold tracking-tight text-white">
@@ -156,7 +156,7 @@ export default function SkillManager({ initialSkills }: { initialSkills: any[] }
             />
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-white/[0.08]">
             <button
               type="submit"
               className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-[#050505] font-semibold text-xs uppercase tracking-[0.16em] hover:bg-[#dbeafe] transition-all"

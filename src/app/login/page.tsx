@@ -97,13 +97,13 @@ export default function LoginPage() {
           {/* Card Header */}
           <div className="relative z-10 border-b border-white/10 pb-6 mb-7">
             <div className="flex items-center justify-between mb-5">
-              <div className="relative inline-flex items-center">
+              <div className="relative inline-flex items-center pr-2">
                 <img
                   src="/images/logo.png"
                   alt="Shihab Logo"
                   className="h-9 w-auto object-contain brightness-0 invert"
                 />
-                <span className="absolute -top-0.5 -right-2 w-2 h-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
+                <span className="absolute -top-0.5 right-0 w-2 h-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
               </div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2563eb]/15 border border-[#2563eb]/35 text-[10px] font-mono uppercase tracking-widest text-[#60a5fa]">
                 <Lock size={11} /> Restricted

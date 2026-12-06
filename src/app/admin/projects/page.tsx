@@ -17,23 +17,26 @@ export default async function AdminProjectsPage() {
   });
 
   return (
-    <div className="max-w-6xl mx-auto p-6 sm:p-10 space-y-10">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 pb-8 border-b border-white/10">
-        <div>
-          <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-2">
-            Case Study Catalog
-          </p>
+    <div className="max-w-6xl mx-auto p-6 sm:p-8 lg:p-10 space-y-10">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 pb-7 border-b border-white/10">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#2563eb]" />
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#60a5fa]">
+              Case Study Catalog
+            </p>
+          </div>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
             Projects Manager
           </h1>
-          <p className="text-sm text-white/55 mt-1.5">
+          <p className="text-sm text-white/55">
             Reorder, edit case studies, and manage published portfolio works.
           </p>
         </div>
 
         <Link
           href="/admin/projects/new"
-          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-[#050505] text-sm font-semibold hover:bg-[#f0f0f0] hover:shadow-[0_12px_32px_rgba(37,99,235,0.28)] transition-all"
+          className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-[#050505] text-sm font-semibold hover:bg-[#f0f0f0] hover:shadow-[0_12px_32px_rgba(37,99,235,0.28)] transition-all shrink-0"
         >
           <PlusCircle size={18} />
           <span>New Project</span>

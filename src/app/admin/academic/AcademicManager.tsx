@@ -240,7 +240,7 @@ export default function AcademicManager({ initialAcademics }: { initialAcademics
             />
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-white/[0.08]">
             <button
               type="submit"
               disabled={loading}

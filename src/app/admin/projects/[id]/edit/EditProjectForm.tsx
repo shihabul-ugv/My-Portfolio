@@ -179,18 +179,21 @@ export default function EditProjectForm({ project }: { project: any }) {
     "block text-[11px] font-mono uppercase tracking-[0.18em] text-white/55";
 
   return (
-    <div className="max-w-5xl mx-auto p-6 sm:p-10 space-y-8">
-      <div>
+    <div className="max-w-6xl mx-auto p-6 sm:p-8 lg:p-10 space-y-10">
+      <div className="space-y-1.5 border-b border-white/10 pb-7">
         <Link
           href="/admin/projects"
-          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-white/55 hover:text-white transition mb-6"
+          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-white/55 hover:text-white transition mb-4"
         >
           <ArrowLeft size={15} /> Back to Projects
         </Link>
 
-        <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#60a5fa] mb-1">
-          Case Study Editor
-        </p>
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#2563eb]" />
+          <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#60a5fa]">
+            Case Study Editor
+          </p>
+        </div>
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
           Edit Project
         </h1>

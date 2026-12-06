@@ -38,19 +38,19 @@ export function AdminSidebar() {
 
   return (
     <>
-      {/* Mobile Top Bar */}
-      <div className="md:hidden sticky top-0 z-40 bg-[#0d0d0d]/95 backdrop-blur-xl border-b border-white/10 px-4 py-3.5 flex items-center justify-between">
-        <Link href="/admin" className="flex items-center gap-3">
-          <div className="relative flex items-center">
+      {/* Mobile Top Bar (fixed 64px height so drawer aligns flush below it) */}
+      <div className="md:hidden sticky top-0 z-40 h-16 bg-[#0d0d0d]/95 backdrop-blur-xl border-b border-white/10 px-4 flex items-center justify-between">
+        <Link href="/admin" className="flex items-center gap-3.5">
+          <div className="relative inline-flex items-center">
             <img
               src="/images/logo.png"
               alt="Shihab"
               className="h-7 w-auto brightness-0 invert"
             />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] ml-0.5 -mt-4" />
+            <span className="absolute -top-0.5 -right-2 w-1.5 h-1.5 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
           </div>
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/75">
-            Admin
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/75 pl-1">
+            Studio
           </span>
         </Link>
 
@@ -66,7 +66,7 @@ export function AdminSidebar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="w-9 h-9 rounded-full bg-[#f0f0f0] text-[#050505] flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#f0f0f0] text-[#050505] flex items-center justify-center cursor-pointer shrink-0"
             aria-label="Toggle Admin Menu"
           >
             {mobileOpen ? <X size={17} /> : <Menu size={17} />}
@@ -76,7 +76,7 @@ export function AdminSidebar() {
 
       {/* Mobile Dropdown Drawer */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[57px] z-40 bg-[#0d0d0d]/98 backdrop-blur-2xl border-b border-white/15 p-4 space-y-1.5 shadow-2xl">
+        <div className="md:hidden fixed inset-x-0 top-16 z-40 bg-[#0d0d0d]/98 backdrop-blur-2xl border-b border-white/15 p-4 space-y-1.5 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
@@ -112,24 +112,24 @@ export function AdminSidebar() {
       )}
 
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden md:flex w-68 shrink-0 bg-[#0c0c0c] border-r border-white/10 flex-col justify-between sticky top-0 h-screen">
+      <aside className="hidden md:flex w-64 lg:w-[272px] shrink-0 bg-[#0c0c0c] border-r border-white/10 flex-col justify-between sticky top-0 h-screen overflow-y-auto z-30">
         <div>
           {/* Brand Header */}
-          <div className="p-6 border-b border-white/10">
-            <Link href="/admin" className="flex items-center gap-3.5 group">
-              <div className="relative flex items-center">
+          <div className="px-6 py-6 border-b border-white/10">
+            <Link href="/admin" className="flex items-center gap-4 group">
+              <div className="relative inline-flex items-center pr-1.5 shrink-0">
                 <img
                   src="/images/logo.png"
                   alt="Shihab Logo"
                   className="h-9 w-auto object-contain brightness-0 invert transition-transform group-hover:scale-105"
                 />
-                <span className="absolute -top-0.5 -right-2 w-2 h-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
+                <span className="absolute -top-0.5 right-0 w-2 h-2 rounded-full bg-[#2563eb] shadow-[0_0_8px_#2563eb]" />
               </div>
-              <div>
-                <span className="text-sm font-semibold tracking-tight text-white block">
+              <div className="min-w-0">
+                <span className="text-sm font-semibold tracking-tight text-white block leading-snug">
                   SHIHAB Studio
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#60a5fa] block">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#60a5fa] block mt-0.5">
                   CMS Dashboard
                 </span>
               </div>

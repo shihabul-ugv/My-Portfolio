@@ -29,7 +29,7 @@ export default async function AdminLayout({
       <AdminSidebar />
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto relative z-10 min-w-0">
+      <main className="flex-1 relative z-10 min-w-0">
         {children}
       </main>
     </div>
