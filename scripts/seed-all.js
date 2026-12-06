@@ -39,27 +39,50 @@ async function main() {
       await prisma.profile.create({
         data: {
           id: "1",
-          name: p.name || "SHIHAB.",
+          name: p.name || "Shihabul",
           logoUrl: p.logoUrl || "/images/logo.png",
-          headlineLine1: p.headlineLine1 || "Digital",
-          headlineLine2: p.headlineLine2 || "experiences",
+          headlineLine1: p.headlineLine1 || "Pretty is",
+          headlineLine2: p.headlineLine2 || "the easy part.",
           shortBio: p.shortBio || "",
-          email: p.email || "hello@example.com",
+          email: p.email || "shihabulislam.ugv@gmail.com",
           aboutText: p.aboutText || "",
           resumeUrl: p.resumeUrl || null,
         },
       });
       console.log('Created initial profile.');
     } else {
-      // Preserve existing profile customization, only backfill missing
+      // Preserve custom user edits, only migrate stale legacy defaults to current site copy
+      const legacyHead1 = new Set(["", "Digital", "Digital "]);
+      const legacyHead2 = new Set(["", "experiences", "Experiences"]);
+      const legacyShort = new Set([
+        "",
+        "Crafting intuitive & engaging interfaces for modern digital products.",
+      ]);
+      const legacyAbout = new Set([
+        "",
+        "A passionate UX/UI Designer with 2 years of experience developing live projects and robust case studies at a fast-paced agency.",
+      ]);
+
       await prisma.profile.update({
         where: { id: "1" },
         data: {
           logoUrl: existingProfile.logoUrl || p.logoUrl || "/images/logo.png",
           resumeUrl: existingProfile.resumeUrl || p.resumeUrl || "/uploads/Md_Shihabul_Islam_Resume.pdf",
+          headlineLine1: legacyHead1.has((existingProfile.headlineLine1 || "").trim())
+            ? p.headlineLine1
+            : existingProfile.headlineLine1,
+          headlineLine2: legacyHead2.has((existingProfile.headlineLine2 || "").trim())
+            ? p.headlineLine2
+            : existingProfile.headlineLine2,
+          shortBio: legacyShort.has((existingProfile.shortBio || "").trim())
+            ? p.shortBio
+            : existingProfile.shortBio,
+          aboutText: legacyAbout.has((existingProfile.aboutText || "").trim())
+            ? p.aboutText
+            : existingProfile.aboutText,
         },
       });
-      console.log('Preserved and updated profile.');
+      console.log('Preserved and migrated profile copy.');
     }
   }
 
@@ -139,6 +162,12 @@ async function main() {
         });
       }
       console.log(`Seeded ${experiences.length} experience entries.`);
+    } else {
+      // Align legacy UI/UX role title with website "UX/UI Designer" branding
+      await prisma.experience.updateMany({
+        where: { role: "UI/UX Designer" },
+        data: { role: "UX/UI Designer" },
+      });
     }
   }
 
@@ -162,20 +191,27 @@ async function main() {
     }
   }
 
-  // 6. Seed Skills
+  // 6. Seed Skills (add any missing core portfolio skills without removing user edits)
   if (Array.isArray(skills)) {
-    const existing = await prisma.skill.count();
-    if (existing === 0) {
-      for (const s of skills) {
+    const existingSkills = await prisma.skill.findMany();
+    const existingNames = new Set(
+      existingSkills.map((s) => s.name.trim().toLowerCase())
+    );
+    let addedCount = 0;
+    for (const s of skills) {
+      if (!existingNames.has(s.name.trim().toLowerCase())) {
         await prisma.skill.create({
           data: {
             id: s.id,
             name: s.name,
-            order: s.order || 0,
+            order: s.order ?? existingSkills.length + addedCount,
           },
         });
+        addedCount++;
       }
-      console.log(`Seeded ${skills.length} skills.`);
+    }
+    if (addedCount > 0) {
+      console.log(`Added ${addedCount} missing skills.`);
     }
   }
 }

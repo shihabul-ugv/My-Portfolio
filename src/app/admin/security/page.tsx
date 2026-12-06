@@ -3,6 +3,9 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { PasswordChangeForm } from "../components/PasswordChangeForm";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default async function AdminSecurityPage() {
   const session = await getServerSession(authOptions);
 
@@ -11,7 +14,7 @@ export default async function AdminSecurityPage() {
   }
 
   return (
-    <div className="max-w-4xl space-y-8">
+    <div className="max-w-4xl mx-auto p-6 sm:p-10 space-y-8">
       <div className="space-y-2 border-b border-white/[0.08] pb-6">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-[#2563eb]" />

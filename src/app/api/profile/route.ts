@@ -7,13 +7,15 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const defaultProfile = {
-  name: "SHIHAB.",
+  name: "Shihabul",
   logoUrl: "/images/logo.png",
-  headlineLine1: "Digital",
-  headlineLine2: "experiences",
-  shortBio: "Crafting intuitive & engaging interfaces for modern digital products.",
-  email: "hello@example.com",
-  aboutText: "A passionate UX/UI Designer with 2 years of experience developing live projects and robust case studies at a fast-paced agency.",
+  headlineLine1: "Pretty is",
+  headlineLine2: "the easy part.",
+  shortBio:
+    "I'm Shihab, a UX/UI Designer based in Bangladesh. I enjoy turning complex problems into clear, approachable digital experiences.",
+  email: "shihabulislam.ugv@gmail.com",
+  aboutText:
+    "With 2 years of experience developing live projects and robust case studies, my work starts with understanding the people using a product and what they are trying to achieve.",
   resumeUrl: "/uploads/Md_Shihabul_Islam_Resume.pdf",
 };
 
@@ -45,23 +47,23 @@ export async function POST(req: Request) {
     const profile = await prisma.profile.upsert({
       where: { id: "1" },
       update: {
-        name: body.name || "SHIHAB.",
+        name: body.name || "Shihabul",
         logoUrl: body.logoUrl !== undefined ? body.logoUrl : "/images/logo.png",
-        headlineLine1: body.headlineLine1 || "Digital",
-        headlineLine2: body.headlineLine2 || "experiences",
+        headlineLine1: body.headlineLine1 || "Pretty is",
+        headlineLine2: body.headlineLine2 || "the easy part.",
         shortBio: body.shortBio ?? "",
-        email: body.email || "hello@example.com",
+        email: body.email || "shihabulislam.ugv@gmail.com",
         aboutText: body.aboutText ?? "",
         resumeUrl: body.resumeUrl ?? null,
       },
       create: {
         id: "1",
-        name: body.name || "SHIHAB.",
+        name: body.name || "Shihabul",
         logoUrl: body.logoUrl || "/images/logo.png",
-        headlineLine1: body.headlineLine1 || "Digital",
-        headlineLine2: body.headlineLine2 || "experiences",
+        headlineLine1: body.headlineLine1 || "Pretty is",
+        headlineLine2: body.headlineLine2 || "the easy part.",
         shortBio: body.shortBio || "",
-        email: body.email || "hello@example.com",
+        email: body.email || "shihabulislam.ugv@gmail.com",
         aboutText: body.aboutText || "",
         resumeUrl: body.resumeUrl || null,
       }

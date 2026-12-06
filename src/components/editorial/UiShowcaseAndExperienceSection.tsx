@@ -9,6 +9,7 @@ import { CERTIFICATES } from "@/lib/certificates";
 
 interface Props {
   experiences: any[];
+  academics?: any[];
   skills: any[];
 }
 
@@ -47,7 +48,11 @@ const HALF_RING_WORK = [
   { src: "/uploads/mauritius-cover.png", alt: "Mauritius", angleDeg: 58, tiltDeg: -11, x: -22 },
 ];
 
-export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
+export function UiShowcaseAndExperienceSection({
+  experiences,
+  academics = [],
+  skills,
+}: Props) {
   const arcRef = useRef<HTMLElement>(null);
   const ringRef = useRef<HTMLElement>(null);
   const expRef = useRef<HTMLElement>(null);
@@ -109,11 +114,25 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
       : [
           {
             id: "default-exp",
-            role: "UI/UX Designer",
+            role: "UX/UI Designer",
             company: "SparkTech Agency",
             period: "June 2024 - Present",
             description:
               "Leading end-to-end UX/UI design initiatives, developing design systems, user flows, interactive prototypes, and production-ready Figma specifications.",
+          },
+        ];
+
+  const safeAcademics =
+    Array.isArray(academics) && academics.length > 0
+      ? academics
+      : [
+          {
+            id: "edu-ugv",
+            period: "2020 - 2024",
+            degree: "B.Sc. in Computer Science & Engineering",
+            institution: "University of Global Village (UGV), Barishal",
+            description:
+              "Specialized in Human-Computer Interaction (HCI), UI Architecture, Software Engineering, and Product Systems.",
           },
         ];
 
@@ -124,12 +143,14 @@ export function UiShowcaseAndExperienceSection({ experiences, skills }: Props) {
       headline: `${exp.company} — ${exp.role}`,
       sub: exp.description,
     })),
-    {
-      id: "edu-ugv",
-      period: "2020 — 2024 • Education",
-      headline: "B.Sc. in Computer Science & Engineering",
-      sub: "University of Global Village (UGV), Barishal — Focused on Human-Computer Interaction, UI Architecture & Product Systems.",
-    },
+    ...safeAcademics.map((edu, idx) => ({
+      id: edu.id || `edu-${idx}`,
+      period: `${edu.period} • Education`,
+      headline: edu.degree,
+      sub: edu.institution
+        ? `${edu.institution}${edu.description ? ` — ${edu.description}` : ""}`
+        : edu.description || "",
+    })),
   ];
 
   const safeSkills =

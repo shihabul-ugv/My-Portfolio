@@ -36,13 +36,13 @@ model Project {
 
 model Profile {
   id           String   @id @default("1")
-  name         String   @default("SHIHAB.")
+  name         String   @default("Shihabul")
   logoUrl      String?  @default("/images/logo.png")
-  headlineLine1 String  @default("Digital")
-  headlineLine2 String  @default("experiences")
-  shortBio     String   @default("Crafting intuitive & engaging interfaces for modern digital products.")
-  email        String   @default("hello@example.com")
-  aboutText    String   @default("A passionate UX/UI Designer with 2 years of experience developing live projects and robust case studies at a fast-paced agency.")
+  headlineLine1 String  @default("Pretty is")
+  headlineLine2 String  @default("the easy part.")
+  shortBio     String   @default("I'm Shihab, a UX/UI Designer based in Bangladesh. I enjoy turning complex problems into clear, approachable digital experiences.")
+  email        String   @default("shihabulislam.ugv@gmail.com")
+  aboutText    String   @default("With 2 years of experience developing live projects and robust case studies, my work starts with understanding the people using a product and what they are trying to achieve.")
   resumeUrl    String?
   updatedAt    DateTime @updatedAt
 }

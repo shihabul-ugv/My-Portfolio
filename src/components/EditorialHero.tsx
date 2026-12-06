@@ -16,9 +16,16 @@ import { useResumeModal } from "@/context/ResumeModalContext";
 interface EditorialHeroProps {
   profile: {
     name?: string;
+    headlineLine1?: string;
+    headlineLine2?: string;
     shortBio?: string;
     resumeUrl?: string;
   };
+  projects?: Array<{
+    slug?: string;
+    title?: string;
+    thumbnail?: string | null;
+  }>;
 }
 
 const SWATCH_COLORS = [
@@ -49,7 +56,7 @@ const SHOWCASE_SLIDES = [
   },
 ];
 
-export function EditorialHero({ profile }: EditorialHeroProps) {
+export function EditorialHero({ profile, projects = [] }: EditorialHeroProps) {
   const { openResumeModal, prefetchResume } = useResumeModal();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -84,7 +91,17 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
     return () => clearInterval(interval);
   }, []);
 
-  const currentSlide = SHOWCASE_SLIDES[slideIdx];
+  const slides = SHOWCASE_SLIDES.map((slide) => {
+    const matched = projects.find((p) => p.slug === slide.slug);
+    return {
+      ...slide,
+      projectTitle: matched?.title || slide.projectTitle,
+      image: matched?.thumbnail || slide.image,
+    };
+  });
+  const currentSlide = slides[slideIdx];
+  const heroLine1 = profile?.headlineLine1?.trim() || "Pretty is";
+  const heroLine2 = profile?.headlineLine2?.trim() || "the easy part.";
   const watermarkName =
     (profile?.name || "shihab")
       .toLowerCase()
@@ -252,10 +269,10 @@ export function EditorialHero({ profile }: EditorialHeroProps) {
                 }`}
                 style={{ color: textColor }}
               >
-                Pretty is
+                {heroLine1}
               </span>
               <br />
-              <span className="block mt-1">the easy part.</span>
+              <span className="block mt-1">{heroLine2}</span>
               <span className="mt-1 flex items-center gap-2.5 sm:gap-3.5 flex-nowrap whitespace-nowrap h-[1.22em]">
                 <span className="text-white/45 shrink-0">I design</span>
                 <span className="relative inline-flex items-center w-[170px] sm:w-[270px] lg:w-[340px] h-[1.22em] overflow-hidden shrink-0">

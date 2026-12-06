@@ -241,7 +241,7 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2.5">
           <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
-            Display Name / Fallback Text
+            Display Name &amp; Hero Watermark
           </label>
           <input
             name="name"
@@ -268,13 +268,14 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2.5">
           <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
-            Hero Headline (Line 1)
+            Hero Headline (Line 1 &mdash; Highlighted Badge)
           </label>
           <input
             name="headlineLine1"
             value={formData.headlineLine1}
             onChange={handleChange}
             required
+            placeholder="Pretty is"
             className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-medium focus:outline-none focus:border-[#3b82f6] transition-colors"
           />
         </div>
@@ -287,14 +288,15 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
             value={formData.headlineLine2}
             onChange={handleChange}
             required
-            className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-serif italic focus:outline-none focus:border-[#3b82f6] transition-colors"
+            placeholder="the easy part."
+            className="w-full px-4 py-3.5 rounded-xl bg-[#0a0a0a] border border-white/15 text-white text-sm font-medium focus:outline-none focus:border-[#3b82f6] transition-colors"
           />
         </div>
       </div>
 
       <div className="space-y-2.5">
         <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
-          Hero Short Bio
+          Intro Bio Statement (About Section Lead)
         </label>
         <textarea
           name="shortBio"
@@ -308,7 +310,7 @@ export default function ProfileForm({ initialData }: { initialData: any }) {
 
       <div className="space-y-2.5">
         <label className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60 block">
-          Full About Page Text
+          Extended About Bio
         </label>
         <textarea
           name="aboutText"

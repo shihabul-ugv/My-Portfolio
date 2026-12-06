@@ -97,8 +97,11 @@ export default function AboutPage() {
               </span>
             </h1>
             <p className="text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
-              {profile?.aboutText ||
-                "A passionate UX/UI Designer with 2 years of experience developing live projects and robust case studies at a fast-paced agency."}
+              {profile?.shortBio?.trim()
+                ? `${profile.shortBio.trim()} `
+                : ""}
+              {profile?.aboutText?.trim() ||
+                "With 2 years of experience developing live projects and robust case studies, my work starts with understanding the people using a product and what they are trying to achieve."}
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">

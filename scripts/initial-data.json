@@ -19,14 +19,14 @@
     {
       "id": "1",
       "name": "Shihabul",
-      "headlineLine1": "Digital ",
-      "headlineLine2": "Experiences",
-      "shortBio": "Crafting intuitive & engaging interfaces for modern digital products.",
+      "headlineLine1": "Pretty is",
+      "headlineLine2": "the easy part.",
+      "shortBio": "I'm Shihab, a UX/UI Designer based in Bangladesh. I enjoy turning complex problems into clear, approachable digital experiences.",
       "email": "shihabulislam.ugv@gmail.com",
-      "aboutText": "A passionate UX/UI Designer with 2 years of experience developing live projects and robust case studies at a fast-paced agency.",
+      "aboutText": "With 2 years of experience developing live projects and robust case studies, my work starts with understanding the people using a product and what they are trying to achieve.",
       "resumeUrl": "/uploads/Md_Shihabul_Islam_Resume.pdf",
       "logoUrl": "/images/logo.png",
-      "updatedAt": "2026-09-27T10:31:14.979Z"
+      "updatedAt": "2026-12-07T00:00:00.000Z"
     }
   ],
   "projects": [
@@ -136,25 +136,25 @@
   "experiences": [
     {
       "id": "cmt482jjc0000etpbp4283v8x",
-      "role": "UI/UX Designer",
+      "role": "UX/UI Designer",
       "company": "SparkTech Agency",
       "period": "June 2024 - Present",
       "description": "Leading end-to-end UX/UI design initiatives, developing design systems, user flows, interactive prototypes, and production-ready Figma specifications for global web and mobile products.",
       "order": 0,
       "createdAt": "2026-08-22T10:15:18.120Z",
-      "updatedAt": "2026-09-23T05:53:37.787Z"
+      "updatedAt": "2026-12-07T00:00:00.000Z"
     }
   ],
   "academics": [
     {
       "id": "cmued2ngb0000hhtraeocadd5",
       "degree": "B.Sc. in Computer Science & Engineering",
-      "institution": "University of Global Village, UGV, Barishal",
+      "institution": "University of Global Village (UGV), Barishal",
       "period": "2020 - 2024",
-      "description": "Specialized in Human-Computer Interaction (HCI), Interface Architecture, and Software Engineering. Active lead in design & product workshops.",
+      "description": "Specialized in Human-Computer Interaction (HCI), UI Architecture, Software Engineering, and Product Systems.",
       "order": 1,
       "createdAt": "2026-09-23T17:12:45.371Z",
-      "updatedAt": "2026-09-23T17:19:40.436Z"
+      "updatedAt": "2026-12-07T00:00:00.000Z"
     }
   ],
   "skills": [
@@ -165,22 +165,34 @@
       "createdAt": "2026-08-22T10:15:48.465Z"
     },
     {
+      "id": "cmtjykluz0000bu7bzjsqnm98",
+      "name": "UX Research",
+      "order": 1,
+      "createdAt": "2026-09-02T10:33:43.595Z"
+    },
+    {
       "id": "cmt483jtl0002etpbjhagbu5t",
       "name": "Wireframing",
-      "order": 1,
+      "order": 2,
       "createdAt": "2026-08-22T10:16:05.145Z"
     },
     {
       "id": "cmt484nnf0003etpbcqos1lod",
       "name": "Figma",
-      "order": 2,
+      "order": 3,
       "createdAt": "2026-08-22T10:16:56.763Z"
     },
     {
-      "id": "cmtjykluz0000bu7bzjsqnm98",
-      "name": "UX Research",
-      "order": 3,
-      "createdAt": "2026-09-02T10:33:43.595Z"
+      "id": "cmskill050000ia85designsys",
+      "name": "Design Systems",
+      "order": 4,
+      "createdAt": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "cmskill060000ia85prototype",
+      "name": "Prototyping",
+      "order": 5,
+      "createdAt": "2026-12-07T00:00:00.000Z"
     }
   ]
 }

@@ -6,6 +6,7 @@ import {
   getInitialProfile,
   getInitialSkills,
   getInitialExperiences,
+  getInitialAcademics,
 } from "@/lib/initial-data";
 import { EditorialHero } from "@/components/EditorialHero";
 import { AboutSection } from "@/components/editorial/AboutSection";
@@ -32,6 +33,9 @@ export default function Home() {
   const [skills, setSkills] = useState<any[]>(() => getInitialSkills());
   const [experiences, setExperiences] = useState<any[]>(() =>
     getInitialExperiences()
+  );
+  const [academics, setAcademics] = useState<any[]>(() =>
+    getInitialAcademics()
   );
 
   useEffect(() => {
@@ -88,11 +92,20 @@ export default function Home() {
         }
       })
       .catch(console.error);
+
+    fetch(`/api/academic?t=${timestamp}`, { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setAcademics(data);
+        }
+      })
+      .catch(console.error);
   }, []);
 
   return (
     <main className="flex-1 relative bg-[#050505] text-white">
-      <EditorialHero profile={profile} />
+      <EditorialHero profile={profile} projects={projects} />
       <AboutSection profile={profile} />
       <WorkSection projects={projects} />
       <ServicesSection />
@@ -100,6 +113,7 @@ export default function Home() {
       <PurposeSection />
       <UiShowcaseAndExperienceSection
         experiences={experiences}
+        academics={academics}
         skills={skills}
       />
       <StudioMonitorShowcase />

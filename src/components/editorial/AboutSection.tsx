@@ -9,6 +9,7 @@ import { useResumeModal } from "@/context/ResumeModalContext";
 interface AboutSectionProps {
   profile: {
     name?: string;
+    shortBio?: string;
     aboutText?: string;
     resumeUrl?: string;
   };
@@ -53,11 +54,10 @@ export function AboutSection({ profile }: AboutSectionProps) {
           >
             <p className="text-[22px] sm:text-[26px] md:text-[28px] font-medium leading-[1.42] tracking-[-0.015em] text-white">
               <span className="text-white/45">About me. </span>
-              I&apos;m Shihab, a UX/UI Designer based in Bangladesh. I enjoy
-              turning complex problems into clear, approachable digital
-              experiences.{" "}
+              {profile?.shortBio?.trim() ||
+                "I'm Shihab, a UX/UI Designer based in Bangladesh. I enjoy turning complex problems into clear, approachable digital experiences."}{" "}
               <span className="text-white/55">
-                {profile?.aboutText ||
+                {profile?.aboutText?.trim() ||
                   "With 2 years of experience developing live projects and robust case studies, my work starts with understanding the people using a product and what they are trying to achieve."}
               </span>
             </p>
