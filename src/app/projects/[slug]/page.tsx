@@ -72,6 +72,7 @@ export default async function ProjectPage({
   }
 
   const isDealr = project.slug === "dealr-deals-app";
+  const isStockFlow = project.slug === "stockflow-inventory-procurement-erp";
 
   return (
     <>
@@ -176,7 +177,11 @@ export default async function ProjectPage({
                 <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-3">
                   <dt className="text-white/45 shrink-0">Platform</dt>
                   <dd className="text-right text-white font-medium">
-                    {isDealr ? "iOS, Android & Web" : "Web & Responsive"}
+                    {isStockFlow
+                      ? "Web App (Desktop 1440px)"
+                      : isDealr
+                      ? "iOS, Android & Web"
+                      : "Web & Responsive"}
                   </dd>
                 </div>
 

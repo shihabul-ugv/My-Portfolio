@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
 interface CaseStudyMarkdownProps {
@@ -98,16 +97,12 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
               key={idx}
               className="my-8 rounded-2xl overflow-hidden border border-white/10 bg-[#121212]"
             >
-              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-[#0b0b0b]">
-                <Image
+              <div className="relative w-full bg-[#0b0b0b]">
+                <img
                   src={imgUrl}
                   alt={altText || "Case Study Visual"}
-                  fill
-                  sizes="(max-width: 1200px) 100vw, 900px"
-                  className="object-cover object-top"
-                  unoptimized={
-                    imgUrl.endsWith(".gif") || imgUrl.startsWith("data:")
-                  }
+                  loading="lazy"
+                  className="w-full h-auto block object-contain"
                 />
               </div>
               {altText && (
