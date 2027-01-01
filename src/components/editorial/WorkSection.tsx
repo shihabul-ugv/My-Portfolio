@@ -67,7 +67,10 @@ function WorkCoverFrame({
           src={project.thumbnail}
           alt={project.title}
           fill
-          unoptimized={project.thumbnail.startsWith("data:")}
+          unoptimized={
+            project.thumbnail.startsWith("data:") ||
+            project.thumbnail.startsWith("/api/")
+          }
           sizes={sizes}
           className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
         />

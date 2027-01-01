@@ -7,6 +7,7 @@ import { getInitialProjects, getInitialProfile } from "@/lib/initial-data";
 import { ProjectReadingBar } from "@/components/ProjectReadingBar";
 import { CaseStudyMarkdown } from "@/components/CaseStudyMarkdown";
 import { FooterCta } from "@/components/editorial/FooterCta";
+import { isUnoptimizedThumb, resolvePublicThumbnail } from "@/lib/thumbnail";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -76,6 +77,7 @@ export default async function ProjectPage({
           title: true,
           slug: true,
           thumbnail: true,
+          updatedAt: true,
         },
         orderBy: [{ order: "asc" }, { createdAt: "desc" }],
         take: 2,
@@ -113,6 +115,11 @@ export default async function ProjectPage({
 
   const isDealr = project.slug === "dealr-deals-app";
   const isStockFlow = project.slug === "stockflow-inventory-procurement-erp";
+  const heroThumb = resolvePublicThumbnail(project);
+  const resolvedMoreProjects = moreProjects.map((item) => ({
+    ...item,
+    thumbnail: resolvePublicThumbnail(item),
+  }));
 
   return (
     <>
@@ -173,16 +180,16 @@ export default async function ProjectPage({
           )}
 
           {/* Full-Width Rounded Feature Showcase Cover */}
-          {project.thumbnail && (
+          {heroThumb && (
             <div className="relative aspect-[808/632] max-w-4xl mx-auto w-full rounded-2xl overflow-hidden bg-[#121212] border border-white/10 mb-16 sm:mb-20 shadow-[0_30px_90px_rgba(0,0,0,0.6)]">
               <Image
-                src={project.thumbnail}
+                src={heroThumb}
                 alt={project.title}
                 fill
                 sizes="(max-width: 1200px) 100vw, 960px"
                 className="object-cover object-center"
                 priority
-                unoptimized={project.thumbnail.startsWith("data:")}
+                unoptimized={isUnoptimizedThumb(heroThumb)}
               />
             </div>
           )}
@@ -287,7 +294,7 @@ export default async function ProjectPage({
           </div>
 
           {/* Bottom "More Work." 2-Card Cross-Link Section */}
-          {moreProjects.length > 0 && (
+          {resolvedMoreProjects.length > 0 && (
             <section className="mt-28 pt-16 border-t border-white/10">
               <div className="flex items-end justify-between gap-4 mb-10">
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
@@ -302,7 +309,7 @@ export default async function ProjectPage({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {moreProjects.map((item) => (
+                {resolvedMoreProjects.map((item) => (
                   <Link
                     key={item.id || item.slug}
                     href={`/projects/${item.slug}`}
@@ -314,7 +321,7 @@ export default async function ProjectPage({
                           src={item.thumbnail}
                           alt={item.title}
                           fill
-                          unoptimized={item.thumbnail.startsWith("data:")}
+                          unoptimized={isUnoptimizedThumb(item.thumbnail)}
                           className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       ) : null}

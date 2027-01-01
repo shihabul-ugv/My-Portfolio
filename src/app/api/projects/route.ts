@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getInitialProjects } from "@/lib/initial-data";
+import { resolvePublicThumbnail } from "@/lib/thumbnail";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -98,10 +99,18 @@ export async function GET(req: NextRequest) {
 
     if (projects.length === 0) {
       const fallback = publishedOnly ? initialProjects.filter(p => p.published) : initialProjects;
-      return NextResponse.json(fallback.sort((a, b) => (a.order ?? 0) - (b.order ?? 0)), { headers: noCacheHeaders });
+      return NextResponse.json(
+        fallback
+          .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+          .map((p) => ({ ...p, thumbnail: resolvePublicThumbnail(p) })),
+        { headers: noCacheHeaders }
+      );
     }
 
-    return NextResponse.json(projects, { headers: noCacheHeaders });
+    return NextResponse.json(
+      projects.map((p) => ({ ...p, thumbnail: resolvePublicThumbnail(p) })),
+      { headers: noCacheHeaders }
+    );
   } catch (error) {
     console.error("Projects GET error:", error);
     const initialProjects = getInitialProjects().filter(p => !["smartpark-ai-parking-management", "lovekonnection-dating-app"].includes(p.slug));

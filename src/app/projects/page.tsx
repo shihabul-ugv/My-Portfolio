@@ -147,7 +147,10 @@ export default function ProjectsPage() {
                         src={project.thumbnail}
                         alt={project.title}
                         fill
-                        unoptimized={project.thumbnail.startsWith("data:")}
+                        unoptimized={
+                          project.thumbnail.startsWith("data:") ||
+                          project.thumbnail.startsWith("/api/")
+                        }
                         sizes="(max-width: 768px) 100vw, 48vw"
                         className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                       />
