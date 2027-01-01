@@ -83,12 +83,12 @@ export function PurposeSection() {
         </motion.div>
 
         {/* Masked Vertical Slide Statement Swap */}
-        <div className="relative z-10 text-center max-w-3xl">
-          <div className="relative h-[120px] sm:h-[170px] flex items-center justify-center overflow-hidden">
+        <div className="relative z-10 text-center w-full max-w-5xl px-4">
+          <div className="grid place-items-center overflow-hidden py-3">
             <h2
-              className={`text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.025em] transition-all duration-700 ease-[cubic-bezier(0.17,0.84,0.44,1)] ${
+              className={`col-start-1 row-start-1 w-full text-[34px] sm:text-[52px] lg:text-[70px] font-semibold leading-[1.16] tracking-[-0.025em] py-1 transition-all duration-700 ease-[cubic-bezier(0.17,0.84,0.44,1)] ${
                 isDark
-                  ? "opacity-0 -translate-y-[105%] pointer-events-none"
+                  ? "opacity-0 -translate-y-[110%] pointer-events-none"
                   : "opacity-100 translate-y-0"
               }`}
             >
@@ -98,10 +98,10 @@ export function PurposeSection() {
             </h2>
 
             <h2
-              className={`absolute inset-x-0 text-[36px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.12] tracking-[-0.025em] transition-all duration-700 ease-[cubic-bezier(0.17,0.84,0.44,1)] ${
+              className={`col-start-1 row-start-1 w-full text-[34px] sm:text-[52px] lg:text-[70px] font-semibold leading-[1.16] tracking-[-0.025em] py-1 pb-2 transition-all duration-700 ease-[cubic-bezier(0.17,0.84,0.44,1)] ${
                 isDark
                   ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-[105%] pointer-events-none"
+                  : "opacity-0 translate-y-[110%] pointer-events-none"
               }`}
             >
               And craft interfaces
