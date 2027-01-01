@@ -12,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroWaveCanvas } from "@/components/HeroWaveCanvas";
 import { useResumeModal } from "@/context/ResumeModalContext";
+import { isUnoptimizedThumb } from "@/lib/thumbnail";
 
 interface EditorialHeroProps {
   profile: {
@@ -337,6 +338,7 @@ export function EditorialHero({ profile, projects = [] }: EditorialHeroProps) {
                     alt={currentSlide.projectTitle}
                     fill
                     priority
+                    unoptimized={isUnoptimizedThumb(currentSlide.image)}
                     sizes="(max-width: 1024px) 100vw, 500px"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
