@@ -22,7 +22,7 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     const t = Date.now();
-    fetch(`/api/projects?published=true&t=${t}`, { cache: "no-store" })
+    fetch(`/api/projects?published=true&summary=1&t=${t}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {

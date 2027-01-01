@@ -72,6 +72,8 @@ export async function POST(req: Request) {
     try {
       revalidatePath("/", "layout");
       revalidatePath("/about");
+      revalidatePath("/projects", "layout");
+      revalidatePath("/projects/[slug]", "page");
       revalidatePath("/admin/profile");
     } catch {}
 

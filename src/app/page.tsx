@@ -40,7 +40,7 @@ export default function Home() {
 
   useEffect(() => {
     const timestamp = Date.now();
-    fetch(`/api/projects?published=true&t=${timestamp}`, {
+    fetch(`/api/projects?published=true&summary=1&t=${timestamp}`, {
       cache: "no-store",
     })
       .then((res) => res.json())

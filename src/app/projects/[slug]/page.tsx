@@ -8,8 +8,39 @@ import { ProjectReadingBar } from "@/components/ProjectReadingBar";
 import { CaseStudyMarkdown } from "@/components/CaseStudyMarkdown";
 import { FooterCta } from "@/components/editorial/FooterCta";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const revalidate = 3600;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  const excludedSlugs = [
+    "smartpark-ai-parking-management",
+    "lovekonnection-dating-app",
+  ];
+  const initialSlugs = getInitialProjects()
+    .filter((p) => p.published && !excludedSlugs.includes(p.slug))
+    .map((p) => ({ slug: p.slug }));
+
+  try {
+    const dbProjects = await prisma.project.findMany({
+      where: {
+        published: true,
+        slug: { notIn: excludedSlugs },
+      },
+      select: { slug: true },
+    });
+    const seen = new Set(initialSlugs.map((item) => item.slug));
+    for (const p of dbProjects) {
+      if (p.slug && !seen.has(p.slug)) {
+        seen.add(p.slug);
+        initialSlugs.push({ slug: p.slug });
+      }
+    }
+  } catch {
+    // Fallback to initial slugs during offline build
+  }
+
+  return initialSlugs;
+}
 
 export default async function ProjectPage({
   params,
@@ -19,13 +50,41 @@ export default async function ProjectPage({
   const { slug } = await params;
   let project: any = null;
   let profile: any = getInitialProfile() || {};
+  let moreProjects: any[] = [];
 
   try {
-    project = await prisma.project.findUnique({
-      where: { slug },
-    });
-    const dbProfile = await prisma.profile.findFirst();
+    const [dbProject, dbProfile, candidateRelated] = await Promise.all([
+      prisma.project.findUnique({
+        where: { slug },
+      }),
+      prisma.profile.findFirst({
+        select: { name: true, email: true, resumeUrl: true },
+      }),
+      prisma.project.findMany({
+        where: {
+          published: true,
+          slug: {
+            notIn: [
+              slug,
+              "smartpark-ai-parking-management",
+              "lovekonnection-dating-app",
+            ],
+          },
+        },
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          thumbnail: true,
+        },
+        orderBy: [{ order: "asc" }, { createdAt: "desc" }],
+        take: 2,
+      }),
+    ]);
+
+    project = dbProject;
     if (dbProfile) profile = dbProfile;
+    if (candidateRelated) moreProjects = candidateRelated;
   } catch (err) {
     console.error("Prisma error in project slug page:", err);
   }
@@ -38,25 +97,6 @@ export default async function ProjectPage({
   if (!project) {
     notFound();
   }
-
-  // Fetch up to 2 related projects for "More work."
-  let moreProjects: any[] = [];
-  try {
-    moreProjects = await prisma.project.findMany({
-      where: {
-        published: true,
-        NOT: { id: project.id },
-        slug: {
-          notIn: [
-            "smartpark-ai-parking-management",
-            "lovekonnection-dating-app",
-          ],
-        },
-      },
-      orderBy: [{ order: "asc" }, { createdAt: "desc" }],
-      take: 2,
-    });
-  } catch {}
 
   if (!moreProjects || moreProjects.length === 0) {
     const fallbackProjects = getInitialProjects();

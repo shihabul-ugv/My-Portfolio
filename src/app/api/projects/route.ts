@@ -18,14 +18,31 @@ export async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
     publishedOnly = url.searchParams.get("published") === "true";
+    const summaryOnly = url.searchParams.get("summary") === "1";
 
     const excludedSlugs = ["smartpark-ai-parking-management", "lovekonnection-dating-app"];
     const whereClause = publishedOnly 
       ? { published: true, slug: { notIn: excludedSlugs } } 
       : { slug: { notIn: excludedSlugs } };
 
+    const summarySelect = {
+      id: true,
+      title: true,
+      slug: true,
+      description: true,
+      thumbnail: true,
+      role: true,
+      timeline: true,
+      externalLink: true,
+      published: true,
+      order: true,
+      createdAt: true,
+      updatedAt: true,
+    };
+
     let projects: any[] = await prisma.project.findMany({
       where: whereClause,
+      ...(summaryOnly ? { select: summarySelect } : {}),
       orderBy: [{ order: "asc" }, { createdAt: "desc" }]
     });
 
@@ -69,6 +86,7 @@ export async function GET(req: NextRequest) {
         }
         projects = await prisma.project.findMany({
           where: whereClause,
+          ...(summaryOnly ? { select: summarySelect } : {}),
           orderBy: [{ order: "asc" }, { createdAt: "desc" }]
         });
       } catch (syncErr) {
@@ -127,7 +145,8 @@ export async function POST(req: NextRequest) {
 
     try {
       revalidatePath("/", "layout");
-      revalidatePath("/projects");
+      revalidatePath("/projects", "layout");
+      revalidatePath("/projects/[slug]", "page");
       revalidatePath(`/projects/${slug}`);
       revalidatePath("/admin/projects");
     } catch {}

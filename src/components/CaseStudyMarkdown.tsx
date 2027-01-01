@@ -71,6 +71,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
   if (!content) return null;
 
   const blocks = content.split(/\n\s*\n/);
+  let figureIndex = 0;
 
   return (
     <article className="space-y-7 text-white/75 leading-[1.7] text-[16px] sm:text-[17px]">
@@ -92,6 +93,8 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
         if (imgMatch) {
           const altText = imgMatch[1];
           const imgUrl = imgMatch[2];
+          const currentFigureIndex = figureIndex++;
+          const isHighPriority = currentFigureIndex < 2;
           return (
             <figure
               key={idx}
@@ -102,6 +105,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
                   src={imgUrl}
                   alt={altText || "Case Study Visual"}
                   decoding="async"
+                  fetchPriority={isHighPriority ? "high" : "low"}
                   className="w-full h-auto block object-contain"
                 />
               </div>

@@ -30,7 +30,8 @@ export async function DELETE(
 
     try {
       revalidatePath("/", "layout");
-      revalidatePath("/projects");
+      revalidatePath("/projects", "layout");
+      revalidatePath("/projects/[slug]", "page");
       revalidatePath("/admin/projects");
     } catch {}
 
@@ -74,7 +75,8 @@ export async function PATCH(
 
     try {
       revalidatePath("/", "layout");
-      revalidatePath("/projects");
+      revalidatePath("/projects", "layout");
+      revalidatePath("/projects/[slug]", "page");
       if (project.slug) revalidatePath(`/projects/${project.slug}`);
       revalidatePath("/admin/projects");
     } catch {}

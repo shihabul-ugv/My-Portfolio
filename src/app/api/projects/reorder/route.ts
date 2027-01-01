@@ -38,7 +38,8 @@ export async function POST(req: Request) {
 
     try {
       revalidatePath("/", "layout");
-      revalidatePath("/projects");
+      revalidatePath("/projects", "layout");
+      revalidatePath("/projects/[slug]", "page");
       revalidatePath("/admin/projects");
     } catch (e) {
       console.warn("Revalidation error after reordering:", e);
