@@ -50,9 +50,9 @@ const SHOWCASE_SLIDES = [
   },
   {
     noun: "Systems",
-    projectTitle: "SOLÉA® — Luxury Hotel Booking",
-    image: "/uploads/solea-cover.png",
-    slug: "solea-hotel-booking-website",
+    projectTitle: "StockFlow — Inventory & Procurement ERP",
+    image: "/uploads/stockflow-cover.jpg",
+    slug: "stockflow-inventory-procurement-erp",
   },
 ];
 
