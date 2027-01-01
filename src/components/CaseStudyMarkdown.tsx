@@ -101,7 +101,7 @@ export function CaseStudyMarkdown({ content }: CaseStudyMarkdownProps) {
                 <img
                   src={imgUrl}
                   alt={altText || "Case Study Visual"}
-                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block object-contain"
                 />
               </div>
